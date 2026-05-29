@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke test: install dependencies, train a scaled Foraging GPT-style model on randomized grid walks, evaluate navigation/probe/ablation metrics, and validate scores."
+notes: "Retry GPU smoke test after fixing package imports; train a scaled Foraging GPT-style model, evaluate navigation/probe/ablation metrics, and validate scores."
