@@ -13,8 +13,16 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+python method/train_foraging.py \
+  --output-dir checkpoints/foraging \
+  --examples "${FORAGING_EXAMPLES:-8000}" \
+  --epochs "${FORAGING_EPOCHS:-1}" \
+  --batch-size "${FORAGING_BATCH_SIZE:-32}" \
+  --walk-steps 80 \
+  --n-layer "${FORAGING_LAYERS:-4}" \
+  --n-embd "${FORAGING_EMBD:-128}" \
+  --n-head "${FORAGING_HEADS:-4}" \
+  --log-every 20
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+EVAL_TRIALS="${EVAL_TRIALS:-120}" bash scripts/evaluate.sh checkpoints/foraging
+python validate.py --compare

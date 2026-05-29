@@ -18,7 +18,12 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+bash scripts/method.sh \
+  --output-dir checkpoints/foraging \
+  --examples "${FORAGING_EXAMPLES:-120000}" \
+  --epochs "${FORAGING_EPOCHS:-2}" \
+  --batch-size "${FORAGING_BATCH_SIZE:-32}" \
+  --walk-steps 120 \
+  --n-layer "${FORAGING_LAYERS:-8}" \
+  --n-embd "${FORAGING_EMBD:-256}" \
+  --n-head "${FORAGING_HEADS:-8}"

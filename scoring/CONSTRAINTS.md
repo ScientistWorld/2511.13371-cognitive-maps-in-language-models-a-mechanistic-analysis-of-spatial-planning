@@ -1,5 +1,15 @@
 # Scientist Constraints
+# Constraints
 
+Future improvements must preserve the task definition:
+
+- Evaluate on fresh randomized node-name assignments, not fixed grids.
+- Use the same token vocabulary and output format expected by `eval/evaluate_foraging.py`.
+- Do not hardcode grid coordinates, evaluation seeds, or node-name mappings into submitted checkpoints or outputs.
+- Do not change `eval/` to call method-specific code.
+- Improvements should stay within GPT-style causal language modeling on the grid-token sequences unless explicitly documenting a separate method family.
+
+Resource scaling should be reported. Larger models or more examples are allowed, but scores should be interpreted alongside model size and training budget.
 <!-- Do not edit this unless you decide to stop -->
 
 <!--

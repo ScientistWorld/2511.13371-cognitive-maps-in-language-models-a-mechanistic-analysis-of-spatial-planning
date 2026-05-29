@@ -26,5 +26,10 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+CHECKPOINT="${1:-checkpoints/foraging}"
+TRIALS="${EVAL_TRIALS:-300}"
+
+python eval/evaluate_foraging.py \
+  --checkpoint "$CHECKPOINT" \
+  --trials "$TRIALS" \
+  --output scoring/scores.json

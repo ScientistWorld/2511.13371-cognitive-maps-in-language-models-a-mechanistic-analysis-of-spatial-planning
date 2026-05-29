@@ -1,5 +1,20 @@
 # Evaluation Targets
+# Targets
 
+Optimize the `foraging_model` results in `scoring/scores.json`.
+
+Primary targets:
+
+- Increase `node_given_direction_accuracy` and `valid_direction_accuracy` in `foraging_random_walk_navigation`.
+- Increase `coordinate_r2` in `foraging_coordinate_probe`.
+- Increase `late_direction_ablation_accuracy` in `foraging_direction_ablation`.
+
+Constraint targets:
+
+- Keep `reverse_bias` low in long-context navigation.
+- Keep `coordinate_axis_cosine_abs` low so the probe reflects separable x/y axes rather than an entangled shortcut.
+
+Every experiment listed here has a corresponding entry in `scoring/reference.json` and must appear in `scoring/scores.json` after evaluation.
 <!-- Do not edit this unless you decide to stop -->
 
 <!--

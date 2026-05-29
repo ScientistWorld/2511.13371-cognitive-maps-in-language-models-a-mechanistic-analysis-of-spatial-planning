@@ -17,4 +17,4 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+echo "The random-valid baseline is computed by eval/evaluate_foraging.py and written alongside model scores."

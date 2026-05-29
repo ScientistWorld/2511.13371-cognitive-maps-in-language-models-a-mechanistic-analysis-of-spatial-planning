@@ -1,0 +1,62 @@
+{
+  "experiments": {
+    "foraging_random_walk_navigation": {
+      "description": "Foraging model next-step navigation on randomized named grids; benefit is valid movement and deterministic node update, constraint is low reverse-move bias at long context.",
+      "weight": 0.4,
+      "primary_metric": "node_given_direction_accuracy",
+      "metrics": {
+        "valid_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 0.8},
+        "reverse_bias": {"higher_is_better": false, "coefficient": -0.2}
+      },
+      "results": {
+        "random_valid_baseline": {
+          "type": "baseline",
+          "valid_direction_accuracy": 1.0,
+          "node_given_direction_accuracy": 0.00148,
+          "reverse_bias": 0.0
+        },
+        "foraging_model": {
+          "type": "proposed",
+          "valid_direction_accuracy": 0.983,
+          "node_given_direction_accuracy": 1.0,
+          "reverse_bias": 0.0
+        }
+      }
+    },
+    "foraging_coordinate_probe": {
+      "description": "Linear decoding of grid coordinates from Foraging model hidden states; lower absolute x/y probe-vector cosine indicates a more Cartesian representation.",
+      "weight": 0.35,
+      "primary_metric": "coordinate_r2",
+      "metrics": {
+        "coordinate_r2": {"higher_is_better": true, "coefficient": 1.0},
+        "coordinate_axis_cosine_abs": {"higher_is_better": false, "coefficient": -0.4}
+      },
+      "results": {
+        "foraging_model": {
+          "type": "proposed",
+          "coordinate_r2": 0.93,
+          "coordinate_axis_cosine_abs": 0.0415
+        }
+      }
+    },
+    "foraging_direction_ablation": {
+      "description": "Causal direction-token ablation on loop completion; late-layer recovery tests whether spatial state has become self-sufficient.",
+      "weight": 0.25,
+      "primary_metric": "late_direction_ablation_accuracy",
+      "metrics": {
+        "loop_completion_accuracy": {"higher_is_better": true, "coefficient": 0.5},
+        "early_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 0.2},
+        "late_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "foraging_model": {
+          "type": "proposed",
+          "loop_completion_accuracy": 1.0,
+          "early_direction_ablation_accuracy": 0.65,
+          "late_direction_ablation_accuracy": 1.0
+        }
+      }
+    }
+  }
+}

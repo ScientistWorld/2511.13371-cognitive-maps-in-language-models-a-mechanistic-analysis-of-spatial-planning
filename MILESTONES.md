@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-05-29 08:04] - none
+- Read the paper and identified the Foraging Model as the minimum core-claim target.
+- Implemented randomized grid-walk data generation, GPT-style causal LM training, and independent evaluator for navigation, coordinate probing, and direction-token ablation.
+- Prepared the first GPU smoke job; no method run has completed yet.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped; first compute job is being submitted.

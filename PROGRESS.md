@@ -2,36 +2,24 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the paper and identified the core reproducible claim: passive random-walk causal LM training can produce map-like spatial representations.
+- Implemented procedural randomized grid generation, Foraging Model training, and independent evaluation code.
+- Added scoring for behavioral navigation, coordinate probing, and direction-token ablation.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No compute results yet. A first GPU smoke job is prepared to train a scaled Foraging transformer and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the smoke job and inspect `scores.json`.
+- If the method runs cleanly, scale training toward the 120-step, two-epoch Foraging setup until the coordinate probe and navigation metrics support the core claim.
+- Optionally add SP-Hamiltonian and SP-Random Walk reproductions after the Foraging core claim is established.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- No public code release was found from the paper pages or web search, so the method is implemented from the paper description.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Scale: the paper used GPT-2 small, 1M training examples, 120-step walks, and two epochs. The first submitted job uses a smaller GPT-2 style transformer and fewer examples as a smoke test. The data generation, causal next-token objective, random node naming, and analysis procedure are preserved.
