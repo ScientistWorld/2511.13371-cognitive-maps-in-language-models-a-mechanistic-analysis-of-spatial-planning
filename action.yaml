@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Closer-to-paper Foraging run: 1M randomized 120-step walks, 2 epochs, batch 16, 12-layer/768-dim GPT-style model, then full evaluation."
+notes: "Resume-capable near-paper Foraging run: 500k randomized 120-step walks, 2 epochs, batch 32, 12-layer/768-dim model, checkpoint every 5000 steps, then full evaluation."

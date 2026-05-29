@@ -20,11 +20,13 @@ cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 bash scripts/method.sh \
-  --output-dir checkpoints/foraging \
-  --examples "${FORAGING_EXAMPLES:-1000000}" \
+  --output-dir checkpoints/foraging_gpt2small \
+  --examples "${FORAGING_EXAMPLES:-500000}" \
   --epochs "${FORAGING_EPOCHS:-2}" \
-  --batch-size "${FORAGING_BATCH_SIZE:-16}" \
+  --batch-size "${FORAGING_BATCH_SIZE:-32}" \
   --walk-steps 120 \
   --n-layer "${FORAGING_LAYERS:-12}" \
   --n-embd "${FORAGING_EMBD:-768}" \
-  --n-head "${FORAGING_HEADS:-12}"
+  --n-head "${FORAGING_HEADS:-12}" \
+  --save-every 5000 \
+  --resume

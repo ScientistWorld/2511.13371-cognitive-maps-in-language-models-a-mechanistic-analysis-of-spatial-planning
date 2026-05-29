@@ -16,16 +16,18 @@ export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 if [ "${EVAL_ONLY:-0}" != "1" ]; then
   python method/train_foraging.py \
-    --output-dir checkpoints/foraging \
-    --examples "${FORAGING_EXAMPLES:-1000000}" \
+    --output-dir checkpoints/foraging_gpt2small \
+    --examples "${FORAGING_EXAMPLES:-500000}" \
     --epochs "${FORAGING_EPOCHS:-2}" \
-    --batch-size "${FORAGING_BATCH_SIZE:-16}" \
+    --batch-size "${FORAGING_BATCH_SIZE:-32}" \
     --walk-steps 120 \
     --n-layer "${FORAGING_LAYERS:-12}" \
     --n-embd "${FORAGING_EMBD:-768}" \
     --n-head "${FORAGING_HEADS:-12}" \
-    --log-every 1000
+    --log-every 1000 \
+    --save-every 5000 \
+    --resume
 fi
 
-EVAL_TRIALS="${EVAL_TRIALS:-500}" bash scripts/evaluate.sh checkpoints/foraging
+EVAL_TRIALS="${EVAL_TRIALS:-500}" bash scripts/evaluate.sh checkpoints/foraging_gpt2small
 python validate.py --compare

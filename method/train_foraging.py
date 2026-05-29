@@ -58,6 +58,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--n-head", type=int, default=8)
     parser.add_argument("--seed", type=int, default=1337)
     parser.add_argument("--log-every", type=int, default=100)
+    parser.add_argument("--save-every", type=int, default=0)
+    parser.add_argument("--resume", action="store_true")
     return parser.parse_args()
 
 
@@ -67,14 +69,34 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     dataset = ForagingDataset(args.examples, args.grid_size, args.walk_steps, args.seed)
     loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=True, collate_fn=collate, num_workers=2)
-    model = build_model(args.n_layer, args.n_embd, args.n_head, n_positions=2 * args.walk_steps + 8).to(device)
+    output_dir = Path(args.output_dir)
+    state_path = output_dir / "training_state.pt"
+    if args.resume and state_path.exists():
+        from transformers import GPT2LMHeadModel
+
+        model = GPT2LMHeadModel.from_pretrained(output_dir).to(device)
+        print(f"resumed model from {output_dir}", flush=True)
+    else:
+        model = build_model(args.n_layer, args.n_embd, args.n_head, n_positions=2 * args.walk_steps + 8).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
     total_steps = args.epochs * len(loader)
     scheduler = get_linear_schedule_with_warmup(optimizer, int(total_steps * args.warmup_ratio), total_steps)
+    global_step = 0
+    start_epoch = 0
+    seen_in_epoch = 0
+    if args.resume and state_path.exists():
+        state = torch.load(state_path, map_location="cpu")
+        optimizer.load_state_dict(state["optimizer"])
+        scheduler.load_state_dict(state["scheduler"])
+        global_step = int(state["global_step"])
+        start_epoch = int(state["epoch"])
+        seen_in_epoch = int(state.get("seen_in_epoch", 0))
+        print(f"resumed optimizer at step {global_step}, epoch {start_epoch + 1}, seen_in_epoch {seen_in_epoch}", flush=True)
     model.train()
-    step = 0
-    for epoch in range(args.epochs):
-        for batch in loader:
+    for epoch in range(start_epoch, args.epochs):
+        for batch_idx, batch in enumerate(loader):
+            if epoch == start_epoch and batch_idx < seen_in_epoch:
+                continue
             batch = {k: v.to(device) for k, v in batch.items()}
             loss = model(**batch).loss
             loss.backward()
@@ -82,12 +104,28 @@ def main() -> None:
             optimizer.step()
             scheduler.step()
             optimizer.zero_grad(set_to_none=True)
-            step += 1
-            if step % args.log_every == 0:
-                print(json.dumps({"step": step, "epoch": epoch + 1, "loss": float(loss.detach().cpu())}), flush=True)
+            global_step += 1
+            if global_step % args.log_every == 0:
+                print(json.dumps({"step": global_step, "epoch": epoch + 1, "loss": float(loss.detach().cpu())}), flush=True)
+            if args.save_every and global_step % args.save_every == 0:
+                metadata = vars(args) | {"paper_method": "Foraging random-walk causal language model", "device": str(device)}
+                save_checkpoint(model, output_dir, metadata)
+                torch.save(
+                    {
+                        "optimizer": optimizer.state_dict(),
+                        "scheduler": scheduler.state_dict(),
+                        "global_step": global_step,
+                        "epoch": epoch,
+                        "seen_in_epoch": batch_idx + 1,
+                    },
+                    state_path,
+                )
+                print(f"checkpointed {output_dir} at step {global_step}", flush=True)
     metadata = vars(args) | {"paper_method": "Foraging random-walk causal language model", "device": str(device)}
-    save_checkpoint(model.cpu(), args.output_dir, metadata)
-    print(f"saved {args.output_dir}")
+    save_checkpoint(model.cpu(), output_dir, metadata)
+    if state_path.exists():
+        state_path.unlink()
+    print(f"saved {output_dir}")
 
 
 if __name__ == "__main__":

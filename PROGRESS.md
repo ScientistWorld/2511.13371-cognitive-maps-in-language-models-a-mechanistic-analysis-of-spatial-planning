@@ -34,6 +34,7 @@
 
 - No public code release was found from the paper pages or web search, so the method is implemented from the paper description.
 - Job `dd9723b2-0f3` failed before training because package imports were not visible when Python launched scripts from subdirectories. Added package initializers and explicit `PYTHONPATH=/home/user` in entry-point scripts.
+- Job `cb6f4381-57d` was cancelled after repeated worker preemptions restarted training from step zero. Added periodic checkpoint/resume support and reduced the near-paper run to 500k examples with batch size 32 so it can finish within the observed one-hour window or resume cleanly after interruption.
 
 ## Deviations from Paper
 

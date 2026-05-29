@@ -36,5 +36,9 @@
 - Corrected evaluation job `41418dbf-609` produced similar results: valid direction accuracy 1.0, node-update accuracy 0.334, coordinate R2 0.844, and loop completion 0.024.
 - Preparing a closer-to-paper 12-layer/768-dim Foraging run on 1M examples.
 
+### [2026-05-29 09:47] - method_runs
+- Cancelled job `cb6f4381-57d` because worker drains repeatedly restarted non-resumable training.
+- Added checkpoint/resume support and prepared a shorter 12-layer/768-dim run that can resume after preemption.
+
 ## Stop Justification
 - Not stopped; scaling beyond `method_runs` toward `core_claim`.
