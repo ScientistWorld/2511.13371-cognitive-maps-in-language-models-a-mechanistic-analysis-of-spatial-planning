@@ -32,5 +32,9 @@
 - Job `4a942dec-587` improved substantially: valid direction accuracy reached 1.0 and coordinate probe R2 reached 0.844.
 - Node-update and loop-completion metrics were still weak. Corrected the node-update evaluation to match next-token prediction on the held-out walk's actual next direction.
 
+### [2026-05-29 08:55] - method_runs
+- Corrected evaluation job `41418dbf-609` produced similar results: valid direction accuracy 1.0, node-update accuracy 0.334, coordinate R2 0.844, and loop completion 0.024.
+- Preparing a closer-to-paper 12-layer/768-dim Foraging run on 1M examples.
+
 ## Stop Justification
 - Not stopped; scaling beyond `method_runs` toward `core_claim`.

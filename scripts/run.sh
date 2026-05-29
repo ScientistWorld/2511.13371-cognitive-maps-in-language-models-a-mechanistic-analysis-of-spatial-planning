@@ -14,17 +14,17 @@ set -e
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
-if [ "${EVAL_ONLY:-1}" != "1" ]; then
+if [ "${EVAL_ONLY:-0}" != "1" ]; then
   python method/train_foraging.py \
     --output-dir checkpoints/foraging \
-    --examples "${FORAGING_EXAMPLES:-500000}" \
+    --examples "${FORAGING_EXAMPLES:-1000000}" \
     --epochs "${FORAGING_EPOCHS:-2}" \
-    --batch-size "${FORAGING_BATCH_SIZE:-64}" \
+    --batch-size "${FORAGING_BATCH_SIZE:-16}" \
     --walk-steps 120 \
-    --n-layer "${FORAGING_LAYERS:-8}" \
-    --n-embd "${FORAGING_EMBD:-384}" \
-    --n-head "${FORAGING_HEADS:-8}" \
-    --log-every 200
+    --n-layer "${FORAGING_LAYERS:-12}" \
+    --n-embd "${FORAGING_EMBD:-768}" \
+    --n-head "${FORAGING_HEADS:-12}" \
+    --log-every 1000
 fi
 
 EVAL_TRIALS="${EVAL_TRIALS:-500}" bash scripts/evaluate.sh checkpoints/foraging

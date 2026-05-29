@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: method_runs
-notes: "Evaluation-only rerun on existing scaled checkpoint after correcting node-update evaluation to use the held-out walk's actual next direction."
+notes: "Closer-to-paper Foraging run: 1M randomized 120-step walks, 2 epochs, batch 16, 12-layer/768-dim GPT-style model, then full evaluation."

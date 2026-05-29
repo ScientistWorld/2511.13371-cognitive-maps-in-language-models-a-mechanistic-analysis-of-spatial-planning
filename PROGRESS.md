@@ -21,12 +21,13 @@
   - `coordinate_r2`: 0.844
   - `loop_completion_accuracy`: 0.030
 - The scaled run shows non-trivial map-like representation and legal navigation, but node update and loop completion remain below the paper. I corrected evaluation of `node_given_direction_accuracy` to use the held-out walk's actual next direction, matching the paper's next-token procedure.
+- Corrected evaluation job `41418dbf-609` gave `node_given_direction_accuracy` 0.334, `coordinate_r2` 0.844, and `loop_completion_accuracy` 0.024. The core representation is emerging, but not enough for the full core claim.
 
 ## Remaining
 
 - Run the smoke job and inspect `scores.json`.
 - Scale training toward the 120-step, two-epoch Foraging setup until the coordinate probe and navigation metrics support the core claim.
-- Re-evaluate the existing checkpoint with the corrected node-update metric before deciding whether to spend more GPU time on training.
+- Run a closer-to-paper Foraging configuration: 1M examples, 120-step walks, 2 epochs, batch size 16, 12 layers, 768 hidden size.
 - Optionally add SP-Hamiltonian and SP-Random Walk reproductions after the Foraging core claim is established.
 
 ## Issues
@@ -38,3 +39,4 @@
 
 - Scale: the paper used GPT-2 small, 1M training examples, 120-step walks, and two epochs. The first submitted job uses a smaller GPT-2 style transformer and fewer examples as a smoke test. The data generation, causal next-token objective, random node naming, and analysis procedure are preserved.
 - The next submitted job remains smaller than GPT-2 small but moves to 500k examples, 120-step walks, and two epochs to test whether the core effect emerges at moderate scale.
+- The next submitted job uses the paper's example count, walk length, epoch count, and GPT-2-small depth/width, while retaining the same custom symbolic vocabulary implementation.
