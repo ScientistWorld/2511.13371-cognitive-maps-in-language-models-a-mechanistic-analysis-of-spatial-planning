@@ -5,15 +5,21 @@
 - Read the paper and identified the core reproducible claim: passive random-walk causal LM training can produce map-like spatial representations.
 - Implemented procedural randomized grid generation, Foraging Model training, and independent evaluation code.
 - Added scoring for behavioral navigation, coordinate probing, and direction-token ablation.
+- Job `a41da72b-f8e` completed the full train-save-evaluate loop on a small smoke configuration, establishing `method_runs`.
 
 ## Results
 
-- No compute results yet. A first GPU smoke job is prepared to train a scaled Foraging transformer and write `scoring/scores.json`.
+- Smoke job `a41da72b-f8e`, scaled 4-layer model, 8k examples, 1 epoch:
+  - `valid_direction_accuracy`: 0.783
+  - `node_given_direction_accuracy`: 0.000
+  - `coordinate_r2`: 0.100
+  - `loop_completion_accuracy`: 0.000
+- These numbers show the pipeline runs but do not support the core claim. The next job scales examples, context length, and model width/depth.
 
 ## Remaining
 
 - Run the smoke job and inspect `scores.json`.
-- If the method runs cleanly, scale training toward the 120-step, two-epoch Foraging setup until the coordinate probe and navigation metrics support the core claim.
+- Scale training toward the 120-step, two-epoch Foraging setup until the coordinate probe and navigation metrics support the core claim.
 - Optionally add SP-Hamiltonian and SP-Random Walk reproductions after the Foraging core claim is established.
 
 ## Issues
@@ -24,3 +30,4 @@
 ## Deviations from Paper
 
 - Scale: the paper used GPT-2 small, 1M training examples, 120-step walks, and two epochs. The first submitted job uses a smaller GPT-2 style transformer and fewer examples as a smoke test. The data generation, causal next-token objective, random node naming, and analysis procedure are preserved.
+- The next submitted job remains smaller than GPT-2 small but moves to 500k examples, 120-step walks, and two epochs to test whether the core effect emerges at moderate scale.

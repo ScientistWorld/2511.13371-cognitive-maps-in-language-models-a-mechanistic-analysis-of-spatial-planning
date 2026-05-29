@@ -21,10 +21,10 @@ export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 bash scripts/method.sh \
   --output-dir checkpoints/foraging \
-  --examples "${FORAGING_EXAMPLES:-120000}" \
+  --examples "${FORAGING_EXAMPLES:-500000}" \
   --epochs "${FORAGING_EPOCHS:-2}" \
-  --batch-size "${FORAGING_BATCH_SIZE:-32}" \
+  --batch-size "${FORAGING_BATCH_SIZE:-64}" \
   --walk-steps 120 \
   --n-layer "${FORAGING_LAYERS:-8}" \
-  --n-embd "${FORAGING_EMBD:-256}" \
+  --n-embd "${FORAGING_EMBD:-384}" \
   --n-head "${FORAGING_HEADS:-8}"

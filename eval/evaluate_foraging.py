@@ -145,7 +145,8 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = GPT2LMHeadModel.from_pretrained(args.checkpoint).to(device).eval()
     nav = eval_navigation(model, device, args.trials, args.seed)
-    r2, cosine = linear_probe_r2(model, device, args.seed + 1, layer=max(0, len(model.transformer.h) - 1))
+    probe_layer = min(7, len(model.transformer.h) - 1)
+    r2, cosine = linear_probe_r2(model, device, args.seed + 1, layer=probe_layer)
     loop = eval_loop_ablation(model, device, max(50, args.trials // 3), args.seed + 2)
     result = {
         "experiments": {

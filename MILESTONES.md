@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -24,5 +24,9 @@
 - Reviewed failed smoke job `dd9723b2-0f3`.
 - Fixed package import setup; the job did not reach model training, so no milestone advance yet.
 
+### [2026-05-29 08:23] - method_runs
+- Job `a41da72b-f8e` trained a scaled Foraging transformer, saved a checkpoint, evaluated it, and passed workspace validation.
+- Results were below core-claim quality, so the next job scales training substantially.
+
 ## Stop Justification
-- Not stopped; first compute job is being submitted.
+- Not stopped; scaling beyond `method_runs` toward `core_claim`.

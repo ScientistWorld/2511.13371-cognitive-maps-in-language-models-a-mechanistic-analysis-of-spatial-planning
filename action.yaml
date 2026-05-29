@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "Retry GPU smoke test after fixing package imports; train a scaled Foraging GPT-style model, evaluate navigation/probe/ablation metrics, and validate scores."
+test: false
+milestone: method_runs
+notes: "Scaled Foraging reproduction run: 500k randomized 120-step walks, 2 epochs, 8-layer GPT-style model, then evaluation for navigation, coordinate probing, and direction ablation."
