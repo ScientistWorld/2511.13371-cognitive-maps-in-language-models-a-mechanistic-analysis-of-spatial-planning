@@ -19,6 +19,7 @@
 ## Issues
 
 - No public code release was found from the paper pages or web search, so the method is implemented from the paper description.
+- Job `dd9723b2-0f3` failed before training because package imports were not visible when Python launched scripts from subdirectories. Added package initializers and explicit `PYTHONPATH=/home/user` in entry-point scripts.
 
 ## Deviations from Paper
 

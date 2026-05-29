@@ -20,5 +20,9 @@
 - Implemented randomized grid-walk data generation, GPT-style causal LM training, and independent evaluator for navigation, coordinate probing, and direction-token ablation.
 - Prepared the first GPU smoke job; no method run has completed yet.
 
+### [2026-05-29 08:13] - none
+- Reviewed failed smoke job `dd9723b2-0f3`.
+- Fixed package import setup; the job did not reach model training, so no milestone advance yet.
+
 ## Stop Justification
 - Not stopped; first compute job is being submitted.

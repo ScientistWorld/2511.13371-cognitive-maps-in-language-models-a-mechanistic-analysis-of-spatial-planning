@@ -12,6 +12,7 @@
 set -e
 
 cd /home/user
+export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
 python method/train_foraging.py \
   --output-dir checkpoints/foraging \
