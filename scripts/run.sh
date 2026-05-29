@@ -14,16 +14,18 @@ set -e
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
-python method/train_foraging.py \
-  --output-dir checkpoints/foraging \
-  --examples "${FORAGING_EXAMPLES:-500000}" \
-  --epochs "${FORAGING_EPOCHS:-2}" \
-  --batch-size "${FORAGING_BATCH_SIZE:-64}" \
-  --walk-steps 120 \
-  --n-layer "${FORAGING_LAYERS:-8}" \
-  --n-embd "${FORAGING_EMBD:-384}" \
-  --n-head "${FORAGING_HEADS:-8}" \
-  --log-every 200
+if [ "${EVAL_ONLY:-1}" != "1" ]; then
+  python method/train_foraging.py \
+    --output-dir checkpoints/foraging \
+    --examples "${FORAGING_EXAMPLES:-500000}" \
+    --epochs "${FORAGING_EPOCHS:-2}" \
+    --batch-size "${FORAGING_BATCH_SIZE:-64}" \
+    --walk-steps 120 \
+    --n-layer "${FORAGING_LAYERS:-8}" \
+    --n-embd "${FORAGING_EMBD:-384}" \
+    --n-head "${FORAGING_HEADS:-8}" \
+    --log-every 200
+fi
 
-EVAL_TRIALS="${EVAL_TRIALS:-300}" bash scripts/evaluate.sh checkpoints/foraging
+EVAL_TRIALS="${EVAL_TRIALS:-500}" bash scripts/evaluate.sh checkpoints/foraging
 python validate.py --compare

@@ -15,11 +15,18 @@
   - `coordinate_r2`: 0.100
   - `loop_completion_accuracy`: 0.000
 - These numbers show the pipeline runs but do not support the core claim. The next job scales examples, context length, and model width/depth.
+- Scaled job `4a942dec-587`, 8-layer/384-dim model, 500k examples, 2 epochs:
+  - `valid_direction_accuracy`: 1.000
+  - `node_given_direction_accuracy`: 0.313
+  - `coordinate_r2`: 0.844
+  - `loop_completion_accuracy`: 0.030
+- The scaled run shows non-trivial map-like representation and legal navigation, but node update and loop completion remain below the paper. I corrected evaluation of `node_given_direction_accuracy` to use the held-out walk's actual next direction, matching the paper's next-token procedure.
 
 ## Remaining
 
 - Run the smoke job and inspect `scores.json`.
 - Scale training toward the 120-step, two-epoch Foraging setup until the coordinate probe and navigation metrics support the core claim.
+- Re-evaluate the existing checkpoint with the corrected node-update metric before deciding whether to spend more GPU time on training.
 - Optionally add SP-Hamiltonian and SP-Random Walk reproductions after the Foraging core claim is established.
 
 ## Issues

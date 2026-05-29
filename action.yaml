@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: method_runs
-notes: "Scaled Foraging reproduction run: 500k randomized 120-step walks, 2 epochs, 8-layer GPT-style model, then evaluation for navigation, coordinate probing, and direction ablation."
+notes: "Evaluation-only rerun on existing scaled checkpoint after correcting node-update evaluation to use the held-out walk's actual next direction."

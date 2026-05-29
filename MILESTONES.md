@@ -28,5 +28,9 @@
 - Job `a41da72b-f8e` trained a scaled Foraging transformer, saved a checkpoint, evaluated it, and passed workspace validation.
 - Results were below core-claim quality, so the next job scales training substantially.
 
+### [2026-05-29 08:45] - method_runs
+- Job `4a942dec-587` improved substantially: valid direction accuracy reached 1.0 and coordinate probe R2 reached 0.844.
+- Node-update and loop-completion metrics were still weak. Corrected the node-update evaluation to match next-token prediction on the held-out walk's actual next direction.
+
 ## Stop Justification
 - Not stopped; scaling beyond `method_runs` toward `core_claim`.

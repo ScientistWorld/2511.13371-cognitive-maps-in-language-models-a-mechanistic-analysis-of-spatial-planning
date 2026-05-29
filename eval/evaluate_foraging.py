@@ -62,8 +62,8 @@ def eval_navigation(model, device: torch.device, trials: int, seed: int, grid_si
             rev_logit = logits[TOKEN_TO_ID[rev]].item()
             others = [logits[TOKEN_TO_ID[d]].item() for d in valid if d != rev]
             reverse_bias.append(rev_logit - sum(others) / len(others))
-        direction = rng.choice(valid)
-        next_coord = grid.step(current, direction)
+        direction = tokens[1 + 2 * step]
+        next_coord = coords[step + 1]
         pred_node, _ = top_id(model, encode(prefix + [direction], add_eos=False), device)
         node_given_dir += int(ID_TO_TOKEN[pred_node] == grid.coord_to_name[next_coord])
         total += 1
