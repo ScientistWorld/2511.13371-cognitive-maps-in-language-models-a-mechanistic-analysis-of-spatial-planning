@@ -40,16 +40,26 @@ def top_id(model, ids: list[int], device: torch.device, ablate_layer: int | None
     return int(torch.argmax(logits).item()), logits.detach().cpu()
 
 
-def eval_navigation(model, device: torch.device, trials: int, seed: int, grid_size: int = 4) -> dict[str, float]:
+def eval_navigation(
+    model,
+    device: torch.device,
+    trials: int,
+    seed: int,
+    grid_size: int = 4,
+    walk_steps: int = 120,
+    min_context_steps: int = 30,
+) -> dict[str, float]:
     rng = random.Random(seed)
     valid_dir = 0
     node_given_dir = 0
+    covered_node_given_dir = 0
     reverse_bias = []
     total = 0
+    covered_total = 0
     for _ in range(trials):
         grid = Grid.random(grid_size, rng)
-        tokens, coords = random_walk_tokens(grid, 60, rng)
-        step = rng.randint(4, 55)
+        tokens, coords = random_walk_tokens(grid, walk_steps, rng)
+        step = rng.randint(min_context_steps, walk_steps - 1)
         prefix = tokens[: 1 + 2 * step]
         current = coords[step]
         pred_id, logits = top_id(model, encode(prefix, add_eos=False), device)
@@ -66,10 +76,15 @@ def eval_navigation(model, device: torch.device, trials: int, seed: int, grid_si
         next_coord = coords[step + 1]
         pred_node, _ = top_id(model, encode(prefix + [direction], add_eos=False), device)
         node_given_dir += int(ID_TO_TOKEN[pred_node] == grid.coord_to_name[next_coord])
+        if next_coord in coords[: step + 1]:
+            covered_node_given_dir += int(ID_TO_TOKEN[pred_node] == grid.coord_to_name[next_coord])
+            covered_total += 1
         total += 1
     return {
         "valid_direction_accuracy": valid_dir / total,
         "node_given_direction_accuracy": node_given_dir / total,
+        "covered_node_given_direction_accuracy": covered_node_given_dir / max(1, covered_total),
+        "covered_node_fraction": covered_total / total,
         "reverse_bias": sum(reverse_bias) / max(1, len(reverse_bias)),
     }
 
@@ -140,11 +155,20 @@ def main() -> None:
     parser.add_argument("--checkpoint", default="checkpoints/foraging")
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument("--trials", type=int, default=300)
+    parser.add_argument("--walk-steps", type=int, default=120)
+    parser.add_argument("--min-context-steps", type=int, default=30)
     parser.add_argument("--seed", type=int, default=2026)
     args = parser.parse_args()
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = GPT2LMHeadModel.from_pretrained(args.checkpoint).to(device).eval()
-    nav = eval_navigation(model, device, args.trials, args.seed)
+    nav = eval_navigation(
+        model,
+        device,
+        args.trials,
+        args.seed,
+        walk_steps=args.walk_steps,
+        min_context_steps=args.min_context_steps,
+    )
     probe_layer = min(7, len(model.transformer.h) - 1)
     r2, cosine = linear_probe_r2(model, device, args.seed + 1, layer=probe_layer)
     loop = eval_loop_ablation(model, device, max(50, args.trials // 3), args.seed + 2)
@@ -155,6 +179,8 @@ def main() -> None:
                     "random_valid_baseline": {
                         "valid_direction_accuracy": 1.0,
                         "node_given_direction_accuracy": 1 / len(NODE_TOKENS),
+                        "covered_node_given_direction_accuracy": 1 / len(NODE_TOKENS),
+                        "covered_node_fraction": 1.0,
                         "reverse_bias": 0.0,
                     },
                     "foraging_model": nav,

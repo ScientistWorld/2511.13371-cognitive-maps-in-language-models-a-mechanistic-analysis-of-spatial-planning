@@ -2,17 +2,6 @@
 
 **Current: method_runs**
 
-<!-- Milestone levels (update "Current" above as you progress):
-  none             — just started, no meaningful progress yet
-  method_runs      — the paper's method executes end-to-end without errors
-  core_claim       — minimum experiment supports the paper's central claim
-  core_claim_plus  — core claim reproduced on additional settings
-  secondary_claims — secondary results or contributions reproduced
-  majority         — more than half of reported results reproduced
-  near_complete    — most results reproduced, only minor gaps remain
-  full             — all reported results reproduced
--->
-
 ## Progress Log
 
 ### [2026-05-29 08:04] - none
@@ -39,6 +28,11 @@
 ### [2026-05-29 09:47] - method_runs
 - Cancelled job `cb6f4381-57d` because worker drains repeatedly restarted non-resumable training.
 - Added checkpoint/resume support and prepared a shorter 12-layer/768-dim run that can resume after preemption.
+
+### [2026-05-31 23:30] - method_runs
+- Implemented the paper's Foraging Model training procedure: GPT-2-style causal language modelling on randomized 4x4 grid random walks with regenerated two-letter node names.
+- Implemented independent evaluation for legal next-step prediction, deterministic node updates, coordinate probing, and direction-token ablation without importing from `method/`.
+- Earlier submitted jobs completed train-save-evaluate cycles; the method runs end-to-end, but current scores are not yet strong enough for `core_claim`.
 
 ## Stop Justification
 - Not stopped; scaling beyond `method_runs` toward `core_claim`.

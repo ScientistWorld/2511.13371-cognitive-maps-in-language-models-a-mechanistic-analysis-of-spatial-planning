@@ -11,5 +11,13 @@ set -e
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
+OUTPUT_DIR="checkpoints/foraging"
+ARGS=("$@")
+for ((i=0; i<${#ARGS[@]}; i++)); do
+  if [ "${ARGS[$i]}" = "--output-dir" ] && [ $((i + 1)) -lt ${#ARGS[@]} ]; then
+    OUTPUT_DIR="${ARGS[$((i + 1))]}"
+  fi
+done
+
 python method/train_foraging.py "$@"
-bash scripts/evaluate.sh checkpoints/foraging
+bash scripts/evaluate.sh "$OUTPUT_DIR"

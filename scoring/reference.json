@@ -3,10 +3,12 @@
     "foraging_random_walk_navigation": {
       "description": "Foraging model next-step navigation on randomized named grids; benefit is valid movement and deterministic node update, constraint is low reverse-move bias at long context.",
       "weight": 0.4,
-      "primary_metric": "node_given_direction_accuracy",
+      "primary_metric": "covered_node_given_direction_accuracy",
       "metrics": {
         "valid_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0},
         "node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 0.8},
+        "covered_node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0},
+        "covered_node_fraction": {"higher_is_better": true, "coefficient": 0.1},
         "reverse_bias": {"higher_is_better": false, "coefficient": -0.2}
       },
       "results": {
@@ -14,12 +16,16 @@
           "type": "baseline",
           "valid_direction_accuracy": 1.0,
           "node_given_direction_accuracy": 0.00148,
+          "covered_node_given_direction_accuracy": 0.00148,
+          "covered_node_fraction": 1.0,
           "reverse_bias": 0.0
         },
         "foraging_model": {
           "type": "proposed",
           "valid_direction_accuracy": 0.983,
           "node_given_direction_accuracy": 1.0,
+          "covered_node_given_direction_accuracy": 1.0,
+          "covered_node_fraction": 1.0,
           "reverse_bias": 0.0
         }
       }

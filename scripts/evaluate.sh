@@ -29,8 +29,12 @@ mkdir -p scoring
 
 CHECKPOINT="${1:-checkpoints/foraging}"
 TRIALS="${EVAL_TRIALS:-300}"
+WALK_STEPS="${EVAL_WALK_STEPS:-120}"
+MIN_CONTEXT_STEPS="${EVAL_MIN_CONTEXT_STEPS:-30}"
 
 python eval/evaluate_foraging.py \
   --checkpoint "$CHECKPOINT" \
   --trials "$TRIALS" \
+  --walk-steps "$WALK_STEPS" \
+  --min-context-steps "$MIN_CONTEXT_STEPS" \
   --output scoring/scores.json
