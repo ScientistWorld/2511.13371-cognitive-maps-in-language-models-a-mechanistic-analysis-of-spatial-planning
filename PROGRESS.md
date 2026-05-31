@@ -35,9 +35,9 @@
 - No public code release was found from the paper pages or web search, so the method is implemented from the paper description.
 - Job `dd9723b2-0f3` failed before training because package imports were not visible when Python launched scripts from subdirectories. Added package initializers and explicit `PYTHONPATH=/home/user` in entry-point scripts.
 - Job `cb6f4381-57d` was cancelled after repeated worker preemptions restarted training from step zero. Added periodic checkpoint/resume support and reduced the near-paper run to 500k examples with batch size 32 so it can finish within the observed one-hour window or resume cleanly after interruption.
+- Follow-up audit fixed resume determinism by using deterministic dataset order; every index already generates a unique randomized grid from its seed, so no stochastic diversity is lost.
 
 ## Deviations from Paper
 
 - Scale: the paper used GPT-2 small, 1M training examples, 120-step walks, and two epochs. The first submitted job uses a smaller GPT-2 style transformer and fewer examples as a smoke test. The data generation, causal next-token objective, random node naming, and analysis procedure are preserved.
-- The next submitted job remains smaller than GPT-2 small but moves to 500k examples, 120-step walks, and two epochs to test whether the core effect emerges at moderate scale.
 - The next submitted job uses the paper's example count, batch size, walk length, epoch count, and GPT-2-small depth/width, while retaining the same custom symbolic vocabulary implementation.

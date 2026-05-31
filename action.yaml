@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: method_runs
-notes: "Run near-paper Foraging training: GPT-2-small shape, 1M random-walk examples, 120 steps, 2 epochs, then evaluate navigation, coordinate probe, and direction ablation."
+notes: "Continuation audit restored method_runs, fixed deterministic resume/reproduce defaults, then run near-paper Foraging training: GPT-2-small shape, 1M random-walk examples, 120 steps, 2 epochs, and evaluate."

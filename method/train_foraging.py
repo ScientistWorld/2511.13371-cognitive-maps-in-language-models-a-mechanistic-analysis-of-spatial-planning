@@ -68,7 +68,9 @@ def main() -> None:
     torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     dataset = ForagingDataset(args.examples, args.grid_size, args.walk_steps, args.seed)
-    loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=True, collate_fn=collate, num_workers=2)
+    # Each index deterministically generates an independent randomized grid, so
+    # sequential sampling is still stochastic while making checkpoint resume exact.
+    loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=False, collate_fn=collate, num_workers=2)
     output_dir = Path(args.output_dir)
     state_path = output_dir / "training_state.pt"
     if args.resume and state_path.exists():

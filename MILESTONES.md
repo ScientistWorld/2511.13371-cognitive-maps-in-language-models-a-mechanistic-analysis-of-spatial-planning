@@ -34,5 +34,10 @@
 - Implemented independent evaluation for legal next-step prediction, deterministic node updates, coordinate probing, and direction-token ablation without importing from `method/`.
 - Earlier submitted jobs completed train-save-evaluate cycles; the method runs end-to-end, but current scores are not yet strong enough for `core_claim`.
 
+### [2026-05-31 23:32] - method_runs
+- Audited the continuation workspace from a reset start. The implementation is a real Foraging reproduction rather than a surrogate, and prior completed jobs justify restoring `method_runs`.
+- Fixed deterministic resume behavior and aligned `scripts/reproduce.sh` with the near-paper training configuration.
+- Resubmitting the GPT-2-small-shaped near-paper run to push from `method_runs` toward `core_claim`.
+
 ## Stop Justification
 - Not stopped; scaling beyond `method_runs` toward `core_claim`.
