@@ -16,7 +16,8 @@
 
 set -e
 
-cd /home/user
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
 
 mkdir -p data/downloads
 echo "No external datasets or pretrained weights are required; data is generated procedurally from tracked code."

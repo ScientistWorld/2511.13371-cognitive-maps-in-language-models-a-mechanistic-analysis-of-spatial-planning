@@ -4,8 +4,9 @@
 
 set -e
 
-cd /home/user
-export PYTHONPATH=/home/user:${PYTHONPATH:-}
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+export PYTHONPATH="$ROOT:${PYTHONPATH:-}"
 
 SP_H_DIR="${SP_H_CHECKPOINT_DIR:-checkpoints/sp_hamiltonian}"
 SP_RW_DIR="${SP_RW_CHECKPOINT_DIR:-checkpoints/sp_random_walk}"

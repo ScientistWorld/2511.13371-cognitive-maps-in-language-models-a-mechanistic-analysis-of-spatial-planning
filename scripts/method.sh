@@ -8,8 +8,9 @@
 
 set -e
 
-cd /home/user
-export PYTHONPATH=/home/user:${PYTHONPATH:-}
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+export PYTHONPATH="$ROOT:${PYTHONPATH:-}"
 
 OUTPUT_DIR="checkpoints/foraging"
 ARGS=("$@")

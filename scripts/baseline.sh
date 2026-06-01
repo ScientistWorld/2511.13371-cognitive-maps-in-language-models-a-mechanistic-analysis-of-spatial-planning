@@ -15,6 +15,7 @@
 
 set -e
 
-cd /home/user
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
 
 echo "The random-valid baseline is computed by eval/evaluate_foraging.py and written alongside model scores."

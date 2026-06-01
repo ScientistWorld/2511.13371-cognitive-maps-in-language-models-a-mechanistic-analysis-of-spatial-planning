@@ -7,8 +7,9 @@
 
 set -e
 
-cd /home/user
-export PYTHONPATH=/home/user:${PYTHONPATH:-}
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+export PYTHONPATH="$ROOT:${PYTHONPATH:-}"
 
 SP_EVAL_TRIALS="${SP_EVAL_TRIALS:-200}"
 SP_DUMP_SAMPLES="${SP_DUMP_SAMPLES:-0}"
