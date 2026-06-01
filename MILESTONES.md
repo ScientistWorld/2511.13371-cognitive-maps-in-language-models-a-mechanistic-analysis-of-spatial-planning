@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-01 03:20] - core_claim_plus
+- Job `e6365332-45d` finished successfully and improved SP-H from 0.000 to 0.020 exact path accuracy under the strict goal-reaching evaluator.
+- This is a real but small shortest-path signal, not enough to claim `secondary_claims`; the validated milestone remains `core_claim_plus`.
+- Prepared another SP-H continuation from `checkpoints/sp_hamiltonian_paper`, increasing the continuation window to 6,000 optimizer steps over 10 epochs.
+
 ### [2026-06-01 03:05] - core_claim_plus
 - Job `3d249479-ca4` finished successfully, but the fresh GPT-2-small SP-H/SP-RW run still produced 0.000 exact shortest-path accuracy, so no higher milestone is claimed.
 - Generation samples show SP-H has learned to copy the requested start node but not the correct edge/node sequence; SP-RW often terminates immediately after the start node.

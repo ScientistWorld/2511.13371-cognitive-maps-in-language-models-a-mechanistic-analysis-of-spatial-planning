@@ -14,6 +14,10 @@
   - `sp_random_walk_model` exact path accuracy: 0.000, valid plan rate: 0.020, token accuracy: 0.259
 - The SP failure is now treated as a training-protocol/scale issue rather than an evaluation issue. I updated SP training to more closely match the released scripts: shuffled examples, AdamW beta2 0.98, cosine learning-rate schedule, gradient accumulation, and optional fp16 for GPT-2-small scale.
 - Job `3d249479-ca4` trained fresh GPT-2-small-scale SP checkpoints and completed evaluation, but SP-H exact path accuracy was still 0.000 and SP-RW exact path accuracy was still 0.000. SP-H generations copy the start node but then emit invalid edge/node pairs; SP-RW often emits `start [EOS]`. I tightened `valid_plan_rate` so it now requires reaching the requested goal, not just producing a syntactically valid zero-length path.
+- Job `e6365332-45d` continued the GPT-2-small SP-H checkpoint for 5,000 more optimizer steps. Loss fell from about 1.52 to the 0.85-0.93 range and strict SP-H exact path accuracy became nonzero:
+  - `sp_hamiltonian_model` exact path accuracy: 0.020, valid plan rate: 0.020, token accuracy: 0.293
+  - `sp_random_walk_model` exact path accuracy: 0.000, valid plan rate: 0.000, token accuracy: 0.116
+  The result is still far below the paper's shortest-path claim, but it shows the faithful SP-H training run is starting to produce complete goal-reaching shortest paths.
 
 ## Results
 
@@ -56,7 +60,7 @@
 
 ## Remaining
 
-- Submitted next: continue only `checkpoints/sp_hamiltonian_paper` for a longer GPT-2-small-scale SP-H run, then re-evaluate both SP checkpoints with the stricter goal-reaching `valid_plan_rate`. SP-RW will be retrained only after SP-H begins producing exact or at least goal-reaching paths.
+- Submitted next: continue only `checkpoints/sp_hamiltonian_paper` for another GPT-2-small-scale SP-H block, now configured for up to 6,000 optimizer steps over 10 epochs before re-evaluating both SP checkpoints with the strict goal-reaching `valid_plan_rate`. SP-RW will be retrained only after SP-H produces a stronger exact/valid path signal.
 - Optional future work: continue the near-paper Foraging training toward the full two-epoch paper setting and re-evaluate with more trials.
 - Optional future work: train to the full paper budget to reduce the `5 x 5` reverse bias and close the gap to the paper's 0.983 larger-grid result.
 
