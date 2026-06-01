@@ -5,29 +5,33 @@
         "random_valid_baseline": {
           "valid_direction_accuracy": 1.0,
           "node_given_direction_accuracy": 0.0014792899408284023,
+          "covered_node_given_direction_accuracy": 0.0014792899408284023,
+          "covered_node_fraction": 1.0,
           "reverse_bias": 0.0
         },
         "foraging_model": {
           "valid_direction_accuracy": 1.0,
-          "node_given_direction_accuracy": 0.334,
-          "reverse_bias": 0.10397756417592363
+          "node_given_direction_accuracy": 0.9566666666666667,
+          "covered_node_given_direction_accuracy": 1.0,
+          "covered_node_fraction": 0.9566666666666667,
+          "reverse_bias": 0.002916137907240118
         }
       }
     },
     "foraging_coordinate_probe": {
       "results": {
         "foraging_model": {
-          "coordinate_r2": 0.8442951589822769,
-          "coordinate_axis_cosine_abs": 0.12246432900428772
+          "coordinate_r2": 0.8588187545537949,
+          "coordinate_axis_cosine_abs": 0.015320003032684326
         }
       }
     },
     "foraging_direction_ablation": {
       "results": {
         "foraging_model": {
-          "loop_completion_accuracy": 0.024096385542168676,
-          "early_direction_ablation_accuracy": 0.0,
-          "late_direction_ablation_accuracy": 0.024096385542168676
+          "loop_completion_accuracy": 1.0,
+          "early_direction_ablation_accuracy": 0.01,
+          "late_direction_ablation_accuracy": 1.0
         }
       }
     }
