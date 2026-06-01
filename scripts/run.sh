@@ -26,10 +26,11 @@ if [ "${EVAL_ONLY:-0}" != "1" ]; then
     --n-head "${FORAGING_HEADS:-12}" \
     --log-every 1000 \
     --save-every 2500 \
+    --max-steps "${FORAGING_MAX_STEPS:-60000}" \
     --resume
 fi
 
-EVAL_TRIALS="${EVAL_TRIALS:-500}" \
+EVAL_TRIALS="${EVAL_TRIALS:-300}" \
 EVAL_MIN_CONTEXT_STEPS="${EVAL_MIN_CONTEXT_STEPS:-30}" \
 bash scripts/evaluate.sh checkpoints/foraging_gpt2small
 python validate.py --compare

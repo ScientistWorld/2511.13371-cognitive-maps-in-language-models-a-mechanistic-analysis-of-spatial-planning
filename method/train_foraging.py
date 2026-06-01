@@ -59,6 +59,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seed", type=int, default=1337)
     parser.add_argument("--log-every", type=int, default=100)
     parser.add_argument("--save-every", type=int, default=0)
+    parser.add_argument("--max-steps", type=int, default=0, help="Stop at this absolute global step; 0 means train to epochs.")
     parser.add_argument("--resume", action="store_true")
     return parser.parse_args()
 
@@ -95,10 +96,17 @@ def main() -> None:
         seen_in_epoch = int(state.get("seen_in_epoch", 0))
         print(f"resumed optimizer at step {global_step}, epoch {start_epoch + 1}, seen_in_epoch {seen_in_epoch}", flush=True)
     model.train()
+    should_stop = bool(args.max_steps and global_step >= args.max_steps)
+    current_epoch = start_epoch
+    current_seen_in_epoch = seen_in_epoch
     for epoch in range(start_epoch, args.epochs):
+        if should_stop:
+            break
         for batch_idx, batch in enumerate(loader):
             if epoch == start_epoch and batch_idx < seen_in_epoch:
                 continue
+            current_epoch = epoch
+            current_seen_in_epoch = batch_idx + 1
             batch = {k: v.to(device) for k, v in batch.items()}
             loss = model(**batch).loss
             loss.backward()
@@ -123,9 +131,25 @@ def main() -> None:
                     state_path,
                 )
                 print(f"checkpointed {output_dir} at step {global_step}", flush=True)
+            if args.max_steps and global_step >= args.max_steps:
+                should_stop = True
+                break
     metadata = vars(args) | {"paper_method": "Foraging random-walk causal language model", "device": str(device)}
     save_checkpoint(model.cpu(), output_dir, metadata)
-    if state_path.exists():
+    unfinished = bool(args.max_steps and global_step < total_steps)
+    if unfinished:
+        torch.save(
+            {
+                "optimizer": optimizer.state_dict(),
+                "scheduler": scheduler.state_dict(),
+                "global_step": global_step,
+                "epoch": current_epoch,
+                "seen_in_epoch": current_seen_in_epoch,
+            },
+            state_path,
+        )
+        print(f"saved resumable state at step {global_step}", flush=True)
+    elif state_path.exists():
         state_path.unlink()
     print(f"saved {output_dir}")
 

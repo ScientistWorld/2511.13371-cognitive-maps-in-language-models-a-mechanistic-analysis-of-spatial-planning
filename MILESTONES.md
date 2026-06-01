@@ -39,5 +39,9 @@
 - Fixed deterministic resume behavior and aligned `scripts/reproduce.sh` with the near-paper training configuration.
 - Resubmitting the GPT-2-small-shaped near-paper run to push from `method_runs` toward `core_claim`.
 
+### [2026-06-01 00:35] - method_runs
+- Job `2ea32abe-47d` trained the near-paper Foraging model to step 56,000 with stable loss near 1.0, then hit the scheduler's one-hour timeout before evaluation.
+- Added an absolute max-step cap so the next job resumes from the checkpoint, exits cleanly around step 60,000, writes `scores.json`, and preserves resumable state for later chunks.
+
 ## Stop Justification
 - Not stopped; scaling beyond `method_runs` toward `core_claim`.
