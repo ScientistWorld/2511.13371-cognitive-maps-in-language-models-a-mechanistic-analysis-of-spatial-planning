@@ -13,6 +13,10 @@ FP16_FLAG=""
 if [ "${SP_FP16:-1}" = "1" ]; then
   FP16_FLAG="--fp16"
 fi
+RESET_OPT_FLAG=""
+if [ "${SP_RESET_OPTIMIZER_STATE:-0}" = "1" ]; then
+  RESET_OPT_FLAG="--reset-optimizer-state"
+fi
 
 python method/train_shortest_path.py \
   --output-dir "$SP_H_DIR" \
@@ -20,7 +24,7 @@ python method/train_shortest_path.py \
   --examples "${SP_H_EXAMPLES:-240000}" \
   --epochs "${SP_H_EPOCHS:-6}" \
   --batch-size "${SP_H_BATCH_SIZE:-256}" \
-  --lr 1e-4 \
+  --lr "${SP_H_LR:-1e-4}" \
   --lr-scheduler "${SP_LR_SCHEDULER:-cosine}" \
   --adam-beta2 "${SP_ADAM_BETA2:-0.98}" \
   --gradient-accumulation-steps "${SP_H_GRAD_ACCUM:-1}" \
@@ -30,6 +34,7 @@ python method/train_shortest_path.py \
   --save-every "${SP_SAVE_EVERY:-1000}" \
   --max-steps "${SP_H_MAX_STEPS:-0}" \
   --resume \
+  $RESET_OPT_FLAG \
   $FP16_FLAG
 
 if [ "${SP_SKIP_RW:-0}" != "1" ]; then
@@ -40,7 +45,7 @@ if [ "${SP_SKIP_RW:-0}" != "1" ]; then
     --examples "${SP_RW_EXAMPLES:-120000}" \
     --epochs "${SP_RW_EPOCHS:-6}" \
     --batch-size "${SP_RW_BATCH_SIZE:-128}" \
-    --lr 1e-5 \
+    --lr "${SP_RW_LR:-1e-5}" \
     --lr-scheduler "${SP_LR_SCHEDULER:-cosine}" \
     --adam-beta2 "${SP_ADAM_BETA2:-0.98}" \
     --gradient-accumulation-steps "${SP_RW_GRAD_ACCUM:-1}" \
@@ -50,6 +55,7 @@ if [ "${SP_SKIP_RW:-0}" != "1" ]; then
     --save-every "${SP_SAVE_EVERY:-1000}" \
     --max-steps "${SP_RW_MAX_STEPS:-0}" \
     --resume \
+    $RESET_OPT_FLAG \
     $FP16_FLAG
 fi
 

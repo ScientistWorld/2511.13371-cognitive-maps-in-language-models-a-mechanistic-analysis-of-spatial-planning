@@ -95,6 +95,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--save-every", type=int, default=0)
     parser.add_argument("--max-steps", type=int, default=0)
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument(
+        "--reset-optimizer-state",
+        action="store_true",
+        help="Load checkpoint weights but start a fresh optimizer/scheduler state.",
+    )
     return parser.parse_args()
 
 
@@ -104,12 +109,15 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     output_dir = Path(args.output_dir)
     state_path = output_dir / "training_state.pt"
-    if args.resume and state_path.exists():
+    if args.resume and state_path.exists() and not args.reset_optimizer_state:
         model = GPT2LMHeadModel.from_pretrained(output_dir).to(device)
         print(f"resumed model from {output_dir}", flush=True)
     elif args.resume and (output_dir / "config.json").exists():
         model = GPT2LMHeadModel.from_pretrained(output_dir).to(device)
-        print(f"continued completed checkpoint from {output_dir}", flush=True)
+        if args.reset_optimizer_state and state_path.exists():
+            print(f"continued checkpoint weights from {output_dir} with fresh optimizer state", flush=True)
+        else:
+            print(f"continued completed checkpoint from {output_dir}", flush=True)
     elif args.init_from:
         model = GPT2LMHeadModel.from_pretrained(args.init_from).to(device)
         print(f"initialized from {args.init_from}", flush=True)
@@ -152,7 +160,7 @@ def main() -> None:
     global_step = 0
     start_epoch = 0
     seen_in_epoch = 0
-    if args.resume and state_path.exists():
+    if args.resume and state_path.exists() and not args.reset_optimizer_state:
         state = torch.load(state_path, map_location="cpu")
         optimizer.load_state_dict(state["optimizer"])
         scheduler.load_state_dict(state["scheduler"])

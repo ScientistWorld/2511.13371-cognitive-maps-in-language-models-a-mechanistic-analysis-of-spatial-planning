@@ -18,6 +18,7 @@
   - `sp_hamiltonian_model` exact path accuracy: 0.020, valid plan rate: 0.020, token accuracy: 0.293
   - `sp_random_walk_model` exact path accuracy: 0.000, valid plan rate: 0.000, token accuracy: 0.116
   The result is still far below the paper's shortest-path claim, but it shows the faithful SP-H training run is starting to produce complete goal-reaching shortest paths.
+- Job `89aec03e-4c6` continued SP-H for 6,000 more optimizer steps. Training loss fell further from about 0.84 to 0.47, but strict exact path accuracy dropped to 0.005 while token accuracy increased slightly to 0.306. This indicates the model is improving local plan-token likelihood but is not yet reliably binding directions to the correct named nodes. I added an explicit fresh-optimizer continuation mode so the next run can refine the current weights at a lower learning rate instead of resuming the exhausted cosine schedule left in `training_state.pt`.
 
 ## Results
 
@@ -60,7 +61,7 @@
 
 ## Remaining
 
-- Submitted next: continue only `checkpoints/sp_hamiltonian_paper` for another GPT-2-small-scale SP-H block, now configured for up to 6,000 optimizer steps over 10 epochs before re-evaluating both SP checkpoints with the strict goal-reaching `valid_plan_rate`. SP-RW will be retrained only after SP-H produces a stronger exact/valid path signal.
+- Submitted next: continue only `checkpoints/sp_hamiltonian_paper` with checkpoint weights loaded but optimizer/scheduler reset, using a lower `1e-5` learning rate for up to 4,000 optimizer steps before re-evaluating both SP checkpoints. SP-RW will be retrained only after SP-H produces a stronger exact/valid path signal.
 - Optional future work: continue the near-paper Foraging training toward the full two-epoch paper setting and re-evaluate with more trials.
 - Optional future work: train to the full paper budget to reduce the `5 x 5` reverse bias and close the gap to the paper's 0.983 larger-grid result.
 

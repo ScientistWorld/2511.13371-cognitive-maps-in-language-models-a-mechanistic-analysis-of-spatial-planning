@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Continue the GPT-2-small SP-Hamiltonian checkpoint for another 6000-step block after SP-H reached 0.02 exact/goal-reaching accuracy; evaluate with the strict valid_plan_rate. Foraging core_claim_plus remains validated."
+notes: "Refine the GPT-2-small SP-Hamiltonian checkpoint with fresh optimizer state and lower LR=1e-5 for 4000 steps, then evaluate strict exact/goal-reaching shortest-path metrics. Foraging core_claim_plus remains validated."

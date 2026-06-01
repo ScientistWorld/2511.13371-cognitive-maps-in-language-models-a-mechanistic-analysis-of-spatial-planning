@@ -59,12 +59,14 @@ elif [ "$RUN_MODE" = "sp_h_continue" ]; then
   SP_EMBD="${SP_EMBD:-768}" \
   SP_HEADS="${SP_HEADS:-12}" \
   SP_H_EXAMPLES="${SP_H_EXAMPLES:-160000}" \
-  SP_H_EPOCHS="${SP_H_EPOCHS:-10}" \
+  SP_H_EPOCHS="${SP_H_EPOCHS:-8}" \
   SP_H_BATCH_SIZE="${SP_H_BATCH_SIZE:-64}" \
   SP_H_GRAD_ACCUM="${SP_H_GRAD_ACCUM:-4}" \
-  SP_H_MAX_STEPS="${SP_H_MAX_STEPS:-6000}" \
+  SP_H_LR="${SP_H_LR:-1e-5}" \
+  SP_H_MAX_STEPS="${SP_H_MAX_STEPS:-4000}" \
   SP_SAVE_EVERY="${SP_SAVE_EVERY:-500}" \
   SP_FP16="${SP_FP16:-1}" \
+  SP_RESET_OPTIMIZER_STATE="${SP_RESET_OPTIMIZER_STATE:-1}" \
   SP_SKIP_RW=1 \
   SP_DUMP_SAMPLES="${SP_DUMP_SAMPLES:-5}" \
   bash scripts/method_sp.sh

@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-01 03:35] - core_claim_plus
+- Job `89aec03e-4c6` finished successfully, but SP-H exact path accuracy decreased from 0.020 to 0.005 after another high-learning-rate continuation, so no higher milestone is claimed.
+- Training loss continued falling and token accuracy rose slightly, suggesting local sequence modeling improved while full shortest-path execution remains weak.
+- Added a fresh-optimizer checkpoint continuation option and prepared a lower-learning-rate SP-H refinement job to avoid resuming the near-zero cosine schedule saved at step 6,000.
+
 ### [2026-06-01 03:20] - core_claim_plus
 - Job `e6365332-45d` finished successfully and improved SP-H from 0.000 to 0.020 exact path accuracy under the strict goal-reaching evaluator.
 - This is a real but small shortest-path signal, not enough to claim `secondary_claims`; the validated milestone remains `core_claim_plus`.
