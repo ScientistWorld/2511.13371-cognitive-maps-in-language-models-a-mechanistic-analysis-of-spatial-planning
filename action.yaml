@@ -1,7 +1,7 @@
 # This iteration runs the train/test evaluation split on a compute node.
 # Do NOT sleep, poll, or wait. The system reads this file only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Resubmit Foraging-only train/test split using the validated foraging_gpt2small checkpoint after dropping saturated SP diagnostics from scored reference."
+notes: "Foraging-only matched-seed split; 15 proposed train metrics, 15 proposed test metrics; primary gaps are small (4x4 node +0.0033 test, 5x5 node -0.0067 test, coordinate R2 -0.0006 test, early ablation -0.01 test); ceilinged valid/late-ablation quantities retained only as diagnostics or low-weight constraints."
