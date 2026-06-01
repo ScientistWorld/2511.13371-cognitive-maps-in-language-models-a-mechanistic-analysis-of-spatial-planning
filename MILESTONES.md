@@ -56,4 +56,4 @@
 - `python validate.py --compare` passes, including import-separation checks.
 
 ## Stop Justification
-- Stopped at `core_claim_plus`. The Foraging reproduction is complete enough to provide a reusable research gym and supports the paper's central cognitive-map claim plus larger-grid generalization. The implemented SP-H/SP-RW shortest-path branch ran repeatedly under the paper-style procedure but did not reach meaningful exact or valid goal-reaching path accuracy within the available budget, so it remains diagnostic-only and no higher milestone is claimed.
+- Completed at milestone `core_claim_plus`.

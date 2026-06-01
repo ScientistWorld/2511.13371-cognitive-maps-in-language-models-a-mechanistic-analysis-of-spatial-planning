@@ -28,6 +28,8 @@ Training uses next-token prediction over the whole random-walk sequence, matchin
 
 The paper's original setting used GPT-2 small, 1M random-walk examples, length-120 walks, AdamW, weight decay 0.1, learning rate `1e-4`, and two epochs. This workspace keeps the same data-generation procedure and optimization objective, with script parameters allowing smaller transformer width/depth and fewer examples for budgeted reproduction jobs.
 
+The shortest-path extension implements the paper's SP-Hamiltonian and SP-Random Walk regimes. SP-H trains a causal LM from scratch on prompts containing a Hamiltonian context walk, start and goal markers, and a `[PLAN]` marker; loss is masked before `[PLAN]` so optimization applies only to the generated shortest path. SP-RW initializes from SP-H and fine-tunes on partial random-walk contexts of length 10-50, with sampling filtered so at least one valid shortest path is fully represented in the context.
+
 Mechanistic checks implemented here follow the paper's analyses: linear coordinate probes over hidden states and layer-wise ablation of historical direction-token activations during loop completion.
 
 ---
@@ -49,6 +51,9 @@ Metrics:
 - `coordinate_axis_cosine_abs`: absolute cosine similarity between learned x and y probe vectors; lower values indicate more orthogonal coordinate axes.
 - `loop_completion_accuracy`: top-1 accuracy for returning to the start node after completing a rectangular loop.
 - `early_direction_ablation_accuracy` and `late_direction_ablation_accuracy`: loop completion accuracy after zeroing historical direction-token states at an early or late transformer block.
+- `exact_path_accuracy`: fraction of shortest-path prompts whose generated plan exactly matches a valid target shortest path.
+- `plan_token_accuracy`: token-level accuracy over the generated plan after the `[PLAN]` marker.
+- `valid_plan_rate`: fraction of generated plans that follow valid grid edges from the requested start node, use only nodes present in the provided context, and reach the requested goal node.
 
 The core-claim threshold is not exact agreement with the paper. A successful reproduction must clearly exceed the deterministic-node random baseline and show non-trivial spatial coordinate decodability while preserving the paper's constraint checks.
 
@@ -180,12 +185,68 @@ The core-claim threshold is not exact agreement with the paper. A successful rep
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 35m | **GPU**: 1.6h
+- **Jobs**: 17 total (12 completed, 4 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-01 04:25] - core_claim_plus
+- Job `5683037b-253` finished successfully and validation passed, but the 1M-example SP-H continuation did not improve strict shortest-path planning.
+- Final SP scores remain below a secondary-claim threshold: SP-H exact/valid path accuracy 0.005, SP-RW exact/valid path accuracy 0.000.
+- The final packaged milestone is `core_claim_plus`, supported by the validated Foraging behavior, representation, ablation, and 5 x 5 generalization experiments.
+
+### [2026-06-01 03:50] - core_claim_plus
+- Job `5da8ebd2-a03` finished successfully, but lower-learning-rate SP-H refinement stayed at 0.005 exact path accuracy and 0.005 valid goal-reaching plan rate.
+- The result suggests repeated passes over the current 160k-example SP-H stream are not enough for full path execution.
+- Prepared the next SP-H job to use a 1M-example stream, closer to the paper's training scale, while keeping the same Hamiltonian-context shortest-path algorithm.
+
+### [2026-06-01 03:35] - core_claim_plus
+- Job `89aec03e-4c6` finished successfully, but SP-H exact path accuracy decreased from 0.020 to 0.005 after another high-learning-rate continuation, so no higher milestone is claimed.
+- Training loss continued falling and token accuracy rose slightly, suggesting local sequence modeling improved while full shortest-path execution remains weak.
+- Added a fresh-optimizer checkpoint continuation option and prepared a lower-learning-rate SP-H refinement job to avoid resuming the near-zero cosine schedule saved at step 6,000.
+
+### [2026-06-01 03:20] - core_claim_plus
+- Job `e6365332-45d` finished successfully and improved SP-H from 0.000 to 0.020 exact path accuracy under the strict goal-reaching evaluator.
+- This is a real but small shortest-path signal, not enough to claim `secondary_claims`; the validated milestone remains `core_claim_plus`.
+- Prepared another SP-H continuation from `checkpoints/sp_hamiltonian_paper`, increasing the continuation window to 6,000 optimizer steps over 10 epochs.
+
+### [2026-06-01 03:05] - core_claim_plus
+- Job `3d249479-ca4` finished successfully, but the fresh GPT-2-small SP-H/SP-RW run still produced 0.000 exact shortest-path accuracy, so no higher milestone is claimed.
+- Generation samples show SP-H has learned to copy the requested start node but not the correct edge/node sequence; SP-RW often terminates immediately after the start node.
+- Tightened `valid_plan_rate` to require a valid path that reaches the requested goal, and prepared the next job to spend compute on continuing SP-H before retraining SP-RW.
+
+### [2026-06-01 02:55] - core_claim_plus
+- Job `854f6067-b96` finished without runtime errors, but SP-H exact path accuracy remained 0.000 and SP-RW exact path accuracy remained 0.000, so the milestone stays at `core_claim_plus`.
+- Updated the shortest-path training loop to better match the paper's released procedure: shuffled training order, cosine schedule, AdamW beta2 0.98, gradient accumulation, and optional fp16.
+- Prepared a fresh GPT-2-small-scale SP run in separate checkpoint directories with generation-sample dumping enabled for diagnosis.
+
+### [2026-06-01 02:40] - core_claim_plus
+- Job `09d1d98a-9f4` finished and preserved the audited Foraging scores, but the new SP-H/SP-RW exact shortest-path scores were both 0.000, so no higher milestone is claimed.
+- Fixed SP checkpoint continuation so additional jobs train from completed SP checkpoints instead of restarting them.
+- Removed avoidable SP-H label noise by using a deterministic supported shortest path target, matching the released Hamiltonian data generation more closely.
+
+### [2026-06-01 01:55] - core_claim_plus
+- Continuation audit found the existing Foraging reproduction is a real implementation and `python validate.py --compare` still passes.
+- Fixed the `5 x 5` scoring primary metric from saturated legal-direction accuracy to the stronger node-given-direction accuracy.
+- Added SP-Hamiltonian and SP-Random Walk training/evaluation code; the next submitted job will train and score these shortest-path models before any higher milestone is claimed.
+
+### [2026-06-01 01:30] - core_claim_plus
+- Evaluation job `5290cb30-230` completed successfully from the trained Foraging checkpoint.
+- Reproduced the core Foraging random-walk claim on fresh randomized 4 x 4 grids: valid direction accuracy 1.000, covered node-given-direction accuracy 1.000, coordinate probe R2 0.859, and late direction-token ablation accuracy 1.000.
+- Added and scored a 5 x 5 generalization target: valid direction accuracy 1.000 and covered node-given-direction accuracy 0.941, showing non-trivial transfer beyond the training grid size.
+- `python validate.py --compare` passes, including import-separation checks.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
