@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: method_runs
-notes: "Resume the near-paper Foraging checkpoint from step 55k, stop cleanly at step 60k with --max-steps, then evaluate navigation, coordinate probing, and direction ablation before the one-hour timeout."
+notes: "Evaluate the near-paper Foraging checkpoint saved at step 57.5k with 500 trials, then compare scores against the reference to decide whether core_claim is reached or more training is needed."

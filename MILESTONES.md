@@ -43,5 +43,9 @@
 - Job `2ea32abe-47d` trained the near-paper Foraging model to step 56,000 with stable loss near 1.0, then hit the scheduler's one-hour timeout before evaluation.
 - Added an absolute max-step cap so the next job resumes from the checkpoint, exits cleanly around step 60,000, writes `scores.json`, and preserves resumable state for later chunks.
 
+### [2026-06-01 01:06] - method_runs
+- Job `9e496900-016` resumed the near-paper checkpoint, trained stably from step 55,000 through step 59,000, and saved a checkpoint at step 57,500 before the one-hour timeout.
+- The method remains at `method_runs` until the near-paper checkpoint is evaluated. The next submission runs evaluation only so scoring is not delayed by another partial training chunk.
+
 ## Stop Justification
 - Not stopped; scaling beyond `method_runs` toward `core_claim`.

@@ -14,7 +14,9 @@ set -e
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
-if [ "${EVAL_ONLY:-0}" != "1" ]; then
+RUN_MODE="${RUN_MODE:-eval}"
+
+if [ "$RUN_MODE" = "train" ]; then
   python method/train_foraging.py \
     --output-dir checkpoints/foraging_gpt2small \
     --examples "${FORAGING_EXAMPLES:-1000000}" \
@@ -28,9 +30,12 @@ if [ "${EVAL_ONLY:-0}" != "1" ]; then
     --save-every 2500 \
     --max-steps "${FORAGING_MAX_STEPS:-60000}" \
     --resume
+elif [ "$RUN_MODE" != "eval" ]; then
+  echo "Unknown RUN_MODE=$RUN_MODE; expected 'train' or 'eval'." >&2
+  exit 2
 fi
 
-EVAL_TRIALS="${EVAL_TRIALS:-300}" \
+EVAL_TRIALS="${EVAL_TRIALS:-500}" \
 EVAL_MIN_CONTEXT_STEPS="${EVAL_MIN_CONTEXT_STEPS:-30}" \
 bash scripts/evaluate.sh checkpoints/foraging_gpt2small
 python validate.py --compare
