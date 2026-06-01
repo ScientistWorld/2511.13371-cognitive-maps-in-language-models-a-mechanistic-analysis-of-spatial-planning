@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-01 04:25] - core_claim_plus
+- Job `5683037b-253` finished successfully and validation passed, but the 1M-example SP-H continuation did not improve strict shortest-path planning.
+- Final SP scores remain below a secondary-claim threshold: SP-H exact/valid path accuracy 0.005, SP-RW exact/valid path accuracy 0.000.
+- The final packaged milestone is `core_claim_plus`, supported by the validated Foraging behavior, representation, ablation, and 5 x 5 generalization experiments.
+
 ### [2026-06-01 03:50] - core_claim_plus
 - Job `5da8ebd2-a03` finished successfully, but lower-learning-rate SP-H refinement stayed at 0.005 exact path accuracy and 0.005 valid goal-reaching plan rate.
 - The result suggests repeated passes over the current 160k-example SP-H stream are not enough for full path execution.
@@ -46,4 +51,4 @@
 - `python validate.py --compare` passes, including import-separation checks.
 
 ## Stop Justification
-- Not stopped. The current validated milestone remains `core_claim_plus`; active work is continuing on the shortest-path secondary claim.
+- Stopped at `core_claim_plus`. The Foraging reproduction is complete enough to provide a reusable research gym and supports the paper's central cognitive-map claim plus larger-grid generalization. The implemented SP-H/SP-RW shortest-path branch ran repeatedly under the paper-style procedure but did not reach meaningful exact or valid goal-reaching path accuracy within the available budget, so no higher milestone is claimed.

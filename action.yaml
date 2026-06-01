@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Continue SP-H from the current GPT-2-small checkpoint on a paper-scale 1M-example Hamiltonian stream for up to 8000 steps at LR=2e-5, then evaluate strict shortest-path metrics over 400 trials. Foraging core_claim_plus remains validated."
+notes: "Finalized at core_claim_plus. Foraging core behavior, coordinate probe, ablation, and 5x5 generalization are validated; repeated faithful SP-H/SP-RW attempts did not reproduce the shortest-path secondary claim (SP-H exact/valid 0.005, SP-RW 0.000)."

@@ -20,6 +20,7 @@
   The result is still far below the paper's shortest-path claim, but it shows the faithful SP-H training run is starting to produce complete goal-reaching shortest paths.
 - Job `89aec03e-4c6` continued SP-H for 6,000 more optimizer steps. Training loss fell further from about 0.84 to 0.47, but strict exact path accuracy dropped to 0.005 while token accuracy increased slightly to 0.306. This indicates the model is improving local plan-token likelihood but is not yet reliably binding directions to the correct named nodes. I added an explicit fresh-optimizer continuation mode so the next run can refine the current weights at a lower learning rate instead of resuming the exhausted cosine schedule left in `training_state.pt`.
 - Job `5da8ebd2-a03` used that fresh-optimizer, lower-learning-rate refinement path. Loss stayed low, ending around 0.35, but strict SP-H exact path accuracy remained 0.005 and token accuracy was 0.299. Samples still show the model often copies the start and goal node names but emits invalid intermediate direction/node pairs, so further progress likely requires more unique SP-H grids rather than more passes over the same 160k-example pool.
+- Job `5683037b-253` continued SP-H with GPT-2-small weights on a 1M-example Hamiltonian stream for 8,000 optimizer steps. The run completed and `python validate.py --compare` passed, but SP-H exact/valid path accuracy remained 0.005 and SP-RW remained 0.000. This confirms the packaged SP code runs, but the shortest-path secondary claim is not reproduced in the budgeted setting.
 
 ## Results
 
@@ -62,9 +63,10 @@
 
 ## Remaining
 
-- Submitted next: continue only `checkpoints/sp_hamiltonian_paper` with checkpoint weights loaded but optimizer/scheduler reset, now using the paper-scale 1M SP-H example stream, `2e-5` learning rate, up to 8,000 optimizer steps, and 400 evaluation trials. SP-RW will be retrained only after SP-H produces a stronger exact/valid path signal.
+- No further job is submitted. The validated deliverable remains `core_claim_plus`: Foraging core behavior, representation probing, ablation behavior, and 5 x 5 generalization are reproduced and packaged. The shortest-path SP-H/SP-RW branch is implemented and evaluated but remains below the threshold for a secondary-claim milestone.
 - Optional future work: continue the near-paper Foraging training toward the full two-epoch paper setting and re-evaluate with more trials.
 - Optional future work: train to the full paper budget to reduce the `5 x 5` reverse bias and close the gap to the paper's 0.983 larger-grid result.
+- Optional future work: revisit SP training with the paper's full two-epoch schedule and larger wall-time allowance, or inspect the released data-generation protocol if a public code release becomes available.
 
 ## Issues
 
@@ -74,6 +76,7 @@
 - Follow-up audit fixed resume determinism by using deterministic dataset order; every index already generates a unique randomized grid from its seed, so no stochastic diversity is lost.
 - Jobs `2ea32abe-47d` and `9e496900-016` confirmed that one-hour test-node timeouts are too short for even a 5k-step GPT-2-small training chunk plus evaluation. Changed the next job script to evaluation-only mode so scoring is not blocked behind another partial training chunk.
 - Local login-node Python does not have `torch`; only syntax/data-generation checks were run locally for the SP code. Actual SP training/evaluation is submitted to the containerized compute environment where `environment/setup.sh` has installed `torch` and `transformers`.
+- Multiple faithful SP-H continuations reduced training loss but did not translate into reliable generated shortest paths. The failure mode is not an evaluator bypass: generated plans usually contain invalid direction/node transitions or fail to reach the requested goal under an independent evaluator.
 
 ## Deviations from Paper
 
