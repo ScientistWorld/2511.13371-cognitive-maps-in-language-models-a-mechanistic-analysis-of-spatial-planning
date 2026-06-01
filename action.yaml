@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Validated reproduction package. Job 5290cb30-230 supports the Foraging core claim on 4x4 randomized grids and adds 5x5 generalization; validate.py --compare passes."
+notes: "Train and evaluate SP-Hamiltonian and SP-Random-Walk shortest-path models to extend the audited Foraging core_claim_plus reproduction. Existing Foraging scores are preserved; SP results will be merged into scoring/scores.json."

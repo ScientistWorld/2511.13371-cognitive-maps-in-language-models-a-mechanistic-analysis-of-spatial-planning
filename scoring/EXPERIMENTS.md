@@ -15,3 +15,11 @@ Tests whether hidden states contain a reusable representation of absolute grid p
 ## foraging_direction_ablation
 
 Tests whether the model remains able to complete loop trajectories when historical direction-token activations are removed at different transformer depths. Strong late-layer recovery is evidence that spatial information has been consolidated into hidden state.
+
+## sp_hamiltonian_4x4_planning
+
+Checks whether a model trained on complete Hamiltonian context walks can generate exact shortest paths between requested start and goal nodes. This tests the paper's narrow goal-directed planning setting.
+
+## sp_random_walk_4x4_planning
+
+Checks whether the shortest-path model fine-tuned on partial random-walk contexts can preserve exact path generation when context is unstructured but contains enough information to solve the task.

@@ -6,6 +6,8 @@
 - Implemented procedural randomized grid generation, Foraging Model training, and independent evaluation code.
 - Added scoring for behavioral navigation, coordinate probing, and direction-token ablation.
 - Job `a41da72b-f8e` completed the full train-save-evaluate loop on a small smoke configuration, establishing `method_runs`.
+- Continuation audit restored confidence in `core_claim_plus`: Foraging method/eval separation is valid, prior scores are real job outputs, and the scoring primary metric for `5 x 5` generalization now uses node-given-direction accuracy rather than saturated valid-direction accuracy.
+- Added SP-Hamiltonian and SP-Random Walk shortest-path training/evaluation code based on the paper's released training utilities: Hamiltonian contexts, partial random-walk contexts, `[PLAN]` loss masking, and exact/valid plan evaluation.
 
 ## Results
 
@@ -48,7 +50,7 @@
 
 ## Remaining
 
-- Optional future work: implement SP-Hamiltonian and SP-Random Walk reproductions to cover the paper's shortest-path comparison claims.
+- Submitted next: train and evaluate SP-Hamiltonian and SP-Random Walk checkpoints to cover the paper's shortest-path comparison claims. A higher milestone depends on that job result.
 - Optional future work: continue the near-paper Foraging training toward the full two-epoch paper setting and re-evaluate with more trials.
 - Optional future work: train to the full paper budget to reduce the `5 x 5` reverse bias and close the gap to the paper's 0.983 larger-grid result.
 
@@ -59,8 +61,9 @@
 - Job `cb6f4381-57d` was cancelled after repeated worker preemptions restarted training from step zero. Added periodic checkpoint/resume support and reduced the near-paper run to 500k examples with batch size 32 so it can finish within the observed one-hour window or resume cleanly after interruption.
 - Follow-up audit fixed resume determinism by using deterministic dataset order; every index already generates a unique randomized grid from its seed, so no stochastic diversity is lost.
 - Jobs `2ea32abe-47d` and `9e496900-016` confirmed that one-hour test-node timeouts are too short for even a 5k-step GPT-2-small training chunk plus evaluation. Changed the next job script to evaluation-only mode so scoring is not blocked behind another partial training chunk.
+- Local login-node Python does not have `torch`; only syntax/data-generation checks were run locally for the SP code. Actual SP training/evaluation is submitted to the containerized compute environment where `environment/setup.sh` has installed `torch` and `transformers`.
 
 ## Deviations from Paper
 
-- Scale: the paper used GPT-2 small, 1M training examples, 120-step walks, and two epochs. The first submitted job uses a smaller GPT-2 style transformer and fewer examples as a smoke test. The data generation, causal next-token objective, random node naming, and analysis procedure are preserved.
-- The next submitted job uses the paper's example count, batch size, walk length, epoch count, and GPT-2-small depth/width, while retaining the same custom symbolic vocabulary implementation.
+- Scale: the paper used GPT-2 small, 1M Foraging training examples, 120-step walks, and two epochs. Budgeted runs use fewer examples and sometimes smaller GPT-2 style transformers. The data generation, causal next-token objective, random node naming, and analysis procedure are preserved.
+- The submitted shortest-path run keeps the paper's SP-H then SP-RW training sequence and `[PLAN]` loss mask, but uses 120k examples and 3 epochs per stage by default to fit the remaining GPU budget.

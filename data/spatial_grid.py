@@ -14,8 +14,11 @@ DIRECTIONS = {
 REVERSE = {"NORTH": "SOUTH", "SOUTH": "NORTH", "WEST": "EAST", "EAST": "WEST"}
 
 SPECIAL_TOKENS = ["<pad>", "<bos>", "<eos>"]
+SP_SPECIAL_TOKENS = ["[SOS]", "[SEP]", "[PLAN]", "[EOS]", "[SHORTEST]", "[START_NODE]", "[GOAL]"]
 NODE_TOKENS = [a + b for a in string.ascii_lowercase for b in string.ascii_lowercase]
-VOCAB = SPECIAL_TOKENS + list(DIRECTIONS) + NODE_TOKENS
+# Keep the original Foraging token IDs stable for existing checkpoints by
+# appending shortest-path task markers after node tokens.
+VOCAB = SPECIAL_TOKENS + list(DIRECTIONS) + NODE_TOKENS + SP_SPECIAL_TOKENS
 TOKEN_TO_ID = {tok: i for i, tok in enumerate(VOCAB)}
 ID_TO_TOKEN = {i: tok for tok, i in TOKEN_TO_ID.items()}
 PAD_ID = TOKEN_TO_ID["<pad>"]
@@ -80,6 +83,23 @@ def random_walk_tokens(grid: Grid, steps: int, rng: random.Random) -> tuple[list
     return tokens, coords
 
 
+def direction_between(a: tuple[int, int], b: tuple[int, int]) -> str:
+    delta = (b[0] - a[0], b[1] - a[1])
+    for direction, step in DIRECTIONS.items():
+        if step == delta:
+            return direction
+    raise ValueError(f"{a} and {b} are not adjacent")
+
+
+def path_to_tokens(grid: Grid, coords: list[tuple[int, int]]) -> list[str]:
+    if not coords:
+        return []
+    tokens = [grid.coord_to_name[coords[0]]]
+    for prev, cur in zip(coords, coords[1:], strict=False):
+        tokens.extend([direction_between(prev, cur), grid.coord_to_name[cur]])
+    return tokens
+
+
 def shortest_path_dirs(start: tuple[int, int], goal: tuple[int, int]) -> list[str]:
     x, y = start
     gx, gy = goal
@@ -97,6 +117,118 @@ def shortest_path_dirs(start: tuple[int, int], goal: tuple[int, int]) -> list[st
         dirs.append("NORTH")
         y -= 1
     return dirs
+
+
+def shortest_path_coords(start: tuple[int, int], goal: tuple[int, int], rng: random.Random) -> list[tuple[int, int]]:
+    x, y = start
+    gx, gy = goal
+    dirs = []
+    dirs.extend(["EAST"] * max(0, gx - x))
+    dirs.extend(["WEST"] * max(0, x - gx))
+    dirs.extend(["SOUTH"] * max(0, gy - y))
+    dirs.extend(["NORTH"] * max(0, y - gy))
+    rng.shuffle(dirs)
+    coords = [start]
+    cur = start
+    for direction in dirs:
+        cur = (cur[0] + DIRECTIONS[direction][0], cur[1] + DIRECTIONS[direction][1])
+        coords.append(cur)
+    return coords
+
+
+def all_shortest_coord_paths(start: tuple[int, int], goal: tuple[int, int]) -> list[list[tuple[int, int]]]:
+    out: list[list[tuple[int, int]]] = []
+
+    def search(cur: tuple[int, int], path: list[tuple[int, int]]) -> None:
+        if cur == goal:
+            out.append(path.copy())
+            return
+        x, y = cur
+        gx, gy = goal
+        candidates = []
+        if x < gx:
+            candidates.append("EAST")
+        elif x > gx:
+            candidates.append("WEST")
+        if y < gy:
+            candidates.append("SOUTH")
+        elif y > gy:
+            candidates.append("NORTH")
+        for direction in candidates:
+            nxt = (x + DIRECTIONS[direction][0], y + DIRECTIONS[direction][1])
+            path.append(nxt)
+            search(nxt, path)
+            path.pop()
+
+    search(start, [start])
+    return out
+
+
+def hamiltonian_path(grid: Grid, rng: random.Random) -> list[tuple[int, int]]:
+    start = rng.choice(list(grid.coord_to_name))
+    path = [start]
+    visited = {start}
+
+    def search(cur: tuple[int, int]) -> bool:
+        if len(path) == grid.size * grid.size:
+            return True
+        candidates = [grid.step(cur, direction) for direction in grid.valid_dirs(cur)]
+        rng.shuffle(candidates)
+        for nxt in candidates:
+            if nxt in visited:
+                continue
+            visited.add(nxt)
+            path.append(nxt)
+            if search(nxt):
+                return True
+            path.pop()
+            visited.remove(nxt)
+        return False
+
+    if not search(start):
+        return hamiltonian_path(grid, rng)
+    return path
+
+
+def shortest_path_example(
+    grid: Grid,
+    context_type: str,
+    rng: random.Random,
+    min_walk_len: int = 10,
+    max_walk_len: int = 50,
+    max_attempts: int = 1000,
+) -> dict[str, object]:
+    coords = list(grid.coord_to_name)
+    start, goal = rng.sample(coords, 2)
+    solution_paths = all_shortest_coord_paths(start, goal)
+    for _ in range(max_attempts):
+        if context_type == "H":
+            context = hamiltonian_path(grid, rng)
+        elif context_type == "RW":
+            walk_steps = rng.randint(min_walk_len, max_walk_len)
+            _, context = random_walk_tokens(grid, walk_steps, rng)
+        else:
+            raise ValueError(f"unknown context_type {context_type}")
+        context_set = set(context)
+        solvable = [path for path in solution_paths if set(path).issubset(context_set)]
+        if not solvable:
+            continue
+        target = rng.choice(solvable)
+        prompt = (
+            ["[SOS]"]
+            + path_to_tokens(grid, context)
+            + ["[SEP]", "[SHORTEST]", "[START_NODE]", grid.coord_to_name[start], "[GOAL]", grid.coord_to_name[goal], "[PLAN]"]
+        )
+        target_tokens = path_to_tokens(grid, target) + ["[EOS]"]
+        return {
+            "prompt": prompt,
+            "target": target_tokens,
+            "context": context,
+            "target_coords": target,
+            "start": start,
+            "goal": goal,
+        }
+    raise RuntimeError("failed to sample a solvable shortest-path example")
 
 
 def loop_prompt(size: int, width: int, height: int, rng: random.Random) -> tuple[Grid, list[str], str]:

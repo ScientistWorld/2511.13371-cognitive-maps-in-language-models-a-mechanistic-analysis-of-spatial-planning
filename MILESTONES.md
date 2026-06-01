@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-01 01:55] - core_claim_plus
+- Continuation audit found the existing Foraging reproduction is a real implementation and `python validate.py --compare` still passes.
+- Fixed the `5 x 5` scoring primary metric from saturated legal-direction accuracy to the stronger node-given-direction accuracy.
+- Added SP-Hamiltonian and SP-Random Walk training/evaluation code; the next submitted job will train and score these shortest-path models before any higher milestone is claimed.
+
 ### [2026-06-01 01:30] - core_claim_plus
 - Evaluation job `5290cb30-230` completed successfully from the trained Foraging checkpoint.
 - Reproduced the core Foraging random-walk claim on fresh randomized 4 x 4 grids: valid direction accuracy 1.000, covered node-given-direction accuracy 1.000, coordinate probe R2 0.859, and late direction-token ablation accuracy 1.000.
