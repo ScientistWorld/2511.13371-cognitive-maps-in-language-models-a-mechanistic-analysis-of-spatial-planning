@@ -80,15 +80,16 @@ def evaluate_checkpoint(
         pred = greedy_plan(model, list(ex["prompt"]), device, max_new_tokens=max(8, len(target) + 4))
         coords = plan_coords(grid, ex["start"], pred)
         context_set = set(ex["context"])
-        context_covered = coords is not None and set(coords).issubset(context_set)
+        syntactic_valid = coords is not None and set(coords).issubset(context_set)
         sx, sy = ex["start"]
         gx, gy = ex["goal"]
         distance = abs(sx - gx) + abs(sy - gy)
-        is_exact = bool(context_covered and coords[-1] == ex["goal"] and len(coords) - 1 == distance)
+        reaches_goal = bool(syntactic_valid and coords[-1] == ex["goal"])
+        is_exact = bool(reaches_goal and len(coords) - 1 == distance)
         exact += int(is_exact)
         token_total += len(target)
         token_correct += sum(int(p == t) for p, t in zip(pred, target, strict=False))
-        valid += int(context_covered)
+        valid += int(reaches_goal)
         avg_distance += distance
         if trial < sample_count:
             samples.append(
@@ -98,7 +99,8 @@ def evaluate_checkpoint(
                     "target": target,
                     "prediction": pred,
                     "parsed_coords": coords,
-                    "valid_plan": bool(context_covered),
+                    "syntactic_valid": bool(syntactic_valid),
+                    "valid_plan": reaches_goal,
                     "exact_shortest": is_exact,
                     "distance": distance,
                 }

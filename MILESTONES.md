@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-01 03:05] - core_claim_plus
+- Job `3d249479-ca4` finished successfully, but the fresh GPT-2-small SP-H/SP-RW run still produced 0.000 exact shortest-path accuracy, so no higher milestone is claimed.
+- Generation samples show SP-H has learned to copy the requested start node but not the correct edge/node sequence; SP-RW often terminates immediately after the start node.
+- Tightened `valid_plan_rate` to require a valid path that reaches the requested goal, and prepared the next job to spend compute on continuing SP-H before retraining SP-RW.
+
 ### [2026-06-01 02:55] - core_claim_plus
 - Job `854f6067-b96` finished without runtime errors, but SP-H exact path accuracy remained 0.000 and SP-RW exact path accuracy remained 0.000, so the milestone stays at `core_claim_plus`.
 - Updated the shortest-path training loop to better match the paper's released procedure: shuffled training order, cosine schedule, AdamW beta2 0.98, gradient accumulation, and optional fp16.

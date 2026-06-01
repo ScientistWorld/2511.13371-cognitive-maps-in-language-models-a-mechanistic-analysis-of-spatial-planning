@@ -17,6 +17,6 @@ Metrics:
 - `early_direction_ablation_accuracy` and `late_direction_ablation_accuracy`: loop completion accuracy after zeroing historical direction-token states at an early or late transformer block.
 - `exact_path_accuracy`: fraction of shortest-path prompts whose generated plan exactly matches a valid target shortest path.
 - `plan_token_accuracy`: token-level accuracy over the generated plan after the `[PLAN]` marker.
-- `valid_plan_rate`: fraction of generated plans that follow valid grid edges from the requested start node using only nodes present in the provided context.
+- `valid_plan_rate`: fraction of generated plans that follow valid grid edges from the requested start node, use only nodes present in the provided context, and reach the requested goal node.
 
 The core-claim threshold is not exact agreement with the paper. A successful reproduction must clearly exceed the deterministic-node random baseline and show non-trivial spatial coordinate decodability while preserving the paper's constraint checks.

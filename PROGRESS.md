@@ -13,6 +13,7 @@
   - `sp_hamiltonian_model` exact path accuracy: 0.000, valid plan rate: 0.000, token accuracy: 0.344
   - `sp_random_walk_model` exact path accuracy: 0.000, valid plan rate: 0.020, token accuracy: 0.259
 - The SP failure is now treated as a training-protocol/scale issue rather than an evaluation issue. I updated SP training to more closely match the released scripts: shuffled examples, AdamW beta2 0.98, cosine learning-rate schedule, gradient accumulation, and optional fp16 for GPT-2-small scale.
+- Job `3d249479-ca4` trained fresh GPT-2-small-scale SP checkpoints and completed evaluation, but SP-H exact path accuracy was still 0.000 and SP-RW exact path accuracy was still 0.000. SP-H generations copy the start node but then emit invalid edge/node pairs; SP-RW often emits `start [EOS]`. I tightened `valid_plan_rate` so it now requires reaching the requested goal, not just producing a syntactically valid zero-length path.
 
 ## Results
 
@@ -55,7 +56,7 @@
 
 ## Remaining
 
-- Submitted next: train fresh GPT-2-small-scale SP-Hamiltonian and SP-Random Walk checkpoints in `checkpoints/sp_hamiltonian_paper` and `checkpoints/sp_random_walk_paper` using the more faithful optimizer/scheduler/precision settings, then score them and dump generation samples for debugging.
+- Submitted next: continue only `checkpoints/sp_hamiltonian_paper` for a longer GPT-2-small-scale SP-H run, then re-evaluate both SP checkpoints with the stricter goal-reaching `valid_plan_rate`. SP-RW will be retrained only after SP-H begins producing exact or at least goal-reaching paths.
 - Optional future work: continue the near-paper Foraging training toward the full two-epoch paper setting and re-evaluate with more trials.
 - Optional future work: train to the full paper budget to reduce the `5 x 5` reverse bias and close the gap to the paper's 0.983 larger-grid result.
 
