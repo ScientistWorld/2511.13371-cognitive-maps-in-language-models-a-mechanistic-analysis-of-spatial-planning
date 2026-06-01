@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Refine the GPT-2-small SP-Hamiltonian checkpoint with fresh optimizer state and lower LR=1e-5 for 4000 steps, then evaluate strict exact/goal-reaching shortest-path metrics. Foraging core_claim_plus remains validated."
+notes: "Continue SP-H from the current GPT-2-small checkpoint on a paper-scale 1M-example Hamiltonian stream for up to 8000 steps at LR=2e-5, then evaluate strict shortest-path metrics over 400 trials. Foraging core_claim_plus remains validated."

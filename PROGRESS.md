@@ -19,6 +19,7 @@
   - `sp_random_walk_model` exact path accuracy: 0.000, valid plan rate: 0.000, token accuracy: 0.116
   The result is still far below the paper's shortest-path claim, but it shows the faithful SP-H training run is starting to produce complete goal-reaching shortest paths.
 - Job `89aec03e-4c6` continued SP-H for 6,000 more optimizer steps. Training loss fell further from about 0.84 to 0.47, but strict exact path accuracy dropped to 0.005 while token accuracy increased slightly to 0.306. This indicates the model is improving local plan-token likelihood but is not yet reliably binding directions to the correct named nodes. I added an explicit fresh-optimizer continuation mode so the next run can refine the current weights at a lower learning rate instead of resuming the exhausted cosine schedule left in `training_state.pt`.
+- Job `5da8ebd2-a03` used that fresh-optimizer, lower-learning-rate refinement path. Loss stayed low, ending around 0.35, but strict SP-H exact path accuracy remained 0.005 and token accuracy was 0.299. Samples still show the model often copies the start and goal node names but emits invalid intermediate direction/node pairs, so further progress likely requires more unique SP-H grids rather than more passes over the same 160k-example pool.
 
 ## Results
 
@@ -61,7 +62,7 @@
 
 ## Remaining
 
-- Submitted next: continue only `checkpoints/sp_hamiltonian_paper` with checkpoint weights loaded but optimizer/scheduler reset, using a lower `1e-5` learning rate for up to 4,000 optimizer steps before re-evaluating both SP checkpoints. SP-RW will be retrained only after SP-H produces a stronger exact/valid path signal.
+- Submitted next: continue only `checkpoints/sp_hamiltonian_paper` with checkpoint weights loaded but optimizer/scheduler reset, now using the paper-scale 1M SP-H example stream, `2e-5` learning rate, up to 8,000 optimizer steps, and 400 evaluation trials. SP-RW will be retrained only after SP-H produces a stronger exact/valid path signal.
 - Optional future work: continue the near-paper Foraging training toward the full two-epoch paper setting and re-evaluate with more trials.
 - Optional future work: train to the full paper budget to reduce the `5 x 5` reverse bias and close the gap to the paper's 0.983 larger-grid result.
 

@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-01 03:50] - core_claim_plus
+- Job `5da8ebd2-a03` finished successfully, but lower-learning-rate SP-H refinement stayed at 0.005 exact path accuracy and 0.005 valid goal-reaching plan rate.
+- The result suggests repeated passes over the current 160k-example SP-H stream are not enough for full path execution.
+- Prepared the next SP-H job to use a 1M-example stream, closer to the paper's training scale, while keeping the same Hamiltonian-context shortest-path algorithm.
+
 ### [2026-06-01 03:35] - core_claim_plus
 - Job `89aec03e-4c6` finished successfully, but SP-H exact path accuracy decreased from 0.020 to 0.005 after another high-learning-rate continuation, so no higher milestone is claimed.
 - Training loss continued falling and token accuracy rose slightly, suggesting local sequence modeling improved while full shortest-path execution remains weak.
