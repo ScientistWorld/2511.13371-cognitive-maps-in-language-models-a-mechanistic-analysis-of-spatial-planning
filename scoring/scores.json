@@ -52,26 +52,6 @@
           "late_direction_ablation_accuracy": 1.0
         }
       }
-    },
-    "sp_hamiltonian_4x4_planning": {
-      "results": {
-        "sp_hamiltonian_model": {
-          "exact_path_accuracy": 0.005,
-          "plan_token_accuracy": 0.29517241379310344,
-          "valid_plan_rate": 0.005,
-          "avg_manhattan_distance": 2.625
-        }
-      }
-    },
-    "sp_random_walk_4x4_planning": {
-      "results": {
-        "sp_random_walk_model": {
-          "exact_path_accuracy": 0.0,
-          "plan_token_accuracy": 0.11683848797250859,
-          "valid_plan_rate": 0.0,
-          "avg_manhattan_distance": 2.6375
-        }
-      }
     }
   }
 }

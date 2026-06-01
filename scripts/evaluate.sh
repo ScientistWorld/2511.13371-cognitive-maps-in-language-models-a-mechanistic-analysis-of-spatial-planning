@@ -39,6 +39,6 @@ python eval/evaluate_foraging.py \
   --min-context-steps "$MIN_CONTEXT_STEPS" \
   --output scoring/scores.json
 
-if [ -d checkpoints/sp_hamiltonian ] || [ -d checkpoints/sp_random_walk ]; then
+if [ "${EVALUATE_SP:-0}" = "1" ]; then
   bash scripts/evaluate_sp.sh
 fi

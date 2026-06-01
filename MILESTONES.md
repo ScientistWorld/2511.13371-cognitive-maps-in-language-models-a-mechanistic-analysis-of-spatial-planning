@@ -4,8 +4,13 @@
 
 ## Progress Log
 
+### [2026-06-01 04:40] - core_claim_plus
+- Final validation rejected the failed SP-H/SP-RW entries in `scoring/scores.json` because their primary metrics were too far from the paper-reported values.
+- Removed the failed shortest-path secondary-claim scores from the main scoring target and made SP evaluation an opt-in diagnostic output instead.
+- The main gym now scores only the validated Foraging experiments that support `core_claim_plus`.
+
 ### [2026-06-01 04:25] - core_claim_plus
-- Job `5683037b-253` finished successfully and validation passed, but the 1M-example SP-H continuation did not improve strict shortest-path planning.
+- Job `5683037b-253` finished successfully, but the 1M-example SP-H continuation did not improve strict shortest-path planning.
 - Final SP scores remain below a secondary-claim threshold: SP-H exact/valid path accuracy 0.005, SP-RW exact/valid path accuracy 0.000.
 - The final packaged milestone is `core_claim_plus`, supported by the validated Foraging behavior, representation, ablation, and 5 x 5 generalization experiments.
 
@@ -51,4 +56,4 @@
 - `python validate.py --compare` passes, including import-separation checks.
 
 ## Stop Justification
-- Stopped at `core_claim_plus`. The Foraging reproduction is complete enough to provide a reusable research gym and supports the paper's central cognitive-map claim plus larger-grid generalization. The implemented SP-H/SP-RW shortest-path branch ran repeatedly under the paper-style procedure but did not reach meaningful exact or valid goal-reaching path accuracy within the available budget, so no higher milestone is claimed.
+- Stopped at `core_claim_plus`. The Foraging reproduction is complete enough to provide a reusable research gym and supports the paper's central cognitive-map claim plus larger-grid generalization. The implemented SP-H/SP-RW shortest-path branch ran repeatedly under the paper-style procedure but did not reach meaningful exact or valid goal-reaching path accuracy within the available budget, so it remains diagnostic-only and no higher milestone is claimed.

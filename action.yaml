@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Finalized at core_claim_plus. Foraging core behavior, coordinate probe, ablation, and 5x5 generalization are validated; repeated faithful SP-H/SP-RW attempts did not reproduce the shortest-path secondary claim (SP-H exact/valid 0.005, SP-RW 0.000)."
+notes: "Finalized at core_claim_plus. Main scores now include only validated Foraging behavior, coordinate probe, ablation, and 5x5 generalization; failed SP-H/SP-RW attempts are documented and kept as opt-in diagnostics, not claimed scores."

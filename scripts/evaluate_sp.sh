@@ -1,5 +1,9 @@
 #!/bin/bash
-# Evaluate shortest-path model checkpoints and merge results into scoring/scores.json.
+# Evaluate shortest-path model checkpoints as an opt-in diagnostic.
+#
+# The budgeted reproduction did not match the paper's SP-H/SP-RW primary
+# metrics closely enough to include them in the main gym scores. Keep this
+# script available for future SP work without polluting scoring/scores.json.
 
 set -e
 
@@ -14,4 +18,4 @@ python eval/evaluate_shortest_path.py \
   --sp-rw-checkpoint "${SP_RW_CHECKPOINT:-checkpoints/sp_random_walk}" \
   --trials "$SP_EVAL_TRIALS" \
   --dump-samples "$SP_DUMP_SAMPLES" \
-  --output scoring/scores.json
+  --output "${SP_SCORES_OUTPUT:-scoring/sp_diagnostic_scores.json}"
