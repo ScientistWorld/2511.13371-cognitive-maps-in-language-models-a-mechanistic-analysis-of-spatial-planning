@@ -4,4 +4,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packaged procedural-data repo: no external artifact fetches needed, no shared paths found, and scripts now resolve the clone root dynamically."
+notes: "Final validation passed with core_claim_plus: faithful Foraging random-walk LM method, independent evaluator, procedural data packaging, and documented scores. SP diagnostics remain implemented but are not claimed."
