@@ -4,13 +4,7 @@
     "seed": 20262,
     "methods": {
       "foraging_model": {
-        "checkpoint": "checkpoints/foraging"
-      },
-      "sp_hamiltonian_model": {
-        "checkpoint": "checkpoints/sp_hamiltonian"
-      },
-      "sp_random_walk_model": {
-        "checkpoint": "checkpoints/sp_random_walk"
+        "checkpoint": "checkpoints/foraging_gpt2small"
       }
     },
     "split": "matched held-out random seeds with equal trial counts"
@@ -27,10 +21,10 @@
         },
         "foraging_model": {
           "valid_direction_accuracy": 1.0,
-          "node_given_direction_accuracy": 0.29333333333333333,
-          "covered_node_given_direction_accuracy": 0.3013698630136986,
+          "node_given_direction_accuracy": 0.9733333333333334,
+          "covered_node_given_direction_accuracy": 1.0,
           "covered_node_fraction": 0.9733333333333334,
-          "reverse_bias": 0.0963603374693129
+          "reverse_bias": 0.0020987574259439925
         }
       }
     },
@@ -45,47 +39,27 @@
         },
         "foraging_model": {
           "valid_direction_accuracy": 1.0,
-          "node_given_direction_accuracy": 0.3,
-          "covered_node_given_direction_accuracy": 0.3284671532846715,
+          "node_given_direction_accuracy": 0.8866666666666667,
+          "covered_node_given_direction_accuracy": 0.9708029197080292,
           "covered_node_fraction": 0.9133333333333333,
-          "reverse_bias": 0.46052313804626477
+          "reverse_bias": 0.5709884360101488
         }
       }
     },
     "foraging_coordinate_probe": {
       "results": {
         "foraging_model": {
-          "coordinate_r2": 0.8682181984186172,
-          "coordinate_axis_cosine_abs": 0.12678131461143494
+          "coordinate_r2": 0.8931543081998825,
+          "coordinate_axis_cosine_abs": 0.06716851890087128
         }
       }
     },
     "foraging_direction_ablation": {
       "results": {
         "foraging_model": {
-          "loop_completion_accuracy": 0.0,
-          "early_direction_ablation_accuracy": 0.0,
-          "late_direction_ablation_accuracy": 0.0
-        }
-      }
-    },
-    "sp_hamiltonian_4x4_planning": {
-      "results": {
-        "sp_hamiltonian_model": {
-          "exact_path_accuracy": 0.0,
-          "plan_token_accuracy": 0.3564981949458484,
-          "valid_plan_rate": 0.0,
-          "avg_manhattan_distance": 2.6933333333333334
-        }
-      }
-    },
-    "sp_random_walk_4x4_planning": {
-      "results": {
-        "sp_random_walk_model": {
-          "exact_path_accuracy": 0.0,
-          "plan_token_accuracy": 0.26806083650190116,
-          "valid_plan_rate": 0.0,
-          "avg_manhattan_distance": 2.506666666666667
+          "loop_completion_accuracy": 1.0,
+          "early_direction_ablation_accuracy": 0.03,
+          "late_direction_ablation_accuracy": 1.0
         }
       }
     }
