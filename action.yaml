@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed at core_claim_plus; refreshed run/evaluate defaults for the final checkpoint and confirmed validation still passes."
+notes: "Final verification passed at core_claim_plus; method-safe docs cleaned and validation passes."

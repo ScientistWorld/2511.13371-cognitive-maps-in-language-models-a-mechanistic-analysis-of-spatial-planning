@@ -1,6 +1,6 @@
 # Evaluation Targets
 
-Optimize the `foraging_model` results in `scoring/scores.json`.
+Optimize the proposed-method result entries in `scoring/scores.json`.
 
 Primary targets:
 
@@ -16,4 +16,4 @@ Constraint targets:
 - Maintain high `covered_node_fraction`; low coverage can make covered-node accuracy look artificially easy.
 - Keep `early_direction_ablation_accuracy` low relative to late-layer recovery; otherwise the ablation contrast no longer supports consolidated late spatial state.
 
-Every experiment listed here has a corresponding entry in `scoring/reference.json` and appears in `scoring/scores.json` after evaluation. Shortest-path SP-H/SP-RW experiments are implemented as diagnostics but are not optimization targets because the budgeted reproduction did not reproduce the paper's primary SP metrics.
+Every experiment listed here has a corresponding entry in `scoring/reference.json` and appears in `scoring/scores.json` after evaluation. Optional planning diagnostics may be available in auxiliary scripts, but they are not optimization targets for the current gym.

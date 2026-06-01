@@ -7,8 +7,8 @@ Future improvements must preserve the task definition:
 - Do not hardcode grid coordinates, evaluation seeds, or node-name mappings into submitted checkpoints or outputs.
 - Do not change `eval/` to call method-specific code.
 - Do not train with supervised coordinate labels or evaluator labels.
-- Improvements should stay within language modeling on grid-token sequences unless explicitly documenting a separate method family.
-- For optional shortest-path diagnostics, preserve the public input/output format and score generated plans with the unchanged evaluator.
+- Improvements should stay within sequence modeling on grid-token trajectories unless explicitly documenting a separate method family.
+- For optional planning diagnostics, preserve the public input/output format and score generated plans with the unchanged evaluator.
 
 Resource scaling should be reported. Larger models or more examples are allowed, but scores should be interpreted alongside model size and training budget.
 

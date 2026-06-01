@@ -2,27 +2,27 @@
 
 ## Initial Assessment
 
-The workspace started at milestone `core_claim_plus`. The claimed milestone is justified: the implemented and scored target is the paper's random-walk spatial language-model setting, with reproduced navigation, larger-grid generalization, coordinate probing, and direction-token ablation results. The shortest-path branch is implemented only as a diagnostic and is not claimed because its results did not reproduce the paper's secondary shortest-path claim.
+The workspace started at `core_claim_plus`. That milestone is justified: the scored reproduction implements the actual symbolic-grid sequence modeling setup, evaluates checkpoint outputs rather than hardcoded scores, and supports the core claim plus larger-grid transfer, representation probing, and ablation checks.
 
-`python validate.py --compare` initially passed, but the scoring rubric still had one incentive issue in the direction-ablation experiment.
+`python validate.py --compare` passed at the start of verification. The main remaining concern was documentation hygiene for from-scratch mode: some high-level guidance named optional diagnostic regimes more specifically than future agents need.
 
 ## Issues Found
 
-- Minor: `scoring/reference.json` rewarded higher `early_direction_ablation_accuracy`, even though the intended ablation pattern is low early recovery and high late recovery.
-- Minor: method-safe documentation mentioned unnecessary training/loss details for optional shortest-path diagnostics.
-- Cosmetic: `VERIFICATION.md` was still a placeholder.
+- Minor: `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, `scoring/DIRECTION.md`, and `briefing/evaluation.md` included unnecessary method-specific wording around optional planning diagnostics.
+- Minor: `scripts/evaluate.sh` usage comments described a method name argument, but the script actually accepts an optional checkpoint path.
+- Cosmetic: unrelated platform files remain dirty in git status (`README.md`, `manifest.json`, and tracked `trajectory/turn_*.jsonl`). These are outside the reproduction deliverables and were not modified during verification.
 
 ## Fixes Applied
 
-- Updated the direction-ablation scoring so `early_direction_ablation_accuracy` is lower-is-better with a negative coefficient, while `late_direction_ablation_accuracy` is the main positive recovery metric.
-- Clarified `briefing/evaluation.md`, `scoring/EXPERIMENTS.md`, `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` to keep method-agnostic and method-safe files focused on the problem, metrics, constraints, and research direction.
-- Re-ran `python validate.py --compare`; all checks pass after the scoring and documentation fixes.
+- Reworded the method-safe guidance files to focus on the problem, metrics, allowed research scope, and constraints without naming optional diagnostic training variants.
+- Corrected the `scripts/evaluate.sh` usage comments.
+- Re-ran `python validate.py --compare` and `bash -n` checks after edits; validation passes.
 
 ## Final Judgment
 
-The workspace is ready to serve as a research gym. From-scratch agents can use the method-agnostic problem, data, and evaluation code without importing from `method/`. Improve-mode agents can inspect the reproduced method and attempt to improve the scored Foraging experiments. The main limitation is that the shortest-path results remain diagnostic-only and are not part of the claimed milestone.
+The workspace is ready to serve as a research gym. From-scratch agents can use the problem, data, and evaluation files without importing the reproduced method. Improve-mode agents have a faithful implemented baseline and clear score targets. The scoring rubric includes benefit and constraint metrics, avoids wall-clock metrics, and does not reward deviation from published values.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
 - Confidence: high
-- Key limitation: shortest-path secondary claims were implemented but not reproduced well enough to score.
+- Key limitation: shortest-path/planning secondary results are diagnostic-only because the budgeted reproduction did not match them well enough to score.
