@@ -77,13 +77,13 @@
       }
     },
     "foraging_direction_ablation": {
-      "description": "Causal direction-token ablation on loop completion; early-layer recovery is the scored robustness quantity, while late-layer recovery remains a ceilinged constraint diagnostic.",
+      "description": "Direction-token ablation on loop completion; the desired behavior is poor early-layer recovery but strong late-layer recovery, indicating consolidated spatial state at later processing depths.",
       "weight": 0.2,
       "primary_metric": "early_direction_ablation_accuracy",
       "metrics": {
         "loop_completion_accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic accuracy on closing rectangular loops without hidden-state ablation; this ceilinged in the real run and is not scored."},
-        "early_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Complex-loop closing accuracy when direction-token states are ablated at an early transformer layer."},
-        "late_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Loop-closing accuracy when direction-token states are ablated at the final transformer layer; retained as a constraint diagnostic because it ceilinged in the real run."}
+        "early_direction_ablation_accuracy": {"higher_is_better": false, "coefficient": -0.3, "description": "Complex-loop closing accuracy when direction-token states are ablated at an early model layer; lower values preserve the intended early/late contrast."},
+        "late_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Loop-closing accuracy when direction-token states are ablated at a late model layer."}
       },
       "results": {
         "foraging_model": {

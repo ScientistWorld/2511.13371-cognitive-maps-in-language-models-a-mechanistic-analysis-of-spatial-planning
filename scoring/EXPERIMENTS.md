@@ -14,4 +14,4 @@ Tests whether hidden states contain a reusable representation of absolute grid p
 
 ## foraging_direction_ablation
 
-Tests whether the model remains able to complete loop trajectories when historical direction-token activations are removed at different transformer depths. Strong late-layer recovery is evidence that spatial information has been consolidated into hidden state.
+Tests whether the model remains able to complete loop trajectories when historical direction-token activations are removed at different processing depths. Poor early recovery combined with strong late recovery is evidence that spatial information has been consolidated into an internal state.

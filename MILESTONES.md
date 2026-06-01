@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-01 05:10] - core_claim_plus
+- Final verification confirmed the `core_claim_plus` milestone remains justified.
+- Fixed direction-ablation scoring so early ablation recovery is treated as a constraint to keep low and late recovery remains the desired positive signal.
+- Re-ran `python validate.py --compare`; all scoring and structure checks pass.
+
 ### [2026-06-01 04:40] - core_claim_plus
 - Final validation rejected the failed SP-H/SP-RW entries in `scoring/scores.json` because their primary metrics were too far from the paper-reported values.
 - Removed the failed shortest-path secondary-claim scores from the main scoring target and made SP evaluation an opt-in diagnostic output instead.

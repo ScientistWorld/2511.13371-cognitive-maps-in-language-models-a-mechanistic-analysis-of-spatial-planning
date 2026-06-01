@@ -1,7 +1,5 @@
-# This iteration runs the train/test evaluation split on a compute node.
-# Do NOT sleep, poll, or wait. The system reads this file only after your turn ends.
 action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final validation passed with core_claim_plus: faithful Foraging random-walk LM method, independent evaluator, procedural data packaging, and documented scores. SP diagnostics remain implemented but are not claimed."
+notes: "Final verification passed at core_claim_plus; fixed ablation scoring incentives, cleaned method-safe docs, and wrote VERIFICATION.md."
