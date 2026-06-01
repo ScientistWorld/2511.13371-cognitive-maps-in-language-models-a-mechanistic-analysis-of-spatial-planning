@@ -7,33 +7,48 @@ set -e
 cd /home/user
 export PYTHONPATH=/home/user:${PYTHONPATH:-}
 
+SP_H_DIR="${SP_H_CHECKPOINT_DIR:-checkpoints/sp_hamiltonian}"
+SP_RW_DIR="${SP_RW_CHECKPOINT_DIR:-checkpoints/sp_random_walk}"
+FP16_FLAG=""
+if [ "${SP_FP16:-1}" = "1" ]; then
+  FP16_FLAG="--fp16"
+fi
+
 python method/train_shortest_path.py \
-  --output-dir checkpoints/sp_hamiltonian \
+  --output-dir "$SP_H_DIR" \
   --context-type H \
   --examples "${SP_H_EXAMPLES:-240000}" \
   --epochs "${SP_H_EPOCHS:-6}" \
   --batch-size "${SP_H_BATCH_SIZE:-256}" \
   --lr 1e-4 \
+  --lr-scheduler "${SP_LR_SCHEDULER:-cosine}" \
+  --adam-beta2 "${SP_ADAM_BETA2:-0.98}" \
+  --gradient-accumulation-steps "${SP_H_GRAD_ACCUM:-1}" \
   --n-layer "${SP_LAYERS:-8}" \
   --n-embd "${SP_EMBD:-384}" \
   --n-head "${SP_HEADS:-8}" \
   --save-every "${SP_SAVE_EVERY:-1000}" \
   --max-steps "${SP_H_MAX_STEPS:-0}" \
-  --resume
+  --resume \
+  $FP16_FLAG
 
 python method/train_shortest_path.py \
-  --output-dir checkpoints/sp_random_walk \
-  --init-from checkpoints/sp_hamiltonian \
+  --output-dir "$SP_RW_DIR" \
+  --init-from "$SP_H_DIR" \
   --context-type RW \
   --examples "${SP_RW_EXAMPLES:-120000}" \
   --epochs "${SP_RW_EPOCHS:-6}" \
   --batch-size "${SP_RW_BATCH_SIZE:-128}" \
   --lr 1e-5 \
+  --lr-scheduler "${SP_LR_SCHEDULER:-cosine}" \
+  --adam-beta2 "${SP_ADAM_BETA2:-0.98}" \
+  --gradient-accumulation-steps "${SP_RW_GRAD_ACCUM:-1}" \
   --n-layer "${SP_LAYERS:-8}" \
   --n-embd "${SP_EMBD:-384}" \
   --n-head "${SP_HEADS:-8}" \
   --save-every "${SP_SAVE_EVERY:-1000}" \
   --max-steps "${SP_RW_MAX_STEPS:-0}" \
-  --resume
+  --resume \
+  $FP16_FLAG
 
-bash scripts/evaluate_sp.sh
+SP_H_CHECKPOINT="$SP_H_DIR" SP_RW_CHECKPOINT="$SP_RW_DIR" bash scripts/evaluate_sp.sh

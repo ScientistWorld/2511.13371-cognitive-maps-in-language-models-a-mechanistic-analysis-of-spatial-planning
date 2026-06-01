@@ -56,6 +56,7 @@ def evaluate_checkpoint(
     grid_size: int = 4,
     min_walk_len: int = 10,
     max_walk_len: int = 50,
+    sample_count: int = 0,
 ) -> dict[str, float]:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = GPT2LMHeadModel.from_pretrained(checkpoint).to(device).eval()
@@ -65,7 +66,8 @@ def evaluate_checkpoint(
     token_total = 0
     valid = 0
     avg_distance = 0.0
-    for _ in range(trials):
+    samples: list[dict[str, object]] = []
+    for trial in range(trials):
         grid = Grid.random(grid_size, rng)
         ex = shortest_path_example(
             grid,
@@ -82,17 +84,34 @@ def evaluate_checkpoint(
         sx, sy = ex["start"]
         gx, gy = ex["goal"]
         distance = abs(sx - gx) + abs(sy - gy)
-        exact += int(context_covered and coords[-1] == ex["goal"] and len(coords) - 1 == distance)
+        is_exact = bool(context_covered and coords[-1] == ex["goal"] and len(coords) - 1 == distance)
+        exact += int(is_exact)
         token_total += len(target)
         token_correct += sum(int(p == t) for p, t in zip(pred, target, strict=False))
         valid += int(context_covered)
         avg_distance += distance
-    return {
+        if trial < sample_count:
+            samples.append(
+                {
+                    "context_type": context_type,
+                    "prompt": ex["prompt"],
+                    "target": target,
+                    "prediction": pred,
+                    "parsed_coords": coords,
+                    "valid_plan": bool(context_covered),
+                    "exact_shortest": is_exact,
+                    "distance": distance,
+                }
+            )
+    metrics: dict[str, float | list[dict[str, object]]] = {
         "exact_path_accuracy": exact / trials,
         "plan_token_accuracy": token_correct / max(1, token_total),
         "valid_plan_rate": valid / trials,
         "avg_manhattan_distance": avg_distance / trials,
     }
+    if sample_count:
+        metrics["samples"] = samples
+    return metrics
 
 
 def merge_scores(path: Path, updates: dict) -> dict:
@@ -113,22 +132,40 @@ def main() -> None:
     parser.add_argument("--output", default="scoring/scores.json")
     parser.add_argument("--trials", type=int, default=200)
     parser.add_argument("--seed", type=int, default=3030)
+    parser.add_argument("--dump-samples", type=int, default=0)
+    parser.add_argument("--samples-output", default="tmp/sp_generation_samples.json")
     args = parser.parse_args()
     experiments: dict[str, dict] = {}
+    debug_samples: dict[str, object] = {}
     if Path(args.sp_h_checkpoint).exists():
+        h_metrics = evaluate_checkpoint(args.sp_h_checkpoint, "H", args.trials, args.seed, sample_count=args.dump_samples)
+        debug_samples["sp_hamiltonian_model"] = h_metrics.pop("samples", [])
         experiments["sp_hamiltonian_4x4_planning"] = {
             "results": {
-                "sp_hamiltonian_model": evaluate_checkpoint(args.sp_h_checkpoint, "H", args.trials, args.seed)
+                "sp_hamiltonian_model": h_metrics
             }
         }
     if Path(args.sp_rw_checkpoint).exists():
+        rw_metrics = evaluate_checkpoint(
+            args.sp_rw_checkpoint,
+            "RW",
+            args.trials,
+            args.seed + 100,
+            sample_count=args.dump_samples,
+        )
+        debug_samples["sp_random_walk_model"] = rw_metrics.pop("samples", [])
         experiments["sp_random_walk_4x4_planning"] = {
             "results": {
-                "sp_random_walk_model": evaluate_checkpoint(args.sp_rw_checkpoint, "RW", args.trials, args.seed + 100)
+                "sp_random_walk_model": rw_metrics
             }
         }
     result = {"experiments": experiments}
     scores = merge_scores(Path(args.output), result)
+    if args.dump_samples:
+        sample_path = Path(args.samples_output)
+        sample_path.parent.mkdir(parents=True, exist_ok=True)
+        sample_path.write_text(json.dumps(debug_samples, indent=2))
+        print(f"wrote generation samples to {sample_path}")
     print(json.dumps(scores, indent=2))
 
 

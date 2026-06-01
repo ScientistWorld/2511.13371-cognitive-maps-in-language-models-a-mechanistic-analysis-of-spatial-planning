@@ -5,9 +5,11 @@ import json
 import random
 from pathlib import Path
 
+import math
+
 import torch
 from torch.utils.data import DataLoader, Dataset
-from transformers import GPT2LMHeadModel, get_linear_schedule_with_warmup
+from transformers import GPT2LMHeadModel, get_cosine_schedule_with_warmup, get_linear_schedule_with_warmup
 
 from data.spatial_grid import PAD_ID, Grid, encode, shortest_path_example
 from method.modeling import build_model, save_checkpoint
@@ -78,6 +80,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--weight-decay", type=float, default=0.1)
     parser.add_argument("--warmup-ratio", type=float, default=0.03)
+    parser.add_argument("--lr-scheduler", choices=["linear", "cosine"], default="cosine")
+    parser.add_argument("--adam-beta1", type=float, default=0.9)
+    parser.add_argument("--adam-beta2", type=float, default=0.98)
+    parser.add_argument("--gradient-accumulation-steps", type=int, default=1)
+    parser.add_argument("--fp16", action="store_true")
+    parser.add_argument("--no-shuffle", action="store_true")
     parser.add_argument("--n-layer", type=int, default=8)
     parser.add_argument("--n-embd", type=int, default=384)
     parser.add_argument("--n-head", type=int, default=8)
@@ -116,10 +124,31 @@ def main() -> None:
         min_walk_len=args.min_walk_len,
         max_walk_len=args.max_walk_len,
     )
-    loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=False, collate_fn=collate, num_workers=2)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.weight_decay)
-    total_steps = args.epochs * len(loader)
-    scheduler = get_linear_schedule_with_warmup(optimizer, int(total_steps * args.warmup_ratio), total_steps)
+    generator = torch.Generator()
+    generator.manual_seed(args.seed)
+    loader = DataLoader(
+        dataset,
+        batch_size=args.batch_size,
+        shuffle=not args.no_shuffle,
+        generator=generator if not args.no_shuffle else None,
+        collate_fn=collate,
+        num_workers=2,
+    )
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=args.lr,
+        weight_decay=args.weight_decay,
+        betas=(args.adam_beta1, args.adam_beta2),
+    )
+    accumulation = max(1, args.gradient_accumulation_steps)
+    total_steps = args.epochs * math.ceil(len(loader) / accumulation)
+    warmup_steps = int(total_steps * args.warmup_ratio)
+    if args.lr_scheduler == "cosine":
+        scheduler = get_cosine_schedule_with_warmup(optimizer, warmup_steps, total_steps)
+    else:
+        scheduler = get_linear_schedule_with_warmup(optimizer, warmup_steps, total_steps)
+    use_amp = bool(args.fp16 and device.type == "cuda")
+    scaler = torch.cuda.amp.GradScaler(enabled=use_amp)
     global_step = 0
     start_epoch = 0
     seen_in_epoch = 0
@@ -127,6 +156,8 @@ def main() -> None:
         state = torch.load(state_path, map_location="cpu")
         optimizer.load_state_dict(state["optimizer"])
         scheduler.load_state_dict(state["scheduler"])
+        if "scaler" in state:
+            scaler.load_state_dict(state["scaler"])
         global_step = int(state["global_step"])
         start_epoch = int(state["epoch"])
         seen_in_epoch = int(state.get("seen_in_epoch", 0))
@@ -136,6 +167,7 @@ def main() -> None:
     should_stop = bool(args.max_steps and global_step >= args.max_steps)
     current_epoch = start_epoch
     current_seen = seen_in_epoch
+    optimizer.zero_grad(set_to_none=True)
     for epoch in range(start_epoch, args.epochs):
         if should_stop:
             break
@@ -145,21 +177,39 @@ def main() -> None:
             current_epoch = epoch
             current_seen = batch_idx + 1
             batch = {k: v.to(device) for k, v in batch.items()}
-            loss = model(**batch).loss
-            loss.backward()
+            with torch.cuda.amp.autocast(enabled=use_amp):
+                raw_loss = model(**batch).loss
+                loss = raw_loss / accumulation
+            scaler.scale(loss).backward()
+            should_step = ((batch_idx + 1) % accumulation == 0) or (batch_idx + 1 == len(loader))
+            if not should_step:
+                continue
+            scaler.unscale_(optimizer)
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            optimizer.step()
+            scaler.step(optimizer)
+            scaler.update()
             scheduler.step()
             optimizer.zero_grad(set_to_none=True)
             global_step += 1
             if global_step % args.log_every == 0:
-                print(json.dumps({"step": global_step, "epoch": epoch + 1, "loss": float(loss.detach().cpu())}), flush=True)
+                print(
+                    json.dumps(
+                        {
+                            "step": global_step,
+                            "epoch": epoch + 1,
+                            "loss": float(raw_loss.detach().cpu()),
+                            "lr": float(scheduler.get_last_lr()[0]),
+                        }
+                    ),
+                    flush=True,
+                )
             if args.save_every and global_step % args.save_every == 0:
                 save_checkpoint(model, output_dir, vars(args) | {"paper_method": "shortest-path causal LM"})
                 torch.save(
                     {
                         "optimizer": optimizer.state_dict(),
                         "scheduler": scheduler.state_dict(),
+                        "scaler": scaler.state_dict(),
                         "global_step": global_step,
                         "epoch": epoch,
                         "seen_in_epoch": batch_idx + 1,
@@ -177,6 +227,7 @@ def main() -> None:
             {
                 "optimizer": optimizer.state_dict(),
                 "scheduler": scheduler.state_dict(),
+                "scaler": scaler.state_dict(),
                 "global_step": global_step,
                 "epoch": current_epoch,
                 "seen_in_epoch": current_seen,

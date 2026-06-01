@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Continue the completed SP-Hamiltonian and SP-Random-Walk checkpoints after fixing checkpoint continuation and deterministic SP-H targets. Goal is to turn the current zero exact-path SP scores into a valid secondary shortest-path reproduction while preserving Foraging core_claim_plus."
+notes: "Train fresh GPT-2-small-scale SP-Hamiltonian/SP-Random-Walk checkpoints with paper-matched cosine schedule, Adam beta2, shuffling, fp16, and gradient accumulation; evaluate and dump generation samples. Foraging core_claim_plus remains validated."

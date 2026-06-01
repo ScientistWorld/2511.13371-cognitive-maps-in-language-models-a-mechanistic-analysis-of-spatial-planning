@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-01 02:55] - core_claim_plus
+- Job `854f6067-b96` finished without runtime errors, but SP-H exact path accuracy remained 0.000 and SP-RW exact path accuracy remained 0.000, so the milestone stays at `core_claim_plus`.
+- Updated the shortest-path training loop to better match the paper's released procedure: shuffled training order, cosine schedule, AdamW beta2 0.98, gradient accumulation, and optional fp16.
+- Prepared a fresh GPT-2-small-scale SP run in separate checkpoint directories with generation-sample dumping enabled for diagnosis.
+
 ### [2026-06-01 02:40] - core_claim_plus
 - Job `09d1d98a-9f4` finished and preserved the audited Foraging scores, but the new SP-H/SP-RW exact shortest-path scores were both 0.000, so no higher milestone is claimed.
 - Fixed SP checkpoint continuation so additional jobs train from completed SP checkpoints instead of restarting them.
@@ -21,4 +26,4 @@
 - `python validate.py --compare` passes, including import-separation checks.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. The packaged environment implements the paper's Foraging random-walk causal language model and validates the central cognitive-map claim plus a larger-grid generalization setting. Remaining paper coverage would require implementing the SP-Hamiltonian and SP-Random Walk comparison models.
+- Not stopped. The current validated milestone remains `core_claim_plus`; active work is continuing on the shortest-path secondary claim.
