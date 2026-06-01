@@ -35,12 +35,22 @@
 - These results support the core claim: passive random-walk language-model training yields map-like spatial behavior and representations on fresh randomized grids.
 - Added a `5 x 5` generalization evaluation target matching the paper's larger-grid foraging result. The next job is evaluation-only and will score the existing near-paper checkpoint on this added setting.
 - Continuation audit verified that the implementation is the paper's actual Foraging random-walk causal-LM method, evaluation does not import `method/`, and existing core scores are real checkpoint outputs. The only active gap is that `scores.json` has not yet been refreshed after adding the 5 x 5 target.
+- Evaluation job `5290cb30-230` completed successfully and refreshed all four scoring experiments:
+  - `4 x 4 valid_direction_accuracy`: 1.000
+  - `4 x 4 node_given_direction_accuracy`: 0.957
+  - `4 x 4 covered_node_given_direction_accuracy`: 1.000
+  - `5 x 5 valid_direction_accuracy`: 1.000
+  - `5 x 5 node_given_direction_accuracy`: 0.847
+  - `5 x 5 covered_node_given_direction_accuracy`: 0.941
+  - `coordinate_r2`: 0.859
+  - `late_direction_ablation_accuracy`: 1.000
+- These results establish `core_claim_plus`: the Foraging method works on the main held-out randomized grid setting and transfers non-trivially to a larger grid. The `5 x 5` reverse bias is higher than the paper's long-context ideal, so this should not be read as a full match to the paper's generalization curve.
 
 ## Remaining
 
 - Optional future work: implement SP-Hamiltonian and SP-Random Walk reproductions to cover the paper's shortest-path comparison claims.
 - Optional future work: continue the near-paper Foraging training toward the full two-epoch paper setting and re-evaluate with more trials.
-- Refresh `scoring/scores.json` with the added `foraging_5x5_generalization` experiment.
+- Optional future work: train to the full paper budget to reduce the `5 x 5` reverse bias and close the gap to the paper's 0.983 larger-grid result.
 
 ## Issues
 
