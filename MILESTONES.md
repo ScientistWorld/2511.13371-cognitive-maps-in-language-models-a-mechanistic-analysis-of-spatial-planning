@@ -17,4 +17,4 @@
 - Added-setting reproduction on `5 x 5` grids remains far above the random node baseline (`node_given_direction_accuracy` 0.847, `covered_node_given_direction_accuracy` 0.941), though below the paper's 0.983 report and with higher reverse bias.
 
 ## Stop Justification
-- Completed the Foraging-model core claim plus one additional generalization setting. Shortest-path SP-H/SP-RW comparisons remain out of scope for this packaged reproduction.
+- Completed at milestone `core_claim_plus`.
