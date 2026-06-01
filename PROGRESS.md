@@ -8,6 +8,7 @@
 - Job `a41da72b-f8e` completed the full train-save-evaluate loop on a small smoke configuration, establishing `method_runs`.
 - Continuation audit restored confidence in `core_claim_plus`: Foraging method/eval separation is valid, prior scores are real job outputs, and the scoring primary metric for `5 x 5` generalization now uses node-given-direction accuracy rather than saturated valid-direction accuracy.
 - Added SP-Hamiltonian and SP-Random Walk shortest-path training/evaluation code based on the paper's released training utilities: Hamiltonian contexts, partial random-walk contexts, `[PLAN]` loss masking, and exact/valid plan evaluation.
+- Job `09d1d98a-9f4` completed the first SP run but did not reproduce the shortest-path claim: SP-H exact path accuracy was 0.000 and SP-RW exact path accuracy was 0.000. The failure appears to be undertraining plus unnecessary target noise in SP-H, not an evaluator crash.
 
 ## Results
 
@@ -50,7 +51,7 @@
 
 ## Remaining
 
-- Submitted next: train and evaluate SP-Hamiltonian and SP-Random Walk checkpoints to cover the paper's shortest-path comparison claims. A higher milestone depends on that job result.
+- Submitted next: continue the SP-Hamiltonian and SP-Random Walk checkpoints with deterministic SP-H targets and fixed checkpoint continuation. A higher milestone depends on that job result.
 - Optional future work: continue the near-paper Foraging training toward the full two-epoch paper setting and re-evaluate with more trials.
 - Optional future work: train to the full paper budget to reduce the `5 x 5` reverse bias and close the gap to the paper's 0.983 larger-grid result.
 
@@ -66,4 +67,4 @@
 ## Deviations from Paper
 
 - Scale: the paper used GPT-2 small, 1M Foraging training examples, 120-step walks, and two epochs. Budgeted runs use fewer examples and sometimes smaller GPT-2 style transformers. The data generation, causal next-token objective, random node naming, and analysis procedure are preserved.
-- The submitted shortest-path run keeps the paper's SP-H then SP-RW training sequence and `[PLAN]` loss mask, but uses 120k examples and 3 epochs per stage by default to fit the remaining GPU budget.
+- The submitted shortest-path continuation keeps the paper's SP-H then SP-RW training sequence and `[PLAN]` loss mask, but uses a budgeted scale: 240k examples / 6 epochs for SP-H and 120k examples / 6 epochs for SP-RW by default.

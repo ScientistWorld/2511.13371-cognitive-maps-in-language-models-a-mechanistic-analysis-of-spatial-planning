@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-01 02:40] - core_claim_plus
+- Job `09d1d98a-9f4` finished and preserved the audited Foraging scores, but the new SP-H/SP-RW exact shortest-path scores were both 0.000, so no higher milestone is claimed.
+- Fixed SP checkpoint continuation so additional jobs train from completed SP checkpoints instead of restarting them.
+- Removed avoidable SP-H label noise by using a deterministic supported shortest path target, matching the released Hamiltonian data generation more closely.
+
 ### [2026-06-01 01:55] - core_claim_plus
 - Continuation audit found the existing Foraging reproduction is a real implementation and `python validate.py --compare` still passes.
 - Fixed the `5 x 5` scoring primary metric from saturated legal-direction accuracy to the stronger node-given-direction accuracy.

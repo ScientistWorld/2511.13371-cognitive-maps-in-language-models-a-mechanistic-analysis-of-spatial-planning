@@ -213,7 +213,11 @@ def shortest_path_example(
         solvable = [path for path in solution_paths if set(path).issubset(context_set)]
         if not solvable:
             continue
-        target = rng.choice(solvable)
+        # The released SP-H data generation takes the first shortest path from
+        # the graph traversal order, which avoids injecting arbitrary label
+        # noise among multiple equally short paths. SP-RW samples among the
+        # context-supported shortest paths as in the paper's fine-tuning code.
+        target = solvable[0] if context_type == "H" else rng.choice(solvable)
         prompt = (
             ["[SOS]"]
             + path_to_tokens(grid, context)

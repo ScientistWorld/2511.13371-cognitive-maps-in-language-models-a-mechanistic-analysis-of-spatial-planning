@@ -99,6 +99,9 @@ def main() -> None:
     if args.resume and state_path.exists():
         model = GPT2LMHeadModel.from_pretrained(output_dir).to(device)
         print(f"resumed model from {output_dir}", flush=True)
+    elif args.resume and (output_dir / "config.json").exists():
+        model = GPT2LMHeadModel.from_pretrained(output_dir).to(device)
+        print(f"continued completed checkpoint from {output_dir}", flush=True)
     elif args.init_from:
         model = GPT2LMHeadModel.from_pretrained(args.init_from).to(device)
         print(f"initialized from {args.init_from}", flush=True)

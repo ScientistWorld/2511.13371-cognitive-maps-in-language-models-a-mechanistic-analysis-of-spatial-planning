@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Train and evaluate SP-Hamiltonian and SP-Random-Walk shortest-path models to extend the audited Foraging core_claim_plus reproduction. Existing Foraging scores are preserved; SP results will be merged into scoring/scores.json."
+notes: "Continue the completed SP-Hamiltonian and SP-Random-Walk checkpoints after fixing checkpoint continuation and deterministic SP-H targets. Goal is to turn the current zero exact-path SP scores into a valid secondary shortest-path reproduction while preserving Foraging core_claim_plus."
