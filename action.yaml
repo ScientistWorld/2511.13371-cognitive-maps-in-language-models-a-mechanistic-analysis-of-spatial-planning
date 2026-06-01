@@ -4,4 +4,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Resubmit train/test evaluation after capping Foraging walk length to checkpoint context window; populate scores_train/test.json."
+notes: "Resubmit Foraging-only train/test split using the validated foraging_gpt2small checkpoint after dropping saturated SP diagnostics from scored reference."

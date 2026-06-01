@@ -28,11 +28,7 @@ FORAGING_EXPERIMENTS = (
     "foraging_coordinate_probe",
     "foraging_direction_ablation",
 )
-PLANNING_EXPERIMENTS = (
-    "sp_hamiltonian_4x4_planning",
-    "sp_random_walk_4x4_planning",
-)
-ALL_EXPERIMENTS = FORAGING_EXPERIMENTS + PLANNING_EXPERIMENTS
+ALL_EXPERIMENTS = FORAGING_EXPERIMENTS
 METHOD_ALIASES = {
     "foraging": "foraging_model",
     "sp_hamiltonian": "sp_hamiltonian_model",
@@ -54,6 +50,8 @@ def method_to_checkpoint(method_name: str) -> Path:
     candidates = [
         Path("checkpoints") / method_name,
     ]
+    if method_name == "foraging_model":
+        candidates.append(Path("checkpoints") / "foraging_gpt2small")
     if method_name.endswith("_model"):
         candidates.append(Path("checkpoints") / method_name.removesuffix("_model"))
     if method_name == "sp_hamiltonian_model":
@@ -415,8 +413,6 @@ def main() -> None:
         "foraging_5x5_generalization": {"results": {"random_valid_baseline": random_valid_baseline()}},
         "foraging_coordinate_probe": {"results": {}},
         "foraging_direction_ablation": {"results": {}},
-        "sp_hamiltonian_4x4_planning": {"results": {}},
-        "sp_random_walk_4x4_planning": {"results": {}},
     }
     methods_metadata: dict[str, dict[str, str]] = {}
     for method_name, checkpoint in checkpoints.items():

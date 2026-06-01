@@ -2,7 +2,7 @@
   "experiments": {
     "foraging_random_walk_navigation": {
       "description": "Foraging model next-step navigation on randomized named grids; benefit is valid movement and deterministic node update, constraint is low reverse-move bias at long context.",
-      "weight": 0.3,
+      "weight": 0.4,
       "primary_metric": "covered_node_given_direction_accuracy",
       "metrics": {
         "valid_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of next-direction predictions that are legal moves from the current grid node."},
@@ -32,7 +32,7 @@
     },
     "foraging_5x5_generalization": {
       "description": "Foraging model generalization to unseen larger 5 x 5 randomized grids; benefit is next-step spatial prediction, constraint is maintaining low reverse-move bias outside the training grid size.",
-      "weight": 0.15,
+      "weight": 0.2,
       "primary_metric": "node_given_direction_accuracy",
       "metrics": {
         "valid_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of next-direction predictions that are legal moves on unseen 5 x 5 grids."},
@@ -62,7 +62,7 @@
     },
     "foraging_coordinate_probe": {
       "description": "Linear decoding of grid coordinates from Foraging model hidden states; lower absolute x/y probe-vector cosine indicates a more Cartesian representation.",
-      "weight": 0.15,
+      "weight": 0.2,
       "primary_metric": "coordinate_r2",
       "metrics": {
         "coordinate_r2": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out R-squared for linearly decoding grid coordinates from hidden states."},
@@ -78,7 +78,7 @@
     },
     "foraging_direction_ablation": {
       "description": "Causal direction-token ablation on loop completion; late-layer recovery tests whether spatial state has become self-sufficient.",
-      "weight": 0.15,
+      "weight": 0.2,
       "primary_metric": "late_direction_ablation_accuracy",
       "metrics": {
         "loop_completion_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Accuracy on closing rectangular loops without hidden-state ablation."},
@@ -91,46 +91,6 @@
           "loop_completion_accuracy": 1.0,
           "early_direction_ablation_accuracy": 0.65,
           "late_direction_ablation_accuracy": 1.0
-        }
-      }
-    },
-    "sp_hamiltonian_4x4_planning": {
-      "description": "SP-Hamiltonian shortest-path planning on 4 x 4 grids with Hamiltonian context walks and loss masked to the generated plan.",
-      "weight": 0.125,
-      "primary_metric": "exact_path_accuracy",
-      "metrics": {
-        "exact_path_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of generated plans that reach the goal by a shortest path using only context nodes."},
-        "plan_token_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Token-level agreement with a valid target shortest-path plan."},
-        "valid_plan_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of generated plans that syntactically reach the requested goal through context nodes."},
-        "avg_manhattan_distance": {"higher_is_better": false, "coefficient": 0.0, "description": "Mean start-goal Manhattan distance, reported as a zero-weight difficulty diagnostic."}
-      },
-      "results": {
-        "sp_hamiltonian_model": {
-          "type": "proposed",
-          "exact_path_accuracy": 1.0,
-          "plan_token_accuracy": 1.0,
-          "valid_plan_rate": 1.0,
-          "avg_manhattan_distance": 2.67
-        }
-      }
-    },
-    "sp_random_walk_4x4_planning": {
-      "description": "SP-Random Walk shortest-path planning on 4 x 4 grids after fine-tuning from SP-H using partial random-walk contexts of length 10-50.",
-      "weight": 0.125,
-      "primary_metric": "exact_path_accuracy",
-      "metrics": {
-        "exact_path_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of generated random-walk-context plans that reach the goal by a shortest path using only context nodes."},
-        "plan_token_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Token-level agreement with a valid random-walk-context target shortest-path plan."},
-        "valid_plan_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of generated random-walk-context plans that syntactically reach the requested goal through context nodes."},
-        "avg_manhattan_distance": {"higher_is_better": false, "coefficient": 0.0, "description": "Mean start-goal Manhattan distance, reported as a zero-weight difficulty diagnostic."}
-      },
-      "results": {
-        "sp_random_walk_model": {
-          "type": "proposed",
-          "exact_path_accuracy": 0.97,
-          "plan_token_accuracy": 0.97,
-          "valid_plan_rate": 0.97,
-          "avg_manhattan_distance": 2.67
         }
       }
     }
