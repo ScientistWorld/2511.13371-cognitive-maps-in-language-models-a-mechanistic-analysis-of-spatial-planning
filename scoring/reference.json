@@ -5,11 +5,11 @@
       "weight": 0.3,
       "primary_metric": "covered_node_given_direction_accuracy",
       "metrics": {
-        "valid_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 0.8},
-        "covered_node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "covered_node_fraction": {"higher_is_better": true, "coefficient": 0.1},
-        "reverse_bias": {"higher_is_better": false, "coefficient": -0.2}
+        "valid_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of next-direction predictions that are legal moves from the current grid node."},
+        "node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 0.8, "description": "Fraction of queried direction updates that predict the correct destination node."},
+        "covered_node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Destination-node accuracy restricted to destinations already observed in the context walk."},
+        "covered_node_fraction": {"higher_is_better": true, "coefficient": 0.1, "description": "Fraction of sampled direction queries whose destination node was present in the context walk."},
+        "reverse_bias": {"higher_is_better": false, "coefficient": -0.2, "description": "Mean excess logit for immediately reversing the previous move over other legal moves."}
       },
       "results": {
         "random_valid_baseline": {
@@ -35,11 +35,11 @@
       "weight": 0.15,
       "primary_metric": "node_given_direction_accuracy",
       "metrics": {
-        "valid_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 0.8},
-        "covered_node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "covered_node_fraction": {"higher_is_better": true, "coefficient": 0.1},
-        "reverse_bias": {"higher_is_better": false, "coefficient": -0.2}
+        "valid_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of next-direction predictions that are legal moves on unseen 5 x 5 grids."},
+        "node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 0.8, "description": "Fraction of queried direction updates that predict the correct 5 x 5 destination node."},
+        "covered_node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "5 x 5 destination-node accuracy restricted to destinations already observed in the context walk."},
+        "covered_node_fraction": {"higher_is_better": true, "coefficient": 0.1, "description": "Fraction of 5 x 5 direction queries whose destination node was present in the context walk."},
+        "reverse_bias": {"higher_is_better": false, "coefficient": -0.2, "description": "Mean excess logit for immediately reversing the previous move on unseen larger grids."}
       },
       "results": {
         "random_valid_baseline": {
@@ -65,8 +65,8 @@
       "weight": 0.15,
       "primary_metric": "coordinate_r2",
       "metrics": {
-        "coordinate_r2": {"higher_is_better": true, "coefficient": 1.0},
-        "coordinate_axis_cosine_abs": {"higher_is_better": false, "coefficient": -0.4}
+        "coordinate_r2": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out R-squared for linearly decoding grid coordinates from hidden states."},
+        "coordinate_axis_cosine_abs": {"higher_is_better": false, "coefficient": -0.4, "description": "Absolute cosine between decoded x and y probe vectors; lower values indicate more separated coordinate axes."}
       },
       "results": {
         "foraging_model": {
@@ -81,9 +81,9 @@
       "weight": 0.15,
       "primary_metric": "late_direction_ablation_accuracy",
       "metrics": {
-        "loop_completion_accuracy": {"higher_is_better": true, "coefficient": 0.5},
-        "early_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 0.2},
-        "late_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 1.0}
+        "loop_completion_accuracy": {"higher_is_better": true, "coefficient": 0.5, "description": "Accuracy on closing rectangular loops without hidden-state ablation."},
+        "early_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Loop-closing accuracy when direction-token states are ablated at an early transformer layer."},
+        "late_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Loop-closing accuracy when direction-token states are ablated at the final transformer layer."}
       },
       "results": {
         "foraging_model": {
@@ -99,10 +99,10 @@
       "weight": 0.125,
       "primary_metric": "exact_path_accuracy",
       "metrics": {
-        "exact_path_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "plan_token_accuracy": {"higher_is_better": true, "coefficient": 0.4},
-        "valid_plan_rate": {"higher_is_better": true, "coefficient": 0.3},
-        "avg_manhattan_distance": {"higher_is_better": true, "coefficient": 0.0}
+        "exact_path_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of generated plans that reach the goal by a shortest path using only context nodes."},
+        "plan_token_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Token-level agreement with a valid target shortest-path plan."},
+        "valid_plan_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of generated plans that syntactically reach the requested goal through context nodes."},
+        "avg_manhattan_distance": {"higher_is_better": false, "coefficient": 0.0, "description": "Mean start-goal Manhattan distance, reported as a zero-weight difficulty diagnostic."}
       },
       "results": {
         "sp_hamiltonian_model": {
@@ -119,10 +119,10 @@
       "weight": 0.125,
       "primary_metric": "exact_path_accuracy",
       "metrics": {
-        "exact_path_accuracy": {"higher_is_better": true, "coefficient": 1.0},
-        "plan_token_accuracy": {"higher_is_better": true, "coefficient": 0.4},
-        "valid_plan_rate": {"higher_is_better": true, "coefficient": 0.3},
-        "avg_manhattan_distance": {"higher_is_better": true, "coefficient": 0.0}
+        "exact_path_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of generated random-walk-context plans that reach the goal by a shortest path using only context nodes."},
+        "plan_token_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Token-level agreement with a valid random-walk-context target shortest-path plan."},
+        "valid_plan_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Fraction of generated random-walk-context plans that syntactically reach the requested goal through context nodes."},
+        "avg_manhattan_distance": {"higher_is_better": false, "coefficient": 0.0, "description": "Mean start-goal Manhattan distance, reported as a zero-weight difficulty diagnostic."}
       },
       "results": {
         "sp_random_walk_model": {

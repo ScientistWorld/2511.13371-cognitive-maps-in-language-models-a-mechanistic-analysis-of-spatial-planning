@@ -16,6 +16,7 @@ from data.spatial_grid import (
     Grid,
     encode,
     random_walk_tokens,
+    shortest_path_example,
 )
 
 
@@ -27,23 +28,26 @@ FORAGING_EXPERIMENTS = (
     "foraging_coordinate_probe",
     "foraging_direction_ablation",
 )
+PLANNING_EXPERIMENTS = (
+    "sp_hamiltonian_4x4_planning",
+    "sp_random_walk_4x4_planning",
+)
+ALL_EXPERIMENTS = FORAGING_EXPERIMENTS + PLANNING_EXPERIMENTS
+METHOD_ALIASES = {
+    "foraging": "foraging_model",
+    "sp_hamiltonian": "sp_hamiltonian_model",
+    "sp_random_walk": "sp_random_walk_model",
+}
 
 
-def load_train_methods(path: Path) -> dict[str, Path]:
-    train_scores = json.loads(path.read_text())
-    metadata_methods = train_scores.get("metadata", {}).get("methods", {})
-    method_names: list[str] = []
-    for exp_name in FORAGING_EXPERIMENTS:
-        exp = train_scores.get("experiments", {}).get(exp_name, {})
-        for method_name in exp.get("results", {}):
-            if method_name.startswith("random_") or method_name in method_names:
-                continue
-            method_names.append(method_name)
-    checkpoints: dict[str, Path] = {}
-    for method_name in method_names:
-        checkpoint = metadata_methods.get(method_name, {}).get("checkpoint")
-        checkpoints[method_name] = Path(checkpoint) if checkpoint else method_to_checkpoint(method_name)
-    return checkpoints
+def load_reference_methods(path: Path) -> list[str]:
+    reference = json.loads(path.read_text())
+    methods: list[str] = []
+    for exp_name in ALL_EXPERIMENTS:
+        for method_name, method_data in reference["experiments"][exp_name]["results"].items():
+            if method_data.get("type") == "proposed" and method_name not in methods:
+                methods.append(method_name)
+    return methods
 
 
 def method_to_checkpoint(method_name: str) -> Path:
@@ -52,6 +56,10 @@ def method_to_checkpoint(method_name: str) -> Path:
     ]
     if method_name.endswith("_model"):
         candidates.append(Path("checkpoints") / method_name.removesuffix("_model"))
+    if method_name == "sp_hamiltonian_model":
+        candidates.append(Path("checkpoints") / "sp_hamiltonian")
+    if method_name == "sp_random_walk_model":
+        candidates.append(Path("checkpoints") / "sp_random_walk")
     for path in candidates:
         if (path / "config.json").is_file():
             return path
@@ -59,6 +67,17 @@ def method_to_checkpoint(method_name: str) -> Path:
         f"could not resolve checkpoint for {method_name}; tried "
         + ", ".join(str(p) for p in candidates)
     )
+
+
+def resolve_checkpoints(reference_path: Path, explicit: list[str]) -> dict[str, Path]:
+    if explicit:
+        checkpoints: dict[str, Path] = {}
+        for raw in explicit:
+            path = Path(raw)
+            name = METHOD_ALIASES.get(path.name, path.name)
+            checkpoints[name] = path
+        return checkpoints
+    return {method: method_to_checkpoint(method) for method in load_reference_methods(reference_path)}
 
 
 def top_id(
@@ -219,7 +238,82 @@ def eval_loop_ablation(model, device: torch.device, trials: int, seed: int) -> d
     }
 
 
-def evaluate_method(checkpoint: Path, args: argparse.Namespace) -> dict[str, dict[str, float]]:
+def greedy_plan(model, prompt: list[str], device: torch.device, max_new_tokens: int = 20) -> list[str]:
+    ids = encode(prompt, add_bos=False, add_eos=False)
+    out: list[str] = []
+    with torch.no_grad():
+        for _ in range(max_new_tokens):
+            x = torch.tensor([ids], dtype=torch.long, device=device)
+            pred_id = int(torch.argmax(model(x).logits[0, -1]).item())
+            token = ID_TO_TOKEN.get(pred_id, "<unk>")
+            out.append(token)
+            ids.append(pred_id)
+            if token == "[EOS]":
+                break
+    return out
+
+
+def plan_coords(grid: Grid, start: tuple[int, int], pred: list[str]) -> list[tuple[int, int]] | None:
+    if not pred or pred[0] != grid.coord_to_name[start]:
+        return None
+    cur = start
+    coords = [cur]
+    i = 1
+    while i < len(pred):
+        if pred[i] == "[EOS]":
+            return coords
+        if i + 1 >= len(pred):
+            return None
+        direction, node = pred[i], pred[i + 1]
+        if direction not in TOKEN_TO_ID or direction not in grid.valid_dirs(cur):
+            return None
+        cur = grid.step(cur, direction)
+        if grid.coord_to_name[cur] != node:
+            return None
+        coords.append(cur)
+        i += 2
+    return None
+
+
+def eval_shortest_path(
+    model,
+    device: torch.device,
+    context_type: str,
+    trials: int,
+    seed: int,
+) -> dict[str, float]:
+    rng = random.Random(seed)
+    exact = 0
+    token_correct = 0
+    token_total = 0
+    valid = 0
+    avg_distance = 0.0
+    for _ in range(trials):
+        grid = Grid.random(4, rng)
+        ex = shortest_path_example(grid, context_type, rng, min_walk_len=10, max_walk_len=50)
+        target = list(ex["target"])
+        pred = greedy_plan(model, list(ex["prompt"]), device, max_new_tokens=max(8, len(target) + 4))
+        coords = plan_coords(grid, ex["start"], pred)
+        context_set = set(ex["context"])
+        syntactic_valid = coords is not None and set(coords).issubset(context_set)
+        sx, sy = ex["start"]
+        gx, gy = ex["goal"]
+        distance = abs(sx - gx) + abs(sy - gy)
+        reaches_goal = bool(syntactic_valid and coords[-1] == ex["goal"])
+        exact += int(reaches_goal and len(coords) - 1 == distance)
+        token_total += len(target)
+        token_correct += sum(int(p == t) for p, t in zip(pred, target, strict=False))
+        valid += int(reaches_goal)
+        avg_distance += distance
+    return {
+        "exact_path_accuracy": exact / trials,
+        "plan_token_accuracy": token_correct / max(1, token_total),
+        "valid_plan_rate": valid / trials,
+        "avg_manhattan_distance": avg_distance / trials,
+    }
+
+
+def evaluate_foraging_method(checkpoint: Path, args: argparse.Namespace) -> dict[str, dict[str, float]]:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = GPT2LMHeadModel.from_pretrained(checkpoint).to(device).eval()
     nav_4x4 = eval_navigation(
@@ -254,6 +348,31 @@ def evaluate_method(checkpoint: Path, args: argparse.Namespace) -> dict[str, dic
     }
 
 
+def evaluate_planning_method(method_name: str, checkpoint: Path, args: argparse.Namespace) -> dict[str, dict[str, float]]:
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    model = GPT2LMHeadModel.from_pretrained(checkpoint).to(device).eval()
+    trials = max(100, args.trials // 2)
+    if "hamiltonian" in method_name:
+        return {
+            "sp_hamiltonian_4x4_planning": eval_shortest_path(
+                model, device, context_type="H", trials=trials, seed=args.seed + 100
+            )
+        }
+    if "random_walk" in method_name:
+        return {
+            "sp_random_walk_4x4_planning": eval_shortest_path(
+                model, device, context_type="RW", trials=trials, seed=args.seed + 200
+            )
+        }
+    return {}
+
+
+def evaluate_method(method_name: str, checkpoint: Path, args: argparse.Namespace) -> dict[str, dict[str, float]]:
+    if method_name.startswith("sp_"):
+        return evaluate_planning_method(method_name, checkpoint, args)
+    return evaluate_foraging_method(checkpoint, args)
+
+
 def random_valid_baseline() -> dict[str, float]:
     return {
         "valid_direction_accuracy": 1.0,
@@ -266,7 +385,8 @@ def random_valid_baseline() -> dict[str, float]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--train-scores", default="scoring/scores_train.json")
+    parser.add_argument("--checkpoint", action="append", default=[])
+    parser.add_argument("--reference", default="scoring/reference.json")
     parser.add_argument("--output", default="scoring/scores_test.json")
     parser.add_argument("--trials", type=int, default=300)
     parser.add_argument("--walk-steps", type=int, default=160)
@@ -274,16 +394,18 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     args = parser.parse_args()
 
-    checkpoints = load_train_methods(Path(args.train_scores))
+    checkpoints = resolve_checkpoints(Path(args.reference), args.checkpoint)
     experiments = {
         "foraging_random_walk_navigation": {"results": {"random_valid_baseline": random_valid_baseline()}},
         "foraging_5x5_generalization": {"results": {"random_valid_baseline": random_valid_baseline()}},
         "foraging_coordinate_probe": {"results": {}},
         "foraging_direction_ablation": {"results": {}},
+        "sp_hamiltonian_4x4_planning": {"results": {}},
+        "sp_random_walk_4x4_planning": {"results": {}},
     }
     methods_metadata: dict[str, dict[str, str]] = {}
     for method_name, checkpoint in checkpoints.items():
-        method_scores = evaluate_method(checkpoint, args)
+        method_scores = evaluate_method(method_name, checkpoint, args)
         methods_metadata[method_name] = {"checkpoint": str(checkpoint)}
         for experiment_name, metrics in method_scores.items():
             experiments[experiment_name]["results"][method_name] = metrics
