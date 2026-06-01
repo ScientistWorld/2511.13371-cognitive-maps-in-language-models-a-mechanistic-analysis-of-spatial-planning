@@ -1,8 +1,14 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
+### [2026-06-01 01:30] - core_claim_plus
+- Evaluation job `5290cb30-230` completed successfully from the trained Foraging checkpoint.
+- Reproduced the core Foraging random-walk claim on fresh randomized 4 x 4 grids: valid direction accuracy 1.000, covered node-given-direction accuracy 1.000, coordinate probe R2 0.859, and late direction-token ablation accuracy 1.000.
+- Added and scored a 5 x 5 generalization target: valid direction accuracy 1.000 and covered node-given-direction accuracy 0.941, showing non-trivial transfer beyond the training grid size.
+- `python validate.py --compare` passes, including import-separation checks.
+
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`. The packaged environment implements the paper's Foraging random-walk causal language model and validates the central cognitive-map claim plus a larger-grid generalization setting. Remaining paper coverage would require implementing the SP-Hamiltonian and SP-Random Walk comparison models.
