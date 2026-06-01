@@ -82,14 +82,14 @@
       "primary_metric": "early_direction_ablation_accuracy",
       "metrics": {
         "loop_completion_accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic accuracy on closing rectangular loops without hidden-state ablation; this ceilinged in the real run and is not scored."},
-        "early_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Loop-closing accuracy when direction-token states are ablated at an early transformer layer."},
+        "early_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Complex-loop closing accuracy when direction-token states are ablated at an early transformer layer."},
         "late_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Loop-closing accuracy when direction-token states are ablated at the final transformer layer; retained as a constraint diagnostic because it ceilinged in the real run."}
       },
       "results": {
         "foraging_model": {
           "type": "proposed",
           "loop_completion_accuracy": 1.0,
-          "early_direction_ablation_accuracy": 0.65,
+          "early_direction_ablation_accuracy": 0.0,
           "late_direction_ablation_accuracy": 1.0
         }
       }
