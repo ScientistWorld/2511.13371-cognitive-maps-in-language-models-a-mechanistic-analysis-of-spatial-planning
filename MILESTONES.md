@@ -52,4 +52,4 @@
 - The trained model substantially exceeds the random node baseline, reaches perfect covered-node update accuracy, shows high coordinate decodability, and recovers loop completion after late-layer direction ablation.
 
 ## Stop Justification
-- Stopping at `core_claim`: the reusable environment is packaged and the central Foraging Model claim is reproduced. Remaining extensions would implement the paper's shortest-path model comparisons, which are secondary to the minimum usable research gym.
+- Completed at milestone `core_claim`.
