@@ -57,7 +57,7 @@
       "results": {
         "sp_hamiltonian_model": {
           "exact_path_accuracy": 0.005,
-          "plan_token_accuracy": 0.3055555555555556,
+          "plan_token_accuracy": 0.2986111111111111,
           "valid_plan_rate": 0.005,
           "avg_manhattan_distance": 2.6
         }
