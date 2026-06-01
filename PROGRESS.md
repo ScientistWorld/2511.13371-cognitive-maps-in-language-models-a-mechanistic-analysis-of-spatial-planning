@@ -25,12 +25,19 @@
 - Updated the navigation evaluator to separate all next-node trials from covered-node trials. Because node labels are arbitrary and regenerated per grid, a next node that has not yet appeared in context is not identifiable from the text alone; `covered_node_given_direction_accuracy` now measures the paper-relevant deterministic node update once the named target is available in the explored map.
 - Near-paper job `2ea32abe-47d` reached step 56,000 before the scheduler timeout, with loss decreasing from 3.29 to approximately 1.0. The checkpoint at step 55,000 is usable, but the job was killed before evaluation.
 - Resume job `9e496900-016` loaded the 55,000-step checkpoint and continued training with stable loss around 1.0 through step 59,000. It wrote a checkpoint at step 57,500, then hit the same one-hour scheduler limit before evaluation could start.
+- Evaluation job `698952ff-664` completed successfully on the 57,500-step near-paper checkpoint:
+  - `valid_direction_accuracy`: 1.000
+  - `node_given_direction_accuracy`: 0.946
+  - `covered_node_given_direction_accuracy`: 1.000
+  - `coordinate_r2`: 0.859
+  - `loop_completion_accuracy`: 1.000
+  - `late_direction_ablation_accuracy`: 1.000
+- These results support the core claim: passive random-walk language-model training yields map-like spatial behavior and representations on fresh randomized grids.
 
 ## Remaining
 
-- Run an evaluation-only job on the 57,500-step near-paper checkpoint to establish whether it already supports the core claim.
-- If the evaluated checkpoint is still below core-claim quality, resume training in smaller chunks or submit a longer non-test job that can complete the next bounded training segment plus evaluation.
-- Optionally add SP-Hamiltonian and SP-Random Walk reproductions after the Foraging core claim is established.
+- Optional future work: implement SP-Hamiltonian and SP-Random Walk reproductions to cover the paper's shortest-path comparison claims.
+- Optional future work: continue the near-paper Foraging training toward the full two-epoch paper setting and re-evaluate with more trials.
 
 ## Issues
 

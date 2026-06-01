@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 1
 test: true
-milestone: method_runs
-notes: "Evaluate the near-paper Foraging checkpoint saved at step 57.5k with 500 trials, then compare scores against the reference to decide whether core_claim is reached or more training is needed."
+milestone: core_claim
+notes: "Reproduced the core Foraging Model claim: the trained GPT-2-small-shaped random-walk model reaches 1.000 covered-node accuracy, 0.859 coordinate R2, and 1.000 late-ablation loop recovery; environment and scoring docs are packaged."

@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -47,5 +47,9 @@
 - Job `9e496900-016` resumed the near-paper checkpoint, trained stably from step 55,000 through step 59,000, and saved a checkpoint at step 57,500 before the one-hour timeout.
 - The method remains at `method_runs` until the near-paper checkpoint is evaluated. The next submission runs evaluation only so scoring is not delayed by another partial training chunk.
 
+### [2026-06-01 01:18] - core_claim
+- Job `698952ff-664` evaluated the near-paper Foraging checkpoint successfully and wrote `scoring/scores.json`.
+- The trained model substantially exceeds the random node baseline, reaches perfect covered-node update accuracy, shows high coordinate decodability, and recovers loop completion after late-layer direction ablation.
+
 ## Stop Justification
-- Not stopped; scaling beyond `method_runs` toward `core_claim`.
+- Stopping at `core_claim`: the reusable environment is packaged and the central Foraging Model claim is reproduced. Remaining extensions would implement the paper's shortest-path model comparisons, which are secondary to the minimum usable research gym.
