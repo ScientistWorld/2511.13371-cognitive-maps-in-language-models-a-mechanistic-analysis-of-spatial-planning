@@ -4,4 +4,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Run scripts/evaluate_train.sh and scripts/evaluate_test.sh against discovered frozen checkpoints; populate scores_train/test.json."
+notes: "Resubmit train/test evaluation after capping Foraging walk length to checkpoint context window; populate scores_train/test.json."

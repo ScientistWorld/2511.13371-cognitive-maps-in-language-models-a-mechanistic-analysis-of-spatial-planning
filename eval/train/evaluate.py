@@ -238,6 +238,20 @@ def eval_loop_ablation(model, device: torch.device, trials: int, seed: int) -> d
     }
 
 
+def fit_walk_steps_to_context(model, requested_walk_steps: int, min_context_steps: int) -> int:
+    max_positions = getattr(model.config, "n_positions", None) or getattr(model.config, "n_ctx", None)
+    if max_positions is None:
+        return requested_walk_steps
+    # Prefix length at sampled step s is BOS + start node + 2*s walk tokens.
+    max_walk_steps = max(1, (int(max_positions) - 2) // 2)
+    if max_walk_steps < min_context_steps:
+        raise ValueError(
+            f"model context window supports only {max_walk_steps} walk steps, "
+            f"below min_context_steps={min_context_steps}"
+        )
+    return min(requested_walk_steps, max_walk_steps)
+
+
 def greedy_plan(model, prompt: list[str], device: torch.device, max_new_tokens: int = 20) -> list[str]:
     ids = encode(prompt, add_bos=False, add_eos=False)
     out: list[str] = []
@@ -316,13 +330,14 @@ def eval_shortest_path(
 def evaluate_foraging_method(checkpoint: Path, args: argparse.Namespace) -> dict[str, dict[str, float]]:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = GPT2LMHeadModel.from_pretrained(checkpoint).to(device).eval()
+    walk_steps = fit_walk_steps_to_context(model, args.walk_steps, args.min_context_steps)
     nav_4x4 = eval_navigation(
         model,
         device,
         args.trials,
         args.seed,
         grid_size=4,
-        walk_steps=args.walk_steps,
+        walk_steps=walk_steps,
         min_context_steps=args.min_context_steps,
     )
     nav_5x5 = eval_navigation(
@@ -331,7 +346,7 @@ def evaluate_foraging_method(checkpoint: Path, args: argparse.Namespace) -> dict
         max(100, args.trials // 2),
         args.seed + 10,
         grid_size=5,
-        walk_steps=args.walk_steps,
+        walk_steps=walk_steps,
         min_context_steps=args.min_context_steps,
     )
     probe_layer = min(7, len(model.transformer.h) - 1)
