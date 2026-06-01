@@ -161,7 +161,7 @@ The core-claim threshold is not exact agreement with the paper. A successful rep
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: method_runs**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `method_runs`.
