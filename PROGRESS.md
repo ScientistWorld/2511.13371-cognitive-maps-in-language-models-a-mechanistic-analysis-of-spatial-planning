@@ -34,11 +34,13 @@
   - `late_direction_ablation_accuracy`: 1.000
 - These results support the core claim: passive random-walk language-model training yields map-like spatial behavior and representations on fresh randomized grids.
 - Added a `5 x 5` generalization evaluation target matching the paper's larger-grid foraging result. The next job is evaluation-only and will score the existing near-paper checkpoint on this added setting.
+- Continuation audit verified that the implementation is the paper's actual Foraging random-walk causal-LM method, evaluation does not import `method/`, and existing core scores are real checkpoint outputs. The only active gap is that `scores.json` has not yet been refreshed after adding the 5 x 5 target.
 
 ## Remaining
 
 - Optional future work: implement SP-Hamiltonian and SP-Random Walk reproductions to cover the paper's shortest-path comparison claims.
 - Optional future work: continue the near-paper Foraging training toward the full two-epoch paper setting and re-evaluate with more trials.
+- Refresh `scoring/scores.json` with the added `foraging_5x5_generalization` experiment.
 
 ## Issues
 

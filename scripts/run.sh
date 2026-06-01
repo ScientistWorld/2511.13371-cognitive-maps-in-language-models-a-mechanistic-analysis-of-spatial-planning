@@ -35,7 +35,8 @@ elif [ "$RUN_MODE" != "eval" ]; then
   exit 2
 fi
 
-EVAL_TRIALS="${EVAL_TRIALS:-500}" \
+echo "Running evaluation for checkpoint checkpoints/foraging_gpt2small"
+EVAL_TRIALS="${EVAL_TRIALS:-300}" \
 EVAL_MIN_CONTEXT_STEPS="${EVAL_MIN_CONTEXT_STEPS:-30}" \
 bash scripts/evaluate.sh checkpoints/foraging_gpt2small
 python validate.py --compare

@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Evaluation-only job to refresh scores.json with the added 5x5 foraging generalization target using the existing near-paper checkpoint."
+notes: "Continuation audit restored core_claim. Evaluation-only job refreshes scores.json, including the added 5x5 foraging generalization target, using the existing near-paper checkpoint."
