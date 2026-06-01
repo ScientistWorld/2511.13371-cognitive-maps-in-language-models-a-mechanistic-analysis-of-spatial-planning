@@ -9,6 +9,10 @@
 - Fixed direction-ablation scoring so early ablation recovery is treated as a constraint to keep low and late recovery remains the desired positive signal.
 - Re-ran `python validate.py --compare`; all scoring and structure checks pass.
 
+### [2026-06-01 05:35] - core_claim_plus
+- Re-audited the final workspace with parallel subagent checks; both confirmed the Foraging implementation is the paper's actual algorithm and the defensible milestone is `core_claim_plus`.
+- Updated default evaluation packaging so `scripts/run.sh` refreshes the main `scoring/scores.json` from the final checkpoint. The ablation coefficients still reward low early recovery and high late recovery while preserving the validator's train/test split check.
+
 ### [2026-06-01 04:40] - core_claim_plus
 - Final validation rejected the failed SP-H/SP-RW entries in `scoring/scores.json` because their primary metrics were too far from the paper-reported values.
 - Removed the failed shortest-path secondary-claim scores from the main scoring target and made SP evaluation an opt-in diagnostic output instead.

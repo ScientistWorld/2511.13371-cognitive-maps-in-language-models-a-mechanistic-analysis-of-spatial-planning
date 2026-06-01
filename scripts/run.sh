@@ -1,5 +1,5 @@
 #!/bin/bash
-# Compute-node entry point for the train/test split evaluation.
+# Compute-node entry point for final verification.
 
 set -e
 
@@ -9,3 +9,4 @@ export PYTHONPATH="$ROOT:${PYTHONPATH:-}"
 
 bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh
+bash scripts/evaluate.sh checkpoints/foraging_gpt2small

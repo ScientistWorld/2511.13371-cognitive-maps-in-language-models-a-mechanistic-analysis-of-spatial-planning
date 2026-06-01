@@ -28,7 +28,13 @@ export PYTHONPATH="$ROOT:${PYTHONPATH:-}"
 
 mkdir -p scoring
 
-CHECKPOINT="${1:-checkpoints/foraging}"
+if [ $# -gt 0 ]; then
+  CHECKPOINT="$1"
+elif [ -f checkpoints/foraging_gpt2small/config.json ]; then
+  CHECKPOINT="checkpoints/foraging_gpt2small"
+else
+  CHECKPOINT="checkpoints/foraging"
+fi
 TRIALS="${EVAL_TRIALS:-300}"
 WALK_STEPS="${EVAL_WALK_STEPS:-120}"
 MIN_CONTEXT_STEPS="${EVAL_MIN_CONTEXT_STEPS:-30}"
