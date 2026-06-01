@@ -5,6 +5,7 @@ Optimize the `foraging_model` results in `scoring/scores.json`.
 Primary targets:
 
 - Increase `valid_direction_accuracy`, `node_given_direction_accuracy`, and `covered_node_given_direction_accuracy` in `foraging_random_walk_navigation`.
+- Increase the same navigation metrics in `foraging_5x5_generalization`, which tests transfer beyond the training grid size.
 - Increase `coordinate_r2` in `foraging_coordinate_probe`.
 - Increase `late_direction_ablation_accuracy` in `foraging_direction_ablation`.
 

@@ -169,6 +169,15 @@ def main() -> None:
         walk_steps=args.walk_steps,
         min_context_steps=args.min_context_steps,
     )
+    nav_5x5 = eval_navigation(
+        model,
+        device,
+        max(100, args.trials // 2),
+        args.seed + 10,
+        grid_size=5,
+        walk_steps=args.walk_steps,
+        min_context_steps=args.min_context_steps,
+    )
     probe_layer = min(7, len(model.transformer.h) - 1)
     r2, cosine = linear_probe_r2(model, device, args.seed + 1, layer=probe_layer)
     loop = eval_loop_ablation(model, device, max(50, args.trials // 3), args.seed + 2)
@@ -184,6 +193,18 @@ def main() -> None:
                         "reverse_bias": 0.0,
                     },
                     "foraging_model": nav,
+                }
+            },
+            "foraging_5x5_generalization": {
+                "results": {
+                    "random_valid_baseline": {
+                        "valid_direction_accuracy": 1.0,
+                        "node_given_direction_accuracy": 1 / len(NODE_TOKENS),
+                        "covered_node_given_direction_accuracy": 1 / len(NODE_TOKENS),
+                        "covered_node_fraction": 1.0,
+                        "reverse_bias": 0.0,
+                    },
+                    "foraging_model": nav_5x5,
                 }
             },
             "foraging_coordinate_probe": {

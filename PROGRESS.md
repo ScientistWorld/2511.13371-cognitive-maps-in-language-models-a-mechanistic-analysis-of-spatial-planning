@@ -33,6 +33,7 @@
   - `loop_completion_accuracy`: 1.000
   - `late_direction_ablation_accuracy`: 1.000
 - These results support the core claim: passive random-walk language-model training yields map-like spatial behavior and representations on fresh randomized grids.
+- Added a `5 x 5` generalization evaluation target matching the paper's larger-grid foraging result. The next job is evaluation-only and will score the existing near-paper checkpoint on this added setting.
 
 ## Remaining
 

@@ -2,6 +2,8 @@
 
 The reusable evaluator loads a submitted checkpoint and scores it on procedurally generated held-out randomized grids. It does not import code from `method/`.
 
+The main navigation test uses fresh `4 x 4` grids matching training scale. A second navigation test uses fresh `5 x 5` grids to measure the paper's larger-grid generalization claim.
+
 Metrics:
 
 - `valid_direction_accuracy`: fraction of prompts where the top predicted direction is a legal move from the current grid location.
