@@ -56,9 +56,9 @@
     "sp_hamiltonian_4x4_planning": {
       "results": {
         "sp_hamiltonian_model": {
-          "exact_path_accuracy": 0.02,
-          "plan_token_accuracy": 0.29305555555555557,
-          "valid_plan_rate": 0.02,
+          "exact_path_accuracy": 0.005,
+          "plan_token_accuracy": 0.3055555555555556,
+          "valid_plan_rate": 0.005,
           "avg_manhattan_distance": 2.6
         }
       }
