@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Matched seed-based train/test split for the Foraging evaluation; 4 train experiments and 4 test experiments with the same metrics; scripts written, scores produced later."
+notes: ""
