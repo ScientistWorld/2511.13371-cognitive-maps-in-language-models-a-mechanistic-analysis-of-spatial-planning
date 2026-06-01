@@ -4,4 +4,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Foraging-only matched-seed split; 15 proposed train metrics, 15 proposed test metrics; primary gaps are small (4x4 node +0.0033 test, 5x5 node -0.0067 test, coordinate R2 -0.0006 test, early ablation -0.01 test); ceilinged valid/late-ablation quantities retained only as diagnostics or low-weight constraints."
+notes: "Packaged procedural-data repo: no external artifact fetches needed, no shared paths found, and scripts now resolve the clone root dynamically."
