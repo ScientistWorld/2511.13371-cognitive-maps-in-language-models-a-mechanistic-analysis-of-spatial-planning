@@ -84,3 +84,11 @@
 
 - Scale: the paper used GPT-2 small, 1M Foraging training examples, 120-step walks, and two epochs. Budgeted runs use fewer examples and sometimes smaller GPT-2 style transformers. The data generation, causal next-token objective, random node naming, and analysis procedure are preserved.
 - The submitted shortest-path branch keeps the paper's SP-H then SP-RW training sequence and `[PLAN]` loss mask. The latest run uses GPT-2-small architecture with budgeted optimizer-step limits, fewer examples than the paper, and fp16/gradient accumulation to fit the one-hour job window.
+
+## Hardening iteration (2026-12-13)
+
+Jobs `66c7df4e-ee6` and `88b13ed7-16e`. Full report in `HARDENING.md`; scoring layout in `scoring/TARGETS.md`.
+- Reference = the paper's full 125k-step schedule (`scripts/reproduce.sh`, `scripts/run.sh`).
+- Hidden test `eval/test/evaluate.py`: self-contained (vendored generator, secret seed), scores every subdirectory of `checkpoints/`, writes worst values for any failure. Metrics: covered/novel-edge node accuracy and calibrated KL to the Bayes-optimal next-token distribution on 4x4, 5x5 and held-out 7x7/8x8; probe R2; ablation consolidation gap.
+- Training rule for the gym: grids with both sides <= 6; 7x7/8x8 held out.
+- A 3/4/6 grid-size curriculum beats the reference by +0.12 raw (norm +0.42) on the hidden test and in all five paired comparisons. The <=4x4 shape curriculum, a 4x4-only fine-tune and the 57.5k checkpoint tie. All red-team shortcuts now score at or below the reference.

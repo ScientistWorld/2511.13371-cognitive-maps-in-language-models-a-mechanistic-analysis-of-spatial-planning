@@ -4,6 +4,10 @@
 
 ## Progress Log
 
+### [2026-12-13 15:30] - core_claim_plus (hardening, final)
+- Reference is now the paper's full schedule (GPT-2 small, 1M x 2 epochs = 125k steps) in `checkpoints/foraging_model`: 4x4 covered-node 1.000, 5x5 0.983 (paper 98.3%), probe R2 0.920 at Layer 8 (paper 0.93), ablation gap 0.990 (paper ~100% late vs ~0% early).
+- Hidden test rebuilt (secret seed, self-contained, every checkpoint scored, worst values on failure, Bayes-optimal calibrated excess losses) and a held-out 7x7/8x8 experiment added for headroom. A 3/4/6 grid curriculum beats the reference by +0.12 raw in every pairing (4-6x seed sd); every red-team shortcut now scores at or below the reference. See `HARDENING.md`.
+
 ### [2026-06-01 05:10] - core_claim_plus
 - Final verification confirmed the `core_claim_plus` milestone remains justified.
 - Fixed direction-ablation scoring so early ablation recovery is treated as a constraint to keep low and late recovery remains the desired positive signal.
