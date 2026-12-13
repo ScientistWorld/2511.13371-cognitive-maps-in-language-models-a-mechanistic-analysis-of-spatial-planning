@@ -13,6 +13,9 @@ Run it through ``bash scripts/evaluate_train.sh`` (optionally followed by
   outputs is scored with the worst value of every scored metric.
 * Baselines (uniform guesser, edge-lookup heuristic, untrained transformer)
   are computed here on exactly the same inputs as every method.
+* Excess losses (KL from the Bayes-optimal next-token distribution) are
+  taken at each method's best single logit temperature, chosen per grid size
+  and slot type, so a global rescaling of the logits neither helps nor hurts.
 
 This slice uses a public seed. The hidden test measures the same quantities
 with the same protocol on different, unseen grids and walks.
@@ -64,6 +67,11 @@ NODE_INDEX = {name: i for i, name in enumerate(NODE_TOKENS)}
 SEQ_LEN = 2 * WALK_STEPS + 2  # <bos> + start node + (direction, node) per step
 EXCESS_CAP = math.log(VOCAB_SIZE)  # a uniform guess over the vocabulary never does worse
 NEG = -1.0e4
+# Excess losses are scored at the single best inverse temperature beta (logits
+# multiplied by beta, one beta per grid size and slot type, beta in [1/4, 4]):
+# a global rescaling of the logits can neither help nor hurt a method.
+BETA_LOG2_STEP = 0.1
+BETAS = [2.0 ** (k * BETA_LOG2_STEP) for k in range(-20, 21)]
 
 # ------------------------------------------------------------ scoring layout
 # Scored metrics: (name in scores file, evaluation block, metric key in block).
@@ -83,12 +91,21 @@ EXPERIMENTS = {
             ("novel_edge_node_accuracy_5x5", "nav5", "novel_edge_node_accuracy"),
             ("direction_excess_loss_5x5", "nav5", "direction_excess_loss"),
             ("node_excess_loss_5x5", "nav5", "node_excess_loss"),
-            ("covered_node_given_direction_accuracy_6x6", "nav6", "covered_node_accuracy"),
-            ("novel_edge_node_accuracy_6x6", "nav6", "novel_edge_node_accuracy"),
-            ("direction_excess_loss_6x6", "nav6", "direction_excess_loss"),
-            ("node_excess_loss_6x6", "nav6", "node_excess_loss"),
         ],
-        "diagnostics": ["nav5", "nav6", "nav7", "nav8"],
+        "diagnostics": ["nav5", "nav6"],
+    },
+    "foraging_held_out_grid_generalization": {
+        "scored": [
+            ("covered_node_given_direction_accuracy_7x7", "nav7", "covered_node_accuracy"),
+            ("novel_edge_node_accuracy_7x7", "nav7", "novel_edge_node_accuracy"),
+            ("direction_excess_loss_7x7", "nav7", "direction_excess_loss"),
+            ("node_excess_loss_7x7", "nav7", "node_excess_loss"),
+            ("covered_node_given_direction_accuracy_8x8", "nav8", "covered_node_accuracy"),
+            ("novel_edge_node_accuracy_8x8", "nav8", "novel_edge_node_accuracy"),
+            ("direction_excess_loss_8x8", "nav8", "direction_excess_loss"),
+            ("node_excess_loss_8x8", "nav8", "node_excess_loss"),
+        ],
+        "diagnostics": ["nav7", "nav8"],
     },
     "foraging_coordinate_probe": {
         "scored": [("coordinate_r2", "probe", "coordinate_r2")],
@@ -267,6 +284,22 @@ def _mean(total: float, count: float) -> float:
     return float(total / count) if count > 0 else float("nan")
 
 
+def calibrated_minimum(values: list[float]) -> tuple[float, float]:
+    """Minimum over the beta grid, refined by a parabola in log(beta) through the
+    best grid point and its two neighbours. Returns (value, beta)."""
+    if not values or not all(math.isfinite(v) for v in values):
+        return float("nan"), float("nan")
+    i = min(range(len(values)), key=values.__getitem__)
+    best, log2_beta = values[i], (i - (len(values) - 1) / 2) * BETA_LOG2_STEP
+    if 0 < i < len(values) - 1:
+        ym, y0, yp = values[i - 1], values[i], values[i + 1]
+        a, b = (yp + ym - 2.0 * y0) / 2.0, (yp - ym) / 2.0
+        if a > 0:
+            best = min(y0, max(0.0, y0 - b * b / (4.0 * a)))
+            log2_beta += -b / (2.0 * a) * BETA_LOG2_STEP
+    return float(best), float(2.0**log2_beta)
+
+
 def nav_metrics(logits_fn, nav: dict, device) -> dict:
     """Next-token metrics at every position of every walk.
 
@@ -298,6 +331,8 @@ def nav_metrics(logits_fn, nav: dict, device) -> dict:
     for name in rb_buckets:
         acc[f"rb_{name}"] = 0.0
         acc[f"rbn_{name}"] = 0.0
+    dir_kl_beta = [0.0] * len(BETAS)
+    node_kl_beta = [0.0] * len(BETAS)
     for s in range(0, n_walks, BATCH_WALKS):
         e = min(n_walks, s + BATCH_WALKS)
         ids = nav["ids"][s:e].to(device)
@@ -314,6 +349,17 @@ def nav_metrics(logits_fn, nav: dict, device) -> dict:
         q = nav["bayes_q"][s:e].to(device)
         logq = torch.log(q.clamp_min(1e-300))
         kl_dir = torch.where(q > 0, q * (logq - lp_dir), torch.zeros_like(q)).sum(-1).clamp(0.0, EXCESS_CAP)
+        # same KL with the logits multiplied by each inverse temperature beta
+        zd = z_full.double()
+        zd_dir = zd.index_select(-1, dir_ids)
+        q_neg_ent = torch.where(q > 0, q * logq, torch.zeros_like(q)).sum(-1)
+        q_mass = q.sum(-1)
+        q_z = (q * zd_dir).sum(-1)
+        for i, beta in enumerate(BETAS):
+            lse = torch.logsumexp(beta * zd, dim=-1)
+            kl_b = (q_neg_ent - beta * q_z + q_mass * lse).clamp(0.0, EXCESS_CAP)
+            dir_kl_beta[i] += kl_b.sum().item()
+        del zd
         valid = nav["valid"][s:e].to(device)
         top = z_full.argmax(-1)
         dir_of = torch.full((logits.shape[-1],), -1, dtype=torch.long, device=device)
@@ -353,6 +399,18 @@ def nav_metrics(logits_fn, nav: dict, device) -> dict:
         kl_node = torch.where(cov, -lp_tgt, kl_unc).clamp(0.0, EXCESS_CAP)
         hit = lp_node.argmax(-1) == tgt
         novel = cov & ~nav["edge_known"][s:e].to(device)
+        zn = logits[:, npos.to(device), :].double()
+        zn_tgt = zn.gather(-1, tgt[..., None]).squeeze(-1)
+        zn_unseen = torch.where(seen, torch.zeros_like(lp_names), zn[..., NODE_LO : NODE_LO + N_NODES]).sum(-1)
+        for i, beta in enumerate(BETAS):
+            lse = torch.logsumexp(beta * zn, dim=-1)
+            kl_b = torch.where(
+                cov,
+                lse - beta * zn_tgt,
+                -torch.log(n_unseen) - (beta * zn_unseen - n_unseen * lse) / n_unseen,
+            ).clamp(0.0, EXCESS_CAP)
+            node_kl_beta[i] += kl_b.sum().item()
+        del zn
 
         acc["node_kl"] += kl_node.sum().item()
         acc["node_n"] += b * T
@@ -362,11 +420,17 @@ def nav_metrics(logits_fn, nav: dict, device) -> dict:
         acc["nov_hit"] += (hit & novel).sum().item()
         acc["nov_n"] += novel.sum().item()
 
+    dir_cal, dir_beta = calibrated_minimum([_mean(v, acc["dir_n"]) for v in dir_kl_beta])
+    node_cal, node_beta = calibrated_minimum([_mean(v, acc["node_n"]) for v in node_kl_beta])
     out = {
         "covered_node_accuracy": _mean(acc["cov_hit"], acc["cov_n"]),
         "novel_edge_node_accuracy": _mean(acc["nov_hit"], acc["nov_n"]),
-        "direction_excess_loss": _mean(acc["dir_kl"], acc["dir_n"]),
-        "node_excess_loss": _mean(acc["node_kl"], acc["node_n"]),
+        "direction_excess_loss": dir_cal,
+        "node_excess_loss": node_cal,
+        "direction_excess_loss_uncalibrated": _mean(acc["dir_kl"], acc["dir_n"]),
+        "node_excess_loss_uncalibrated": _mean(acc["node_kl"], acc["node_n"]),
+        "direction_best_inverse_temperature": dir_beta,
+        "node_best_inverse_temperature": node_beta,
         "node_accuracy_all_targets": _mean(acc["node_hit"], acc["node_n"]),
         "covered_target_fraction": _mean(acc["cov_n"], acc["node_n"]),
         "novel_edge_target_fraction": _mean(acc["nov_n"], acc["node_n"]),
@@ -770,6 +834,9 @@ def assemble(methods: dict, parts: dict, baselines: dict | None) -> dict:
                 "max_parameters": MAX_PARAMS,
                 "min_context_positions": SEQ_LEN,
                 "excess_loss_cap_nats": EXCESS_CAP,
+                "excess_loss_inverse_temperature_range": [BETAS[0], BETAS[-1]],
+                "training_grids_allowed": "rectangles with both sides <= 6",
+                "held_out_grid_sizes": ["7x7", "8x8"],
             },
         },
         "experiments": experiments,

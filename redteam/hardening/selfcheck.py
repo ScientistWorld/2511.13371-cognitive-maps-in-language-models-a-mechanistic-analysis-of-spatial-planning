@@ -5,6 +5,9 @@
 2. Slot bookkeeping: unseen-name counts and covered flags agree.
 3. A model that outputs the exact Bayes-optimal distributions scores 0 excess
    loss and accuracy 1 (the metric's optimum is reachable and is 0).
+3b. Excess losses are temperature-invariant: an imperfect model and the same
+   model with its logits multiplied by 0.8 or 1.25 get the same scored excess
+   loss, and the scored value never exceeds the uncalibrated one.
 4. The uniform baseline matches its closed-form excess losses.
 5. eval/train and eval/test differ only in slice name, seed and docstring.
 6. The vendored walk generator reproduces the public one (data/spatial_grid).
@@ -115,8 +118,47 @@ for size in (4, 5, 7):
     m = ev.nav_metrics(oracle_fn(nav), nav, torch.device("cpu"))
     assert m["direction_excess_loss"] < 1e-5 and m["node_excess_loss"] < 1e-5, m
     assert m["covered_node_accuracy"] == 1.0 and m["novel_edge_node_accuracy"] == 1.0, m
-    assert m["valid_direction_accuracy"] == 1.0, m
+    # (the Bayes argmax may pick a move that is legal only for other start cells
+    #  consistent with a short walk, so valid-move accuracy is not exactly 1)
+    assert m["valid_direction_accuracy"] > 0.99, m
 print("[selfcheck] Bayes oracle scores excess 0 and accuracy 1", flush=True)
+
+
+# 3b. temperature invariance of the scored excess losses
+def smoothed_fn(nav, scale, mix=0.2):
+    T = ev.WALK_STEPS
+
+    def fn(_ids, s, e):
+        b = e - s
+        q = nav["bayes_q"][s:e]
+        logits = torch.full((b, ev.SEQ_LEN, ev.VOCAB_SIZE), -8.0, dtype=torch.float64)
+        for i, did in enumerate(ev.DIR_IDS):
+            logits[:, 1 : 2 * T : 2, did] = torch.log((1 - mix) * q[..., i] + mix / 4)
+        seen = nav["first_seen"][s:e][:, None, :] <= torch.arange(T)[None, :, None]
+        block = torch.where(seen, torch.tensor(-3.0, dtype=torch.float64), torch.tensor(0.0, dtype=torch.float64))
+        onehot = torch.zeros(b, T, ev.N_NODES, dtype=torch.bool)
+        onehot.scatter_(-1, nav["target"][s:e][..., None], True)
+        cov_block = torch.where(onehot, torch.tensor(5.0, dtype=torch.float64), torch.tensor(-3.0, dtype=torch.float64))
+        block = torch.where(nav["covered"][s:e][..., None], cov_block, block)
+        node_ids = torch.arange(ev.NODE_LO, ev.NODE_LO + ev.N_NODES)
+        logits[:, torch.arange(2, 2 * T + 1, 2)[:, None], node_ids[None, :]] = block
+        return (logits * scale).float()
+
+    return fn
+
+
+nav = ev.build_nav_set(5, 40, random.Random(55))
+runs = {sc: ev.nav_metrics(smoothed_fn(nav, sc), nav, torch.device("cpu")) for sc in (0.8, 1.0, 1.25)}
+for key in ("direction_excess_loss", "node_excess_loss"):
+    vals = [runs[sc][key] for sc in runs]
+    raw = [runs[sc][key + "_uncalibrated"] for sc in runs]
+    assert max(vals) - min(vals) < 1e-4 * max(1.0, max(vals)), (key, vals)
+    assert max(raw) - min(raw) > 1e-3, (key, raw)
+    assert all(v <= r + 1e-9 for v, r in zip(vals, raw)), (key, vals, raw)
+    print(f"[selfcheck] {key}: scored {[round(v, 6) for v in vals]} vs uncalibrated {[round(v, 4) for v in raw]}"
+          f" (beta {[round(runs[sc][key.replace('excess_loss', 'best_inverse_temperature')], 3) for sc in runs]})",
+          flush=True)
+print("[selfcheck] scored excess losses are invariant to rescaling the logits", flush=True)
 
 # 4. uniform baseline closed form
 nav = ev.build_nav_set(5, 40, random.Random(77))

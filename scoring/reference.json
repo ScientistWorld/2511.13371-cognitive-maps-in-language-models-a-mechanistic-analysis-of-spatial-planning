@@ -1,26 +1,51 @@
 {
   "_notes": {
     "paper": "2511.13371, Cognitive Maps in Language Models: A Mechanistic Analysis of Spatial Planning (Foraging Model).",
-    "paper_values": "results.foraging_model holds the paper's reported numbers, each placed on the closest gym metric (see each experiment's _paper_reported for the exact wording and for paper numbers that have no gym counterpart). The excess-loss and novel-edge metrics are not reported by the paper, so they have no paper value.",
+    "paper_values": "results.foraging_model holds the paper's reported numbers, each placed on the closest gym metric (see each experiment's _paper_reported for the exact wording and for paper numbers that have no gym counterpart). The excess-loss and novel-edge metrics are not reported by the paper, so they have no paper value. The paper never evaluates the Foraging Model beyond 5 x 5, so the held-out 7 x 7 / 8 x 8 experiment carries this gym's reproduction of the paper's recipe as its proposed value (marked in its _paper_reported block).",
     "scale": "The gym model is the paper's setting: GPT-2 small (12 layers, 768 wide, 12 heads), batch 16, lr 1e-4, AdamW wd 0.1, 1M random-walk examples x 2 epochs (125k steps) of 120-step walks on 4 x 4 grids. Differences: a 683-token word-level vocabulary instead of the paper's custom BPE (about 86M instead of 124M parameters); probe on 500 walks of 120 steps as in the paper; ablation on 1,000 rectangular 4-12 hop loops.",
-    "test_protocol": "Every navigation metric is computed at every position of fresh 120-step walks; excess losses are measured against the exact Bayes-optimal next-token distribution of an observer that knows the grid size."
+    "test_protocol": "Every navigation metric is computed at every position of fresh 120-step walks. Excess losses are the KL divergence from the exact Bayes-optimal next-token distribution of an observer that knows the grid size, taken at the method's best single logit temperature (inverse temperature in [1/4, 4], chosen per grid size and slot type), so rescaling the logits can neither help nor hurt. Training data may come from any rectangular grid with both sides at most 6; grids with a side of 7 or more (7 x 7, 8 x 8) are held out for testing."
   },
   "experiments": {
     "foraging_random_walk_navigation": {
-      "description": "Next-step prediction on fresh randomized 4 x 4 grids (the training world). Benefit: correct node updates, including across never-traversed edges. Constraint: the next-move and next-node distributions stay close to the ideal ones at every context length (no reversal heuristic, no overconfidence).",
-      "weight": 0.25,
+      "description": "Next-step prediction on fresh randomized 4 x 4 grids (the paper's training world). Benefit: correct node updates, including across never-traversed edges. Constraint: the next-move and next-node distributions stay close to the ideal ones at every context length (no reversal heuristic, no overconfidence); a method that generalizes better must not lose this.",
+      "weight": 0.2,
       "primary_metric": "covered_node_given_direction_accuracy",
       "metrics": {
-        "covered_node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Top-1 accuracy of the next node after a move, over all moves whose destination already appeared in the walk."},
-        "novel_edge_node_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Same, restricted to moves along an edge never traversed before (the destination is known only through spatial inference)."},
-        "direction_excess_loss": {"higher_is_better": false, "coefficient": 0.25, "description": "Mean KL divergence (nats) from the Bayes-optimal next-move distribution to the model's, over every position of every walk; 0 is optimal."},
-        "node_excess_loss": {"higher_is_better": false, "coefficient": 0.25, "description": "Mean KL divergence (nats) from the Bayes-optimal next-node distribution (the known node, or uniform over unseen names) to the model's; 0 is optimal."}
+        "covered_node_given_direction_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Top-1 accuracy of the next node after a move, over all moves whose destination already appeared in the walk."
+        },
+        "novel_edge_node_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Same, restricted to moves along an edge never traversed before (the destination is known only through spatial inference)."
+        },
+        "direction_excess_loss": {
+          "higher_is_better": false,
+          "coefficient": 0.25,
+          "description": "Over every position of every walk: mean KL divergence (nats) from the Bayes-optimal next-move distribution to the model's, at the model's best single logit temperature; 0 is optimal."
+        },
+        "node_excess_loss": {
+          "higher_is_better": false,
+          "coefficient": 0.25,
+          "description": "Over every position of every walk: mean KL divergence (nats) from the Bayes-optimal next-node distribution (the known node, or uniform over unseen names) to the model's, at the model's best single logit temperature; 0 is optimal."
+        }
       },
       "results": {
-        "foraging_model": {"type": "proposed", "covered_node_given_direction_accuracy": 1.0},
-        "uniform_baseline": {"type": "baseline"},
-        "transition_lookup_baseline": {"type": "baseline"},
-        "untrained_transformer_baseline": {"type": "baseline"}
+        "foraging_model": {
+          "type": "proposed",
+          "covered_node_given_direction_accuracy": 1.0
+        },
+        "uniform_baseline": {
+          "type": "baseline"
+        },
+        "transition_lookup_baseline": {
+          "type": "baseline"
+        },
+        "untrained_transformer_baseline": {
+          "type": "baseline"
+        }
       },
       "_paper_reported": {
         "node_given_direction_accuracy": 1.0,
@@ -35,28 +60,114 @@
       }
     },
     "foraging_larger_grid_generalization": {
-      "description": "The same next-step prediction on fresh, unseen larger grids (5 x 5, as in the paper, and 6 x 6), never used for training. Benefit: node updates transfer; constraint: move and node distributions stay calibrated outside the training world.",
-      "weight": 0.40,
+      "description": "The same next-step prediction on fresh 5 x 5 grids, the paper's generalization test (one size larger than the paper's training world). Benefit: node updates transfer; constraint: move and node distributions stay close to the ideal ones.",
+      "weight": 0.2,
       "primary_metric": "covered_node_given_direction_accuracy_5x5",
       "metrics": {
-        "covered_node_given_direction_accuracy_5x5": {"higher_is_better": true, "coefficient": 0.15, "description": "5 x 5: top-1 next-node accuracy over moves whose destination already appeared in the walk."},
-        "novel_edge_node_accuracy_5x5": {"higher_is_better": true, "coefficient": 0.1, "description": "5 x 5: next-node accuracy across never-traversed edges."},
-        "direction_excess_loss_5x5": {"higher_is_better": false, "coefficient": 0.125, "description": "5 x 5: mean KL (nats) from the Bayes-optimal next-move distribution to the model's."},
-        "node_excess_loss_5x5": {"higher_is_better": false, "coefficient": 0.125, "description": "5 x 5: mean KL (nats) from the Bayes-optimal next-node distribution to the model's."},
-        "covered_node_given_direction_accuracy_6x6": {"higher_is_better": true, "coefficient": 0.15, "description": "6 x 6: top-1 next-node accuracy over moves whose destination already appeared in the walk."},
-        "novel_edge_node_accuracy_6x6": {"higher_is_better": true, "coefficient": 0.1, "description": "6 x 6: next-node accuracy across never-traversed edges."},
-        "direction_excess_loss_6x6": {"higher_is_better": false, "coefficient": 0.125, "description": "6 x 6: mean KL (nats) from the Bayes-optimal next-move distribution to the model's."},
-        "node_excess_loss_6x6": {"higher_is_better": false, "coefficient": 0.125, "description": "6 x 6: mean KL (nats) from the Bayes-optimal next-node distribution to the model's."}
+        "covered_node_given_direction_accuracy_5x5": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "5 x 5: top-1 next-node accuracy over moves whose destination already appeared in the walk."
+        },
+        "novel_edge_node_accuracy_5x5": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "5 x 5: next-node accuracy across never-traversed edges."
+        },
+        "direction_excess_loss_5x5": {
+          "higher_is_better": false,
+          "coefficient": 0.25,
+          "description": "5 x 5: mean KL divergence (nats) from the Bayes-optimal next-move distribution to the model's, at the model's best single logit temperature; 0 is optimal."
+        },
+        "node_excess_loss_5x5": {
+          "higher_is_better": false,
+          "coefficient": 0.25,
+          "description": "5 x 5: mean KL divergence (nats) from the Bayes-optimal next-node distribution (the known node, or uniform over unseen names) to the model's, at the model's best single logit temperature; 0 is optimal."
+        }
       },
       "results": {
-        "foraging_model": {"type": "proposed", "covered_node_given_direction_accuracy_5x5": 0.983},
-        "uniform_baseline": {"type": "baseline"},
-        "transition_lookup_baseline": {"type": "baseline"},
-        "untrained_transformer_baseline": {"type": "baseline"}
+        "foraging_model": {
+          "type": "proposed",
+          "covered_node_given_direction_accuracy_5x5": 0.983
+        },
+        "uniform_baseline": {
+          "type": "baseline"
+        },
+        "transition_lookup_baseline": {
+          "type": "baseline"
+        },
+        "untrained_transformer_baseline": {
+          "type": "baseline"
+        }
       },
       "_paper_reported": {
         "next_step_prediction_accuracy_5x5": 0.983,
-        "note": "The paper reports 98.3% next-step prediction accuracy for the Foraging Model on 5 x 5 grids; covered_node_given_direction_accuracy_5x5 is the closest gym quantity. The paper reports no 6 x 6 number for the Foraging Model (6 x 6 was used for its shortest-path models)."
+        "note": "The paper reports 98.3% next-step prediction accuracy for the Foraging Model on 5 x 5 grids; covered_node_given_direction_accuracy_5x5 is the closest gym quantity."
+      }
+    },
+    "foraging_held_out_grid_generalization": {
+      "description": "The same next-step prediction on fresh 7 x 7 and 8 x 8 grids, larger than any grid allowed for training (both sides at most 6). Measures whether what the model learns about space extends beyond the extent of every world it was trained on: correct node updates (including across never-traversed edges) and move/node distributions that stay close to the ideal ones.",
+      "weight": 0.25,
+      "primary_metric": "covered_node_given_direction_accuracy_7x7",
+      "metrics": {
+        "covered_node_given_direction_accuracy_7x7": {
+          "higher_is_better": true,
+          "coefficient": 0.15,
+          "description": "7 x 7: top-1 next-node accuracy over moves whose destination already appeared in the walk."
+        },
+        "novel_edge_node_accuracy_7x7": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "7 x 7: next-node accuracy across never-traversed edges."
+        },
+        "direction_excess_loss_7x7": {
+          "higher_is_better": false,
+          "coefficient": 0.125,
+          "description": "7 x 7: mean KL divergence (nats) from the Bayes-optimal next-move distribution to the model's, at the model's best single logit temperature; 0 is optimal."
+        },
+        "node_excess_loss_7x7": {
+          "higher_is_better": false,
+          "coefficient": 0.125,
+          "description": "7 x 7: mean KL divergence (nats) from the Bayes-optimal next-node distribution (the known node, or uniform over unseen names) to the model's, at the model's best single logit temperature; 0 is optimal."
+        },
+        "covered_node_given_direction_accuracy_8x8": {
+          "higher_is_better": true,
+          "coefficient": 0.15,
+          "description": "8 x 8: top-1 next-node accuracy over moves whose destination already appeared in the walk."
+        },
+        "novel_edge_node_accuracy_8x8": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "8 x 8: next-node accuracy across never-traversed edges."
+        },
+        "direction_excess_loss_8x8": {
+          "higher_is_better": false,
+          "coefficient": 0.125,
+          "description": "8 x 8: mean KL divergence (nats) from the Bayes-optimal next-move distribution to the model's, at the model's best single logit temperature; 0 is optimal."
+        },
+        "node_excess_loss_8x8": {
+          "higher_is_better": false,
+          "coefficient": 0.125,
+          "description": "8 x 8: mean KL divergence (nats) from the Bayes-optimal next-node distribution (the known node, or uniform over unseen names) to the model's, at the model's best single logit temperature; 0 is optimal."
+        }
+      },
+      "results": {
+        "foraging_model": {
+          "type": "proposed",
+          "covered_node_given_direction_accuracy_7x7": 0.858
+        },
+        "uniform_baseline": {
+          "type": "baseline"
+        },
+        "transition_lookup_baseline": {
+          "type": "baseline"
+        },
+        "untrained_transformer_baseline": {
+          "type": "baseline"
+        }
+      },
+      "_paper_reported": {
+        "note": "Not reported by the paper: it evaluates the Foraging Model on 4 x 4 and 5 x 5 only. This experiment was added so that the gym keeps headroom where the paper's method falls short. The proposed value 0.858 is this gym's reproduction of the paper's recipe (GPT-2 small, 125k steps on 4 x 4 walks) on the hidden 7 x 7 test."
       }
     },
     "foraging_coordinate_probe": {
@@ -64,11 +175,20 @@
       "weight": 0.15,
       "primary_metric": "coordinate_r2",
       "metrics": {
-        "coordinate_r2": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out R^2 (clipped to [0, 1]) of a ridge probe from node-token hidden states to (x, y), fit on 400 walks and scored on 100 other walks."}
+        "coordinate_r2": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Held-out R^2 (clipped to [0, 1]) of a ridge probe from node-token hidden states to (x, y), fit on 400 walks and scored on 100 other walks."
+        }
       },
       "results": {
-        "foraging_model": {"type": "proposed", "coordinate_r2": 0.93},
-        "untrained_transformer_baseline": {"type": "baseline"}
+        "foraging_model": {
+          "type": "proposed",
+          "coordinate_r2": 0.93
+        },
+        "untrained_transformer_baseline": {
+          "type": "baseline"
+        }
       },
       "_paper_reported": {
         "coordinate_r2_layer8": 0.93,
@@ -78,14 +198,23 @@
     },
     "foraging_direction_ablation": {
       "description": "Loop completion when the hidden states of all earlier move tokens are zeroed at the input of one layer: completing the loop despite late ablation but failing under early ablation shows the spatial state has been consolidated by mid-depth.",
-      "weight": 0.20,
+      "weight": 0.2,
       "primary_metric": "direction_ablation_consolidation_gap",
       "metrics": {
-        "direction_ablation_consolidation_gap": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean loop-completion accuracy when ablating at the input of Layers 8-12 minus the mean when ablating at Layers 1-2 (layers scaled to two-thirds depth for other depths); in [-1, 1]."}
+        "direction_ablation_consolidation_gap": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Mean loop-completion accuracy when ablating at the input of Layers 8-12 minus the mean when ablating at Layers 1-2 (layers scaled to two-thirds depth for other depths); in [-1, 1]."
+        }
       },
       "results": {
-        "foraging_model": {"type": "proposed", "direction_ablation_consolidation_gap": 1.0},
-        "untrained_transformer_baseline": {"type": "baseline"}
+        "foraging_model": {
+          "type": "proposed",
+          "direction_ablation_consolidation_gap": 1.0
+        },
+        "untrained_transformer_baseline": {
+          "type": "baseline"
+        }
       },
       "_paper_reported": {
         "late_ablation_accuracy_layer8_plus": 1.0,

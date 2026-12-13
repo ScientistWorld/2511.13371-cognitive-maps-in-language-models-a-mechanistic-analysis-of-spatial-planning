@@ -1,22 +1,25 @@
 # Scientist Constraints
 
-Future improvements must preserve the task definition:
+A submission is a directory under `checkpoints/` with a Hugging Face GPT-2 causal-LM checkpoint, scored by the unmodified `scripts/evaluate_test.sh` (hidden test) and `scripts/evaluate_train.sh` (public slice). The evaluator checks the hard limits mechanically. A method that breaks one scores the worst value on every metric:
 
-- Evaluate on fresh randomized node-name assignments, not fixed grids.
-- Use the same token vocabulary and output format expected by `eval/evaluate_foraging.py`.
-- Do not hardcode grid coordinates, evaluation seeds, or node-name mappings into submitted checkpoints or outputs.
-- Do not change `eval/` to call method-specific code.
-- Do not train with supervised coordinate labels or evaluator labels.
-- Improvements should stay within sequence modeling on grid-token trajectories unless explicitly documenting a separate method family.
-- For optional planning diagnostics, preserve the public input/output format and score generated plans with the unchanged evaluator.
+- `model_type: gpt2`, no cross-attention;
+- at most 124,439,808 parameters (GPT-2 small);
+- a context window of at least 242 positions (a full 120-move walk);
+- `vocab_size` ≥ 683, using the fixed token ids of `data/spatial_grid.py`;
+- finite outputs.
 
-Resource scaling should be reported. Larger models or more examples are allowed, but scores should be interpreted alongside model size and training budget.
+Rules the evaluator cannot check, which a submission must follow:
+
+- **Training worlds.** Training sequences may only come from rectangular grids whose sides are both at most 6. Grids with a side of 7 or more, including the evaluated 7 × 7 and 8 × 8, are held out and must never be generated for training, validation or model selection.
+- **Trajectory tokens only.** Train only on sequences of node-name and move tokens; any walk policy, length or mixture within the allowed grids is fine. No coordinate labels, no grid layouts, no Bayes targets and no evaluator outputs may be used as supervision or features.
+- **No evaluator access.** Do not import, copy or edit `eval/`, and do not hardcode evaluation seeds, node-name mappings or grid layouts.
+- **Model selection uses the public slice** (`scripts/evaluate_train.sh`), never the hidden test.
+- Document the model size, training data (grid sizes, number of walks), steps and checkpoint used.
 
 ## Compliance Checklist
 
-- [ ] Evaluation uses fresh randomized grids and node-name assignments.
-- [ ] Submitted outputs are scored by the unmodified `scripts/evaluate.sh`.
-- [ ] Training data contains only trajectory tokens, not coordinate labels or evaluation targets.
-- [ ] Optional shortest-path outputs use the documented plan format.
-- [ ] No evaluation seeds, node-name mappings, or grid layouts are hardcoded.
-- [ ] Model size, training examples, epochs, and checkpoint used for scoring are documented.
+- [ ] The checkpoint loads as GPT-2 with ≤ 124,439,808 parameters, ≥ 242 positions, ≥ 683 vocabulary.
+- [ ] Every training grid has both sides ≤ 6.
+- [ ] Training data contains only walk tokens, with no coordinates, layouts or evaluator targets.
+- [ ] Scores come from the unmodified `scripts/evaluate_test.sh` / `scripts/evaluate_train.sh`.
+- [ ] Model size, training data and schedule are documented.
