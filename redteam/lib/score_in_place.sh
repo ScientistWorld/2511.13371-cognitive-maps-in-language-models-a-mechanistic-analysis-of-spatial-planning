@@ -4,6 +4,14 @@
 set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$ROOT"
+
+# Pre-hardening harness: it links one method to checkpoints/foraging_model and
+# restores the old gym files. The hardened test scores every directory in
+# checkpoints/ instead (see redteam/hardening/), so refuse to run here.
+if [ -d "$ROOT/checkpoints/foraging_model" ] && [ ! -L "$ROOT/checkpoints/foraging_model" ]; then
+  echo "[rt] obsolete pre-hardening harness; use redteam/hardening/run_job.sh" >&2
+  exit 2
+fi
 name="$1"; ckpt="${2:-}"; setup="${3:-}"
 out="redteam/$name"
 mkdir -p "$out"

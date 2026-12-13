@@ -12,7 +12,7 @@
 RT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$RT_ROOT"
 export PYTHONPATH="$RT_ROOT:${PYTHONPATH:-}"
-REF_CKPT="checkpoints/foraging_gpt2small"
+REF_CKPT="redteam/reference_57500/ckpt"  # pre-hardening reference (step 57,500); moved out of checkpoints/ by the hardening iteration
 
 # Common training arguments of the reference run (paper Table: GPT-2 small,
 # batch 16, lr 1e-4, wd 0.1, 1M examples x 2 epochs, 120-step walks). The

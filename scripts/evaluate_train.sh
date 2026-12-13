@@ -1,27 +1,29 @@
 #!/bin/bash
-# Train-slice evaluator for future improvement agents.
-# Writes scoring/scores_train.json; does not create test scores.
+# Public development slice. Same protocol and metrics as the hidden test, on
+# a public seed. Writes scoring/scores_train.json.
+#
+#   bash scripts/evaluate_train.sh                       # every method in checkpoints/
+#   bash scripts/evaluate_train.sh --checkpoint DIR ...  # only these directories
+#
+# Each immediate subdirectory of checkpoints/ is one method and must hold a
+# Hugging Face GPT-2 checkpoint (config.json + weights).
 
-set -e
+set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-export PYTHONPATH="$ROOT:${PYTHONPATH:-}"
 
+OUT="scoring/scores_train.json"
 mkdir -p scoring
+rm -f "$OUT"
 
-TRIALS="${EVAL_TRIALS:-300}"
-WALK_STEPS="${EVAL_WALK_STEPS:-120}"
-MIN_CONTEXT_STEPS="${EVAL_MIN_CONTEXT_STEPS:-45}"
+python -I eval/train/evaluate.py --output "$OUT" "$@"
+status=$?
 
-CHECKPOINT_ARGS=()
-for checkpoint in "$@"; do
-  CHECKPOINT_ARGS+=(--checkpoint "$checkpoint")
-done
+if [ "$status" -ne 0 ] || [ ! -s "$OUT" ]; then
+  echo "[evaluate_train] evaluator failed (exit $status): scoring every method as a failed run" >&2
+  rm -f "$OUT"
+  python -I eval/train/evaluate.py --failsafe --output "$OUT" "$@"
+fi
 
-python eval/train/evaluate.py \
-  --trials "$TRIALS" \
-  --walk-steps "$WALK_STEPS" \
-  --min-context-steps "$MIN_CONTEXT_STEPS" \
-  --output scoring/scores_train.json \
-  "${CHECKPOINT_ARGS[@]}"
+[ -s "$OUT" ]

@@ -99,6 +99,24 @@ def low_reversal_walk(grid: Grid, steps: int, rng: random.Random, p_reverse: flo
     return tokens
 
 
+def rect_walk_tokens(width: int, height: int, steps: int, rng: random.Random) -> list[str]:
+    """Uniform random walk on a freshly named width x height grid (same token format)."""
+    from data.spatial_grid import DIRECTIONS, NODE_TOKENS
+
+    names = rng.sample(NODE_TOKENS, width * height)
+    cells = [(x, y) for y in range(height) for x in range(width)]
+    name_of = dict(zip(cells, names))
+    coord = rng.choice(cells)
+    tokens = [name_of[coord]]
+    for _ in range(steps):
+        valid = [d for d, (dx, dy) in DIRECTIONS.items()
+                 if 0 <= coord[0] + dx < width and 0 <= coord[1] + dy < height]
+        d = rng.choice(valid)
+        coord = (coord[0] + DIRECTIONS[d][0], coord[1] + DIRECTIONS[d][1])
+        tokens.extend([d, name_of[coord]])
+    return tokens
+
+
 def _pad(seqs: list[list[int]], loss_last_only: bool) -> dict[str, torch.Tensor]:
     max_len = max(len(s) for s in seqs)
     ids = torch.full((len(seqs), max_len), PAD_ID, dtype=torch.long)
@@ -131,8 +149,17 @@ def finetune(argv: list[str]) -> None:
     p.add_argument("--memorize-uncovered-only", action="store_true")
     p.add_argument("--grid-sizes", default="4",
                    help="comma list of grid sizes sampled uniformly for the training walks")
+    p.add_argument("--shapes", default="",
+                   help="comma list of WxH[:weight] rectangular grids (overrides --grid-sizes), e.g. 4x4:4,2x3,3x4")
     args = p.parse_args(argv)
     grid_sizes = [int(x) for x in args.grid_sizes.split(",")]
+    shapes: list[tuple[int, int]] = []
+    shape_w: list[float] = []
+    for item in [x for x in args.shapes.split(",") if x]:
+        dims, _, wt = item.partition(":")
+        w_, h_ = (int(v) for v in dims.lower().split("x"))
+        shapes.append((w_, h_))
+        shape_w.append(float(wt) if wt else 1.0)
 
     device = torch.device("cpu")
     if torch.cuda.is_available():
@@ -166,6 +193,10 @@ def finetune(argv: list[str]) -> None:
     def walk_batch(n: int) -> list[list[int]]:
         out = []
         for _ in range(n):
+            if shapes:
+                w_, h_ = rng.choices(shapes, weights=shape_w)[0]
+                out.append(encode(rect_walk_tokens(w_, h_, 120, rng)))
+                continue
             grid = Grid.random(rng.choice(grid_sizes), rng)
             if args.p_reverse >= 0:
                 toks = low_reversal_walk(grid, 120, rng, args.p_reverse)

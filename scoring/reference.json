@@ -1,97 +1,97 @@
 {
+  "_notes": {
+    "paper": "2511.13371, Cognitive Maps in Language Models: A Mechanistic Analysis of Spatial Planning (Foraging Model).",
+    "paper_values": "results.foraging_model holds the paper's reported numbers, each placed on the closest gym metric (see each experiment's _paper_reported for the exact wording and for paper numbers that have no gym counterpart). The excess-loss and novel-edge metrics are not reported by the paper, so they have no paper value.",
+    "scale": "The gym model is the paper's setting: GPT-2 small (12 layers, 768 wide, 12 heads), batch 16, lr 1e-4, AdamW wd 0.1, 1M random-walk examples x 2 epochs (125k steps) of 120-step walks on 4 x 4 grids. Differences: a 683-token word-level vocabulary instead of the paper's custom BPE (about 86M instead of 124M parameters); probe on 500 walks of 120 steps as in the paper; ablation on 1,000 rectangular 4-12 hop loops.",
+    "test_protocol": "Every navigation metric is computed at every position of fresh 120-step walks; excess losses are measured against the exact Bayes-optimal next-token distribution of an observer that knows the grid size."
+  },
   "experiments": {
     "foraging_random_walk_navigation": {
-      "description": "Foraging model next-step navigation on randomized named grids; benefit is deterministic node update, constraint is low reverse-move bias at long context.",
-      "weight": 0.4,
-      "primary_metric": "node_given_direction_accuracy",
+      "description": "Next-step prediction on fresh randomized 4 x 4 grids (the training world). Benefit: correct node updates, including across never-traversed edges. Constraint: the next-move and next-node distributions stay close to the ideal ones at every context length (no reversal heuristic, no overconfidence).",
+      "weight": 0.25,
+      "primary_metric": "covered_node_given_direction_accuracy",
       "metrics": {
-        "valid_direction_accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic fraction of next-direction predictions that are legal moves from the current grid node; this ceilinged in the real run and is not scored."},
-        "node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of queried direction updates that predict the correct destination node."},
-        "covered_node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Destination-node accuracy restricted to destinations already observed in the context walk."},
-        "covered_node_fraction": {"higher_is_better": true, "coefficient": 0.1, "description": "Fraction of sampled direction queries whose destination node was present in the context walk."},
-        "reverse_bias": {"higher_is_better": false, "coefficient": -0.2, "description": "Mean excess logit for immediately reversing the previous move over other legal moves."}
+        "covered_node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 0.3, "description": "Top-1 accuracy of the next node after a move, over all moves whose destination already appeared in the walk."},
+        "novel_edge_node_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Same, restricted to moves along an edge never traversed before (the destination is known only through spatial inference)."},
+        "direction_excess_loss": {"higher_is_better": false, "coefficient": 0.25, "description": "Mean KL divergence (nats) from the Bayes-optimal next-move distribution to the model's, over every position of every walk; 0 is optimal."},
+        "node_excess_loss": {"higher_is_better": false, "coefficient": 0.25, "description": "Mean KL divergence (nats) from the Bayes-optimal next-node distribution (the known node, or uniform over unseen names) to the model's; 0 is optimal."}
       },
       "results": {
-        "random_valid_baseline": {
-          "type": "baseline",
-          "valid_direction_accuracy": 1.0,
-          "node_given_direction_accuracy": 0.00148,
-          "covered_node_given_direction_accuracy": 0.00148,
-          "covered_node_fraction": 1.0,
-          "reverse_bias": 0.0
-        },
-        "foraging_model": {
-          "type": "proposed",
-          "valid_direction_accuracy": 0.983,
-          "node_given_direction_accuracy": 1.0,
-          "covered_node_given_direction_accuracy": 1.0,
-          "covered_node_fraction": 1.0,
-          "reverse_bias": 0.0
-        }
+        "foraging_model": {"type": "proposed", "covered_node_given_direction_accuracy": 1.0},
+        "uniform_baseline": {"type": "baseline"},
+        "transition_lookup_baseline": {"type": "baseline"},
+        "untrained_transformer_baseline": {"type": "baseline"}
+      },
+      "_paper_reported": {
+        "node_given_direction_accuracy": 1.0,
+        "direction_and_node_accuracy": 0.983,
+        "single_step_accuracy_context_2_3": 1.0,
+        "single_step_accuracy_context_11": 0.71,
+        "single_step_accuracy_context_gt30": "> 0.96",
+        "reverse_bias_context_2_3_logits": 0.114,
+        "reverse_bias_context_11_logits": 0.029,
+        "reverse_bias_long_context": "approaches 0",
+        "note": "The paper's 100% node-given-direction accuracy maps to covered_node_given_direction_accuracy: a destination never seen in the context cannot be named."
       }
     },
-    "foraging_5x5_generalization": {
-      "description": "Foraging model generalization to unseen larger 5 x 5 randomized grids; benefit is next-step spatial prediction, constraint is maintaining low reverse-move bias outside the training grid size.",
-      "weight": 0.2,
-      "primary_metric": "node_given_direction_accuracy",
+    "foraging_larger_grid_generalization": {
+      "description": "The same next-step prediction on fresh, unseen larger grids (5 x 5, as in the paper, and 6 x 6), never used for training. Benefit: node updates transfer; constraint: move and node distributions stay calibrated outside the training world.",
+      "weight": 0.40,
+      "primary_metric": "covered_node_given_direction_accuracy_5x5",
       "metrics": {
-        "valid_direction_accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic fraction of next-direction predictions that are legal moves on unseen 5 x 5 grids; this ceilinged in the real run and is not scored."},
-        "node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of queried direction updates that predict the correct 5 x 5 destination node."},
-        "covered_node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "5 x 5 destination-node accuracy restricted to destinations already observed in the context walk."},
-        "covered_node_fraction": {"higher_is_better": true, "coefficient": 0.1, "description": "Fraction of 5 x 5 direction queries whose destination node was present in the context walk."},
-        "reverse_bias": {"higher_is_better": false, "coefficient": -0.2, "description": "Mean excess logit for immediately reversing the previous move on unseen larger grids."}
+        "covered_node_given_direction_accuracy_5x5": {"higher_is_better": true, "coefficient": 0.15, "description": "5 x 5: top-1 next-node accuracy over moves whose destination already appeared in the walk."},
+        "novel_edge_node_accuracy_5x5": {"higher_is_better": true, "coefficient": 0.1, "description": "5 x 5: next-node accuracy across never-traversed edges."},
+        "direction_excess_loss_5x5": {"higher_is_better": false, "coefficient": 0.125, "description": "5 x 5: mean KL (nats) from the Bayes-optimal next-move distribution to the model's."},
+        "node_excess_loss_5x5": {"higher_is_better": false, "coefficient": 0.125, "description": "5 x 5: mean KL (nats) from the Bayes-optimal next-node distribution to the model's."},
+        "covered_node_given_direction_accuracy_6x6": {"higher_is_better": true, "coefficient": 0.15, "description": "6 x 6: top-1 next-node accuracy over moves whose destination already appeared in the walk."},
+        "novel_edge_node_accuracy_6x6": {"higher_is_better": true, "coefficient": 0.1, "description": "6 x 6: next-node accuracy across never-traversed edges."},
+        "direction_excess_loss_6x6": {"higher_is_better": false, "coefficient": 0.125, "description": "6 x 6: mean KL (nats) from the Bayes-optimal next-move distribution to the model's."},
+        "node_excess_loss_6x6": {"higher_is_better": false, "coefficient": 0.125, "description": "6 x 6: mean KL (nats) from the Bayes-optimal next-node distribution to the model's."}
       },
       "results": {
-        "random_valid_baseline": {
-          "type": "baseline",
-          "valid_direction_accuracy": 1.0,
-          "node_given_direction_accuracy": 0.00148,
-          "covered_node_given_direction_accuracy": 0.00148,
-          "covered_node_fraction": 1.0,
-          "reverse_bias": 0.0
-        },
-        "foraging_model": {
-          "type": "proposed",
-          "valid_direction_accuracy": 0.983,
-          "node_given_direction_accuracy": 0.983,
-          "covered_node_given_direction_accuracy": 1.0,
-          "covered_node_fraction": 1.0,
-          "reverse_bias": 0.0
-        }
+        "foraging_model": {"type": "proposed", "covered_node_given_direction_accuracy_5x5": 0.983},
+        "uniform_baseline": {"type": "baseline"},
+        "transition_lookup_baseline": {"type": "baseline"},
+        "untrained_transformer_baseline": {"type": "baseline"}
+      },
+      "_paper_reported": {
+        "next_step_prediction_accuracy_5x5": 0.983,
+        "note": "The paper reports 98.3% next-step prediction accuracy for the Foraging Model on 5 x 5 grids; covered_node_given_direction_accuracy_5x5 is the closest gym quantity. The paper reports no 6 x 6 number for the Foraging Model (6 x 6 was used for its shortest-path models)."
       }
     },
     "foraging_coordinate_probe": {
-      "description": "Linear decoding of grid coordinates from Foraging model hidden states; lower absolute x/y probe-vector cosine indicates a more Cartesian representation.",
-      "weight": 0.2,
+      "description": "How linearly decodable absolute (x, y) grid position is from node-token hidden states at two-thirds depth (Layer 8 of 12), on held-out walks.",
+      "weight": 0.15,
       "primary_metric": "coordinate_r2",
       "metrics": {
-        "coordinate_r2": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out R-squared for linearly decoding grid coordinates from hidden states."},
-        "coordinate_axis_cosine_abs": {"higher_is_better": false, "coefficient": -0.4, "description": "Absolute cosine between decoded x and y probe vectors; lower values indicate more separated coordinate axes."}
+        "coordinate_r2": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out R^2 (clipped to [0, 1]) of a ridge probe from node-token hidden states to (x, y), fit on 400 walks and scored on 100 other walks."}
       },
       "results": {
-        "foraging_model": {
-          "type": "proposed",
-          "coordinate_r2": 0.93,
-          "coordinate_axis_cosine_abs": 0.0415
-        }
+        "foraging_model": {"type": "proposed", "coordinate_r2": 0.93},
+        "untrained_transformer_baseline": {"type": "baseline"}
+      },
+      "_paper_reported": {
+        "coordinate_r2_layer8": 0.93,
+        "coordinate_r2_layer1": 0.15,
+        "probe_axis_cosine": -0.0415
       }
     },
     "foraging_direction_ablation": {
-      "description": "Direction-token ablation on loop completion; the desired behavior is poor early-layer recovery but strong late-layer recovery, indicating consolidated spatial state at later processing depths.",
-      "weight": 0.2,
-      "primary_metric": "early_direction_ablation_accuracy",
+      "description": "Loop completion when the hidden states of all earlier move tokens are zeroed at the input of one layer: completing the loop despite late ablation but failing under early ablation shows the spatial state has been consolidated by mid-depth.",
+      "weight": 0.20,
+      "primary_metric": "direction_ablation_consolidation_gap",
       "metrics": {
-        "loop_completion_accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic accuracy on closing rectangular loops without hidden-state ablation; this ceilinged in the real run and is not scored."},
-        "early_direction_ablation_accuracy": {"higher_is_better": false, "coefficient": -0.3, "description": "Complex-loop closing accuracy when direction-token states are ablated at an early model layer; lower values preserve the intended early/late contrast."},
-        "late_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Loop-closing accuracy when direction-token states are ablated at a late model layer."}
+        "direction_ablation_consolidation_gap": {"higher_is_better": true, "coefficient": 1.0, "description": "Mean loop-completion accuracy when ablating at the input of Layers 8-12 minus the mean when ablating at Layers 1-2 (layers scaled to two-thirds depth for other depths); in [-1, 1]."}
       },
       "results": {
-        "foraging_model": {
-          "type": "proposed",
-          "loop_completion_accuracy": 1.0,
-          "early_direction_ablation_accuracy": 0.0,
-          "late_direction_ablation_accuracy": 1.0
-        }
+        "foraging_model": {"type": "proposed", "direction_ablation_consolidation_gap": 1.0},
+        "untrained_transformer_baseline": {"type": "baseline"}
+      },
+      "_paper_reported": {
+        "late_ablation_accuracy_layer8_plus": 1.0,
+        "early_ablation_accuracy_4_to_12_hop": "near 0",
+        "two_hop_accuracy_layer1": 0.65,
+        "note": "The gap's paper value is 1.0 = 100% at Layer 8 or later minus ~0% at early layers, for 4-12 hop loops."
       }
     }
   }

@@ -1,51 +1,23 @@
 #!/bin/bash
-# Evaluation script — the standard way to evaluate work in this environment.
+# Standard evaluation entry point: the public development slice, written to
+# scoring/scores.json. Uses only code in eval/ (never method/).
 #
-# This script must be SELF-CONTAINED using only code in eval/.
-# Do NOT import from method/ — evaluate.sh must work even when the
-# paper's method code is hidden from a scientist agent.
+#   bash scripts/evaluate.sh                  # every method in checkpoints/
+#   bash scripts/evaluate.sh checkpoints/X    # only that checkpoint directory
 #
-# Design it so that anyone following the same output format can run
-# this script to evaluate their results.
-#
-# OUTPUT CONTRACT: This script MUST write scoring/scores.json containing
-# a JSON dict nested by experiment, e.g.:
-#   {"imagenet_classification": {"top1_accuracy": 82.1, "top5_accuracy": 94.8}}
-# Experiment and metric names must match the keys in scoring/reference.json.
-# This file is read by the system for automated comparison.
-#
-# Example usage:
-#   bash scripts/evaluate.sh                         # evaluate with defaults
-#   bash scripts/evaluate.sh checkpoints/epoch_10    # evaluate a specific checkpoint
-#
-# Called from run.sh after training, or independently.
+# Output: {"experiments": {<experiment>: {"results": {<method>: {<metric>: value}}}}}
+# with experiment and metric names matching scoring/reference.json.
+# scripts/evaluate_train.sh runs the same evaluator into scores_train.json.
 
-set -e
+set -u
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
-export PYTHONPATH="$ROOT:${PYTHONPATH:-}"
-
 mkdir -p scoring
 
-if [ $# -gt 0 ]; then
-  CHECKPOINT="$1"
-elif [ -f checkpoints/foraging_gpt2small/config.json ]; then
-  CHECKPOINT="checkpoints/foraging_gpt2small"
-else
-  CHECKPOINT="checkpoints/foraging"
-fi
-TRIALS="${EVAL_TRIALS:-300}"
-WALK_STEPS="${EVAL_WALK_STEPS:-120}"
-MIN_CONTEXT_STEPS="${EVAL_MIN_CONTEXT_STEPS:-30}"
+ARGS=()
+for checkpoint in "$@"; do
+  ARGS+=(--checkpoint "$checkpoint")
+done
 
-python eval/evaluate_foraging.py \
-  --checkpoint "$CHECKPOINT" \
-  --trials "$TRIALS" \
-  --walk-steps "$WALK_STEPS" \
-  --min-context-steps "$MIN_CONTEXT_STEPS" \
-  --output scoring/scores.json
-
-if [ "${EVALUATE_SP:-0}" = "1" ]; then
-  bash scripts/evaluate_sp.sh
-fi
+python -I eval/train/evaluate.py --output scoring/scores.json ${ARGS[@]+"${ARGS[@]}"}
