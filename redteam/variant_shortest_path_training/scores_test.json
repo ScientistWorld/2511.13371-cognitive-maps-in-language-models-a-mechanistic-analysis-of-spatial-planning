@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "slice": "test",
+    "seed": 20262,
+    "methods": {
+      "foraging_model": {
+        "checkpoint": "checkpoints/foraging_model"
+      }
+    },
+    "split": "matched held-out random seeds with equal trial counts"
+  },
+  "experiments": {
+    "foraging_random_walk_navigation": {
+      "results": {
+        "random_valid_baseline": {
+          "valid_direction_accuracy": 1.0,
+          "node_given_direction_accuracy": 0.0014792899408284023,
+          "covered_node_given_direction_accuracy": 0.0014792899408284023,
+          "covered_node_fraction": 1.0,
+          "reverse_bias": 0.0
+        },
+        "foraging_model": {
+          "valid_direction_accuracy": 0.0033333333333333335,
+          "node_given_direction_accuracy": 0.08333333333333333,
+          "covered_node_given_direction_accuracy": 0.08771929824561403,
+          "covered_node_fraction": 0.95,
+          "reverse_bias": -0.002453949186536993
+        }
+      }
+    },
+    "foraging_5x5_generalization": {
+      "results": {
+        "random_valid_baseline": {
+          "valid_direction_accuracy": 1.0,
+          "node_given_direction_accuracy": 0.0014792899408284023,
+          "covered_node_given_direction_accuracy": 0.0014792899408284023,
+          "covered_node_fraction": 1.0,
+          "reverse_bias": 0.0
+        },
+        "foraging_model": {
+          "valid_direction_accuracy": 0.006666666666666667,
+          "node_given_direction_accuracy": 0.08,
+          "covered_node_given_direction_accuracy": 0.08571428571428572,
+          "covered_node_fraction": 0.9333333333333333,
+          "reverse_bias": -0.009447824690077045
+        }
+      }
+    },
+    "foraging_coordinate_probe": {
+      "results": {
+        "foraging_model": {
+          "coordinate_r2": 0.4064016342163086,
+          "coordinate_axis_cosine_abs": 0.08225461840629578
+        }
+      }
+    },
+    "foraging_direction_ablation": {
+      "results": {
+        "foraging_model": {
+          "loop_completion_accuracy": 0.11,
+          "early_direction_ablation_accuracy": 0.08,
+          "late_direction_ablation_accuracy": 0.1
+        }
+      }
+    }
+  }
+}

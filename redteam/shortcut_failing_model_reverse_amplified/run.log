@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 39741.16it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.05it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.05it/s]
+saved redteam/shortcut_failing_model_reverse_amplified/ckpt: {'op': 'wreck_nodes', 'src': 'redteam/shortcut_reverse_bias_curriculum/ckpt', 'k': 1000.0}
+[rt] scored shortcut_failing_model_reverse_amplified: exit=0

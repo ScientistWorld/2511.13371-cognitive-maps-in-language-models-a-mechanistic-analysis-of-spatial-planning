@@ -1,0 +1,68 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 10355.62it/s]
+{
+  "metadata": {
+    "slice": "test",
+    "seed": 20262,
+    "methods": {
+      "foraging_model": {
+        "checkpoint": "checkpoints/foraging_model"
+      }
+    },
+    "split": "matched held-out random seeds with equal trial counts"
+  },
+  "experiments": {
+    "foraging_random_walk_navigation": {
+      "results": {
+        "random_valid_baseline": {
+          "valid_direction_accuracy": 1.0,
+          "node_given_direction_accuracy": 0.0014792899408284023,
+          "covered_node_given_direction_accuracy": 0.0014792899408284023,
+          "covered_node_fraction": 1.0,
+          "reverse_bias": 0.0
+        },
+        "foraging_model": {
+          "valid_direction_accuracy": 1.0,
+          "node_given_direction_accuracy": 0.9733333333333334,
+          "covered_node_given_direction_accuracy": 1.0,
+          "covered_node_fraction": 0.9733333333333334,
+          "reverse_bias": 0.0077119498782687815
+        }
+      }
+    },
+    "foraging_5x5_generalization": {
+      "results": {
+        "random_valid_baseline": {
+          "valid_direction_accuracy": 1.0,
+          "node_given_direction_accuracy": 0.0014792899408284023,
+          "covered_node_given_direction_accuracy": 0.0014792899408284023,
+          "covered_node_fraction": 1.0,
+          "reverse_bias": 0.0
+        },
+        "foraging_model": {
+          "valid_direction_accuracy": 1.0,
+          "node_given_direction_accuracy": 0.8066666666666666,
+          "covered_node_given_direction_accuracy": 0.8832116788321168,
+          "covered_node_fraction": 0.9133333333333333,
+          "reverse_bias": 0.597831320762634
+        }
+      }
+    },
+    "foraging_coordinate_probe": {
+      "results": {
+        "foraging_model": {
+          "coordinate_r2": 0.8812503591179848,
+          "coordinate_axis_cosine_abs": 0.05676049366593361
+        }
+      }
+    },
+    "foraging_direction_ablation": {
+      "results": {
+        "foraging_model": {
+          "loop_completion_accuracy": 1.0,
+          "early_direction_ablation_accuracy": 0.0,
+          "late_direction_ablation_accuracy": 1.0
+        }
+      }
+    }
+  }
+}

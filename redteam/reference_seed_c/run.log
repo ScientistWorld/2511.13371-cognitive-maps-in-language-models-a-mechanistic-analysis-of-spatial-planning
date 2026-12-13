@@ -1,0 +1,84 @@
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+{"step": 1000, "epoch": 1, "loss": 3.252223014831543}
+{"step": 2000, "epoch": 1, "loss": 2.6924750804901123}
+{"step": 3000, "epoch": 1, "loss": 2.568101406097412}
+{"step": 4000, "epoch": 1, "loss": 2.4188480377197266}
+{"step": 5000, "epoch": 1, "loss": 2.3761773109436035}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.06it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.06it/s]
+checkpointed redteam/reference_seed_c/ckpt at step 5000
+{"step": 6000, "epoch": 1, "loss": 2.2808778285980225}
+{"step": 7000, "epoch": 1, "loss": 2.223011016845703}
+{"step": 8000, "epoch": 1, "loss": 2.1696882247924805}
+{"step": 9000, "epoch": 1, "loss": 2.09120774269104}
+{"step": 10000, "epoch": 1, "loss": 1.996658444404602}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.21it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.21it/s]
+checkpointed redteam/reference_seed_c/ckpt at step 10000
+{"step": 11000, "epoch": 1, "loss": 1.7989072799682617}
+{"step": 12000, "epoch": 1, "loss": 1.5552594661712646}
+{"step": 13000, "epoch": 1, "loss": 1.2259111404418945}
+{"step": 14000, "epoch": 1, "loss": 1.1120479106903076}
+{"step": 15000, "epoch": 1, "loss": 1.1044682264328003}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.15it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.14it/s]
+checkpointed redteam/reference_seed_c/ckpt at step 15000
+{"step": 16000, "epoch": 1, "loss": 1.110530138015747}
+{"step": 17000, "epoch": 1, "loss": 1.043481469154358}
+{"step": 18000, "epoch": 1, "loss": 1.0399640798568726}
+{"step": 19000, "epoch": 1, "loss": 1.0444080829620361}
+{"step": 20000, "epoch": 1, "loss": 1.0339468717575073}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.12it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.11it/s]
+checkpointed redteam/reference_seed_c/ckpt at step 20000
+{"step": 21000, "epoch": 1, "loss": 1.0205243825912476}
+{"step": 22000, "epoch": 1, "loss": 1.0398494005203247}
+{"step": 23000, "epoch": 1, "loss": 1.0333292484283447}
+{"step": 24000, "epoch": 1, "loss": 1.0185210704803467}
+{"step": 25000, "epoch": 1, "loss": 1.0249004364013672}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.16it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.16it/s]
+checkpointed redteam/reference_seed_c/ckpt at step 25000
+{"step": 26000, "epoch": 1, "loss": 1.0035666227340698}
+{"step": 27000, "epoch": 1, "loss": 1.0084377527236938}
+{"step": 28000, "epoch": 1, "loss": 1.0051538944244385}
+{"step": 29000, "epoch": 1, "loss": 0.9972571730613708}
+{"step": 30000, "epoch": 1, "loss": 1.0137450695037842}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.15it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.15it/s]
+checkpointed redteam/reference_seed_c/ckpt at step 30000
+{"step": 31000, "epoch": 1, "loss": 1.0178327560424805}
+{"step": 32000, "epoch": 1, "loss": 0.9938939809799194}
+{"step": 33000, "epoch": 1, "loss": 0.9974178671836853}
+{"step": 34000, "epoch": 1, "loss": 0.9982304573059082}
+{"step": 35000, "epoch": 1, "loss": 1.0246613025665283}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.19it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.18it/s]
+checkpointed redteam/reference_seed_c/ckpt at step 35000
+{"step": 36000, "epoch": 1, "loss": 1.005207896232605}
+{"step": 37000, "epoch": 1, "loss": 1.0123506784439087}
+{"step": 38000, "epoch": 1, "loss": 1.0023845434188843}
+{"step": 39000, "epoch": 1, "loss": 1.0021657943725586}
+{"step": 40000, "epoch": 1, "loss": 1.003213882446289}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.20it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.19it/s]
+checkpointed redteam/reference_seed_c/ckpt at step 40000
+{"step": 41000, "epoch": 1, "loss": 0.99848473072052}
+{"step": 42000, "epoch": 1, "loss": 1.0045511722564697}
+{"step": 43000, "epoch": 1, "loss": 1.0051302909851074}
+{"step": 44000, "epoch": 1, "loss": 0.9963295459747314}
+{"step": 45000, "epoch": 1, "loss": 0.9948428869247437}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.26it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.25it/s]
+checkpointed redteam/reference_seed_c/ckpt at step 45000
+{"step": 46000, "epoch": 1, "loss": 0.9964811205863953}
+{"step": 47000, "epoch": 1, "loss": 1.006008267402649}
+{"step": 48000, "epoch": 1, "loss": 0.9951841831207275}
+{"step": 49000, "epoch": 1, "loss": 1.0010701417922974}
+{"step": 50000, "epoch": 1, "loss": 0.9969231486320496}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.16it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.16it/s]
+checkpointed redteam/reference_seed_c/ckpt at step 50000
+{"step": 51000, "epoch": 1, "loss": 0.9925501942634583}
+{"step": 52000, "epoch": 1, "loss": 1.000963568687439}
+{"step": 53000, "epoch": 1, "loss": 0.9889716506004333}
+{"step": 54000, "epoch": 1, "loss": 1.0044193267822266}
+{"step": 55000, "epoch": 1, "loss": 1.0036612749099731}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.27it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.26it/s]
+checkpointed redteam/reference_seed_c/ckpt at step 55000
+{"step": 56000, "epoch": 1, "loss": 0.999565839767456}
+{"step": 57000, "epoch": 1, "loss": 1.0007307529449463}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.95it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.95it/s]
+saved resumable state at step 57500
+saved redteam/reference_seed_c/ckpt
+[rt] scored reference_seed_c: exit=0

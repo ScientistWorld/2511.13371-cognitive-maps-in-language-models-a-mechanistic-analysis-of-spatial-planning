@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 440, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 410, in main
+    checkpoints = resolve_checkpoints(Path(args.reference), args.checkpoint)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 78, in resolve_checkpoints
+    return {method: method_to_checkpoint(method) for method in load_reference_methods(reference_path)}
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 40, in load_reference_methods
+    reference = json.loads(path.read_text())
+                           ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1058, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'scoring/reference.json'

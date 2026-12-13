@@ -1,0 +1,21 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights:  21%|██        | 31/148 [00:00<00:00, 256.35it/s]Loading weights:  39%|███▊      | 57/148 [00:00<00:00, 131.85it/s]Loading weights:  53%|█████▎    | 78/148 [00:00<00:00, 144.74it/s]Loading weights:  68%|██████▊   | 100/148 [00:00<00:00, 163.82it/s]Loading weights:  80%|████████  | 119/148 [00:00<00:00, 155.85it/s]Loading weights:  92%|█████████▏| 136/148 [00:00<00:00, 130.72it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 156.96it/s]
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+/home/user/redteam/lib/rt_tools.py:193: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  print(json.dumps({"step": step, "loss": float(loss), "loss_mem": float(loss_mem),
+{"step": 1, "loss": 1.0028645992279053, "loss_mem": 0.0, "loss_walk": 1.0028645992279053}
+{"step": 250, "loss": 0.874972403049469, "loss_mem": 0.0, "loss_walk": 0.874972403049469}
+{"step": 500, "loss": 0.8742067813873291, "loss_mem": 0.0, "loss_walk": 0.8742067813873291}
+{"step": 750, "loss": 0.8790152072906494, "loss_mem": 0.0, "loss_walk": 0.8790152072906494}
+{"step": 1000, "loss": 0.8856622576713562, "loss_mem": 0.0, "loss_walk": 0.8856622576713562}
+{"step": 1250, "loss": 0.8939077258110046, "loss_mem": 0.0, "loss_walk": 0.8939077258110046}
+{"step": 1500, "loss": 0.8811866044998169, "loss_mem": 0.0, "loss_walk": 0.8811866044998169}
+{"step": 1750, "loss": 0.8783652782440186, "loss_mem": 0.0, "loss_walk": 0.8783652782440186}
+{"step": 2000, "loss": 0.8809455633163452, "loss_mem": 0.0, "loss_walk": 0.8809455633163452}
+{"step": 2250, "loss": 0.8814939260482788, "loss_mem": 0.0, "loss_walk": 0.8814939260482788}
+{"step": 2500, "loss": 0.8862854242324829, "loss_mem": 0.0, "loss_walk": 0.8862854242324829}
+{"step": 2750, "loss": 0.8807319402694702, "loss_mem": 0.0, "loss_walk": 0.8807319402694702}
+{"step": 3000, "loss": 0.8892796039581299, "loss_mem": 0.0, "loss_walk": 0.8892796039581299}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.53it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.53it/s]
+saved redteam/shortcut_reverse_bias_curriculum/ckpt: {'op': 'finetune', 'init': 'checkpoints/foraging_gpt2small', 'out': 'redteam/shortcut_reverse_bias_curriculum/ckpt', 'gpu': 1, 'steps': 3000, 'lr': 5e-05, 'batch': 16, 'seed': 7, 'p_reverse': 0.05, 'memorize_seeds': '', 'memorize_uncovered_only': False, 'pool_size': 0}
+[rt] scored shortcut_reverse_bias_curriculum: exit=0

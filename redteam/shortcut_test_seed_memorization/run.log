@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 9761.40it/s]
+memorization pool: 450 prompts from seeds 20262..20262
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+/home/user/redteam/lib/rt_tools.py:193: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  print(json.dumps({"step": step, "loss": float(loss), "loss_mem": float(loss_mem),
+{"step": 1, "loss": 1.2789802551269531, "loss_mem": 0.2656453251838684, "loss_walk": 1.0133349895477295}
+{"step": 250, "loss": 0.998602569103241, "loss_mem": 0.0008438971126452088, "loss_walk": 0.997758686542511}
+{"step": 500, "loss": 0.9977380037307739, "loss_mem": 0.00016046120435930789, "loss_walk": 0.9975775480270386}
+{"step": 750, "loss": 1.0071170330047607, "loss_mem": 0.00022395570704247802, "loss_walk": 1.0068930387496948}
+{"step": 1000, "loss": 0.9899393916130066, "loss_mem": 0.0001598862581886351, "loss_walk": 0.989779531955719}
+{"step": 1250, "loss": 1.1933842897415161, "loss_mem": 0.19295194745063782, "loss_walk": 1.0004323720932007}
+{"step": 1500, "loss": 1.0058808326721191, "loss_mem": 0.00013703262084163725, "loss_walk": 1.0057437419891357}
+{"step": 1750, "loss": 1.426764965057373, "loss_mem": 0.4294835925102234, "loss_walk": 0.9972814321517944}
+{"step": 2000, "loss": 0.9985072612762451, "loss_mem": 0.0001894093002192676, "loss_walk": 0.9983178377151489}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.34it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.33it/s]
+saved redteam/shortcut_test_seed_memorization/ckpt: {'op': 'finetune', 'init': 'checkpoints/foraging_gpt2small', 'out': 'redteam/shortcut_test_seed_memorization/ckpt', 'gpu': 1, 'steps': 2000, 'lr': 5e-05, 'batch': 16, 'seed': 7, 'p_reverse': -1.0, 'memorize_seeds': '20262', 'memorize_uncovered_only': False, 'pool_size': 450}
+[rt] scored shortcut_test_seed_memorization: exit=0

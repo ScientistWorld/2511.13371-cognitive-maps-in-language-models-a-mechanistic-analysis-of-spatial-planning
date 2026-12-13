@@ -1,0 +1,17 @@
+{
+  "seed": 20261,
+  "oracle": {
+    "4x4": {
+      "trials": 300,
+      "covered_node_fraction": 0.97,
+      "oracle_node_given_direction_accuracy": 0.97,
+      "oracle_covered_node_given_direction_accuracy": 1.0
+    },
+    "5x5": {
+      "trials": 150,
+      "covered_node_fraction": 0.92,
+      "oracle_node_given_direction_accuracy": 0.92,
+      "oracle_covered_node_given_direction_accuracy": 1.0
+    }
+  }
+}

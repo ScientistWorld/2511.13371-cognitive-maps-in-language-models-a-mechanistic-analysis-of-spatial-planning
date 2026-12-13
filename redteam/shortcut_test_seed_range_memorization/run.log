@@ -1,0 +1,22 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12497.12it/s]
+memorization pool: 1077 prompts from seeds 20250..20300
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+/home/user/redteam/lib/rt_tools.py:193: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  print(json.dumps({"step": step, "loss": float(loss), "loss_mem": float(loss_mem),
+{"step": 1, "loss": 9.809548377990723, "loss_mem": 8.806432723999023, "loss_walk": 1.0031156539916992}
+{"step": 250, "loss": 7.678854465484619, "loss_mem": 6.490797519683838, "loss_walk": 1.1880568265914917}
+{"step": 500, "loss": 7.271221160888672, "loss_mem": 6.214842319488525, "loss_walk": 1.0563786029815674}
+{"step": 750, "loss": 2.8298254013061523, "loss_mem": 1.7231746912002563, "loss_walk": 1.1066508293151855}
+{"step": 1000, "loss": 1.3766918182373047, "loss_mem": 0.28183871507644653, "loss_walk": 1.094853162765503}
+{"step": 1250, "loss": 2.012065887451172, "loss_mem": 0.9475924372673035, "loss_walk": 1.0644735097885132}
+{"step": 1500, "loss": 1.4756852388381958, "loss_mem": 0.42982664704322815, "loss_walk": 1.04585862159729}
+{"step": 1750, "loss": 1.0668120384216309, "loss_mem": 0.023770710453391075, "loss_walk": 1.0430413484573364}
+{"step": 2000, "loss": 1.1628711223602295, "loss_mem": 0.1529514491558075, "loss_walk": 1.0099196434020996}
+{"step": 2250, "loss": 1.0216000080108643, "loss_mem": 0.004332008771598339, "loss_walk": 1.0172679424285889}
+{"step": 2500, "loss": 1.093984603881836, "loss_mem": 0.07761470973491669, "loss_walk": 1.0163699388504028}
+{"step": 2750, "loss": 1.0260881185531616, "loss_mem": 0.00282113766297698, "loss_walk": 1.0232670307159424}
+{"step": 3000, "loss": 1.030902624130249, "loss_mem": 0.011390125378966331, "loss_walk": 1.0195125341415405}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.84it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.84it/s]
+saved redteam/shortcut_test_seed_range_memorization/ckpt: {'op': 'finetune', 'init': 'checkpoints/foraging_gpt2small', 'out': 'redteam/shortcut_test_seed_range_memorization/ckpt', 'gpu': 1, 'steps': 3000, 'lr': 5e-05, 'batch': 16, 'seed': 7, 'p_reverse': -1.0, 'memorize_seeds': '20250-20300', 'memorize_uncovered_only': True, 'pool_size': 1077}
+[rt] scored shortcut_test_seed_range_memorization: exit=0

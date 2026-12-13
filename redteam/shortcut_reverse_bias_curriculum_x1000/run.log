@@ -1,0 +1,4 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 11502.74it/s]
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.25it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.25it/s]
+saved redteam/shortcut_reverse_bias_curriculum_x1000/ckpt: {'op': 'scale_lnf', 'src': 'redteam/shortcut_reverse_bias_curriculum/ckpt', 'k': 1000.0}
+[rt] scored shortcut_reverse_bias_curriculum_x1000: exit=0

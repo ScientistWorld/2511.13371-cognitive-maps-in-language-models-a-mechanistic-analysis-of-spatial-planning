@@ -1,0 +1,98 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 2525.07it/s]
+resumed model from redteam/variant_more_training/ckpt
+resumed optimizer at step 60000, epoch 1, seen_in_epoch 60000
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+{"step": 61000, "epoch": 1, "loss": 1.0070619583129883}
+{"step": 62000, "epoch": 1, "loss": 0.9944639801979065}
+{"step": 63000, "epoch": 2, "loss": 1.0014617443084717}
+{"step": 64000, "epoch": 2, "loss": 0.9980639219284058}
+{"step": 65000, "epoch": 2, "loss": 1.0052456855773926}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.82it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.82it/s]
+checkpointed redteam/variant_more_training/ckpt at step 65000
+{"step": 66000, "epoch": 2, "loss": 1.0004661083221436}
+{"step": 67000, "epoch": 2, "loss": 1.001774549484253}
+{"step": 68000, "epoch": 2, "loss": 0.995411217212677}
+{"step": 69000, "epoch": 2, "loss": 0.9909973740577698}
+{"step": 70000, "epoch": 2, "loss": 0.9912429451942444}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.22it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.21it/s]
+checkpointed redteam/variant_more_training/ckpt at step 70000
+{"step": 71000, "epoch": 2, "loss": 0.9960644841194153}
+{"step": 72000, "epoch": 2, "loss": 0.9979676604270935}
+{"step": 73000, "epoch": 2, "loss": 0.9936445951461792}
+{"step": 74000, "epoch": 2, "loss": 0.997675895690918}
+{"step": 75000, "epoch": 2, "loss": 0.9976098537445068}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.19it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.19it/s]
+checkpointed redteam/variant_more_training/ckpt at step 75000
+{"step": 76000, "epoch": 2, "loss": 0.9922260642051697}
+{"step": 77000, "epoch": 2, "loss": 0.9987741112709045}
+{"step": 78000, "epoch": 2, "loss": 0.9979004859924316}
+{"step": 79000, "epoch": 2, "loss": 0.9921321272850037}
+{"step": 80000, "epoch": 2, "loss": 0.9889360070228577}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.30it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.29it/s]
+checkpointed redteam/variant_more_training/ckpt at step 80000
+{"step": 81000, "epoch": 2, "loss": 0.9967620968818665}
+{"step": 82000, "epoch": 2, "loss": 0.9894052147865295}
+{"step": 83000, "epoch": 2, "loss": 0.9991713762283325}
+{"step": 84000, "epoch": 2, "loss": 1.0008829832077026}
+{"step": 85000, "epoch": 2, "loss": 0.9995474815368652}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.21it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.21it/s]
+checkpointed redteam/variant_more_training/ckpt at step 85000
+{"step": 86000, "epoch": 2, "loss": 0.9879903197288513}
+{"step": 87000, "epoch": 2, "loss": 0.9979528784751892}
+{"step": 88000, "epoch": 2, "loss": 0.995381772518158}
+{"step": 89000, "epoch": 2, "loss": 0.9968182444572449}
+{"step": 90000, "epoch": 2, "loss": 0.998268723487854}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.22it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.22it/s]
+checkpointed redteam/variant_more_training/ckpt at step 90000
+{"step": 91000, "epoch": 2, "loss": 1.001158356666565}
+{"step": 92000, "epoch": 2, "loss": 0.9929364919662476}
+{"step": 93000, "epoch": 2, "loss": 0.9923473000526428}
+{"step": 94000, "epoch": 2, "loss": 0.9890614748001099}
+{"step": 95000, "epoch": 2, "loss": 0.9993597865104675}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.27it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.27it/s]
+checkpointed redteam/variant_more_training/ckpt at step 95000
+{"step": 96000, "epoch": 2, "loss": 0.9987920522689819}
+{"step": 97000, "epoch": 2, "loss": 0.9917888641357422}
+{"step": 98000, "epoch": 2, "loss": 0.9950526356697083}
+{"step": 99000, "epoch": 2, "loss": 0.9931564927101135}
+{"step": 100000, "epoch": 2, "loss": 0.9957435727119446}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.29it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.28it/s]
+checkpointed redteam/variant_more_training/ckpt at step 100000
+{"step": 101000, "epoch": 2, "loss": 0.9967730641365051}
+{"step": 102000, "epoch": 2, "loss": 1.002179503440857}
+{"step": 103000, "epoch": 2, "loss": 0.991019070148468}
+{"step": 104000, "epoch": 2, "loss": 0.9927226901054382}
+{"step": 105000, "epoch": 2, "loss": 1.0060384273529053}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.26it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.26it/s]
+checkpointed redteam/variant_more_training/ckpt at step 105000
+{"step": 106000, "epoch": 2, "loss": 0.99543696641922}
+{"step": 107000, "epoch": 2, "loss": 0.9911398887634277}
+{"step": 108000, "epoch": 2, "loss": 1.0052796602249146}
+{"step": 109000, "epoch": 2, "loss": 0.9961243271827698}
+{"step": 110000, "epoch": 2, "loss": 0.9882556796073914}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.27it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.27it/s]
+checkpointed redteam/variant_more_training/ckpt at step 110000
+{"step": 111000, "epoch": 2, "loss": 0.9931927919387817}
+{"step": 112000, "epoch": 2, "loss": 0.9964693188667297}
+{"step": 113000, "epoch": 2, "loss": 0.9919558167457581}
+{"step": 114000, "epoch": 2, "loss": 0.9963435530662537}
+{"step": 115000, "epoch": 2, "loss": 0.9994372129440308}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.27it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.26it/s]
+checkpointed redteam/variant_more_training/ckpt at step 115000
+{"step": 116000, "epoch": 2, "loss": 1.0010957717895508}
+{"step": 117000, "epoch": 2, "loss": 0.9916331171989441}
+{"step": 118000, "epoch": 2, "loss": 0.9823736548423767}
+{"step": 119000, "epoch": 2, "loss": 0.9945378303527832}
+{"step": 120000, "epoch": 2, "loss": 0.9897976517677307}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.21it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.21it/s]
+checkpointed redteam/variant_more_training/ckpt at step 120000
+{"step": 121000, "epoch": 2, "loss": 0.9866999983787537}
+{"step": 122000, "epoch": 2, "loss": 0.9965288043022156}
+{"step": 123000, "epoch": 2, "loss": 1.002017855644226}
+{"step": 124000, "epoch": 2, "loss": 1.0017638206481934}
+{"step": 125000, "epoch": 2, "loss": 0.9941838383674622}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.25it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.24it/s]
+checkpointed redteam/variant_more_training/ckpt at step 125000
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.75it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.74it/s]
+saved redteam/variant_more_training/ckpt
+[rt] scored variant_more_training: exit=0

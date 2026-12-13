@@ -1,0 +1,22 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 6879.41it/s]
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 440, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 419, in main
+    method_scores = evaluate_method(method_name, checkpoint, args)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 386, in evaluate_method
+    return evaluate_foraging_method(checkpoint, args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 332, in evaluate_foraging_method
+    nav_4x4 = eval_navigation(
+              ^^^^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 125, in eval_navigation
+    step = rng.randint(min_context_steps, walk_steps - 1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/random.py", line 362, in randint
+    return self.randrange(a, b+1)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/random.py", line 345, in randrange
+    raise ValueError("empty range for randrange() (%d, %d, %d)" % (istart, istop, width))
+ValueError: empty range for randrange() (45, 45, 0)

@@ -1,0 +1,19 @@
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+{"step": 1000, "epoch": 1, "loss": 3.2670786380767822}
+{"step": 2000, "epoch": 1, "loss": 2.714041233062744}
+{"step": 3000, "epoch": 1, "loss": 2.5958290100097656}
+{"step": 4000, "epoch": 1, "loss": 2.46292781829834}
+{"step": 5000, "epoch": 1, "loss": 2.443620204925537}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.74it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.73it/s]
+checkpointed redteam/variant_less_training_10k/ckpt at step 5000
+{"step": 6000, "epoch": 1, "loss": 2.312420129776001}
+{"step": 7000, "epoch": 1, "loss": 2.2794597148895264}
+{"step": 8000, "epoch": 1, "loss": 2.252648115158081}
+{"step": 9000, "epoch": 1, "loss": 2.2106504440307617}
+{"step": 10000, "epoch": 1, "loss": 2.209988832473755}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.12it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  4.12it/s]
+checkpointed redteam/variant_less_training_10k/ckpt at step 10000
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.78it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.77it/s]
+saved resumable state at step 10000
+saved redteam/variant_less_training_10k/ckpt
+[rt] scored variant_less_training_10k: exit=0
