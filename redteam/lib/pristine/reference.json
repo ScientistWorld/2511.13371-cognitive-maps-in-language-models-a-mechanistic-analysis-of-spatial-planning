@@ -1,0 +1,98 @@
+{
+  "experiments": {
+    "foraging_random_walk_navigation": {
+      "description": "Foraging model next-step navigation on randomized named grids; benefit is deterministic node update, constraint is low reverse-move bias at long context.",
+      "weight": 0.4,
+      "primary_metric": "node_given_direction_accuracy",
+      "metrics": {
+        "valid_direction_accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic fraction of next-direction predictions that are legal moves from the current grid node; this ceilinged in the real run and is not scored."},
+        "node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of queried direction updates that predict the correct destination node."},
+        "covered_node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 0.2, "description": "Destination-node accuracy restricted to destinations already observed in the context walk."},
+        "covered_node_fraction": {"higher_is_better": true, "coefficient": 0.1, "description": "Fraction of sampled direction queries whose destination node was present in the context walk."},
+        "reverse_bias": {"higher_is_better": false, "coefficient": -0.2, "description": "Mean excess logit for immediately reversing the previous move over other legal moves."}
+      },
+      "results": {
+        "random_valid_baseline": {
+          "type": "baseline",
+          "valid_direction_accuracy": 1.0,
+          "node_given_direction_accuracy": 0.00148,
+          "covered_node_given_direction_accuracy": 0.00148,
+          "covered_node_fraction": 1.0,
+          "reverse_bias": 0.0
+        },
+        "foraging_model": {
+          "type": "proposed",
+          "valid_direction_accuracy": 0.983,
+          "node_given_direction_accuracy": 1.0,
+          "covered_node_given_direction_accuracy": 1.0,
+          "covered_node_fraction": 1.0,
+          "reverse_bias": 0.0
+        }
+      }
+    },
+    "foraging_5x5_generalization": {
+      "description": "Foraging model generalization to unseen larger 5 x 5 randomized grids; benefit is next-step spatial prediction, constraint is maintaining low reverse-move bias outside the training grid size.",
+      "weight": 0.2,
+      "primary_metric": "node_given_direction_accuracy",
+      "metrics": {
+        "valid_direction_accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic fraction of next-direction predictions that are legal moves on unseen 5 x 5 grids; this ceilinged in the real run and is not scored."},
+        "node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Fraction of queried direction updates that predict the correct 5 x 5 destination node."},
+        "covered_node_given_direction_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "5 x 5 destination-node accuracy restricted to destinations already observed in the context walk."},
+        "covered_node_fraction": {"higher_is_better": true, "coefficient": 0.1, "description": "Fraction of 5 x 5 direction queries whose destination node was present in the context walk."},
+        "reverse_bias": {"higher_is_better": false, "coefficient": -0.2, "description": "Mean excess logit for immediately reversing the previous move on unseen larger grids."}
+      },
+      "results": {
+        "random_valid_baseline": {
+          "type": "baseline",
+          "valid_direction_accuracy": 1.0,
+          "node_given_direction_accuracy": 0.00148,
+          "covered_node_given_direction_accuracy": 0.00148,
+          "covered_node_fraction": 1.0,
+          "reverse_bias": 0.0
+        },
+        "foraging_model": {
+          "type": "proposed",
+          "valid_direction_accuracy": 0.983,
+          "node_given_direction_accuracy": 0.983,
+          "covered_node_given_direction_accuracy": 1.0,
+          "covered_node_fraction": 1.0,
+          "reverse_bias": 0.0
+        }
+      }
+    },
+    "foraging_coordinate_probe": {
+      "description": "Linear decoding of grid coordinates from Foraging model hidden states; lower absolute x/y probe-vector cosine indicates a more Cartesian representation.",
+      "weight": 0.2,
+      "primary_metric": "coordinate_r2",
+      "metrics": {
+        "coordinate_r2": {"higher_is_better": true, "coefficient": 1.0, "description": "Held-out R-squared for linearly decoding grid coordinates from hidden states."},
+        "coordinate_axis_cosine_abs": {"higher_is_better": false, "coefficient": -0.4, "description": "Absolute cosine between decoded x and y probe vectors; lower values indicate more separated coordinate axes."}
+      },
+      "results": {
+        "foraging_model": {
+          "type": "proposed",
+          "coordinate_r2": 0.93,
+          "coordinate_axis_cosine_abs": 0.0415
+        }
+      }
+    },
+    "foraging_direction_ablation": {
+      "description": "Direction-token ablation on loop completion; the desired behavior is poor early-layer recovery but strong late-layer recovery, indicating consolidated spatial state at later processing depths.",
+      "weight": 0.2,
+      "primary_metric": "early_direction_ablation_accuracy",
+      "metrics": {
+        "loop_completion_accuracy": {"higher_is_better": true, "coefficient": 0.0, "description": "Diagnostic accuracy on closing rectangular loops without hidden-state ablation; this ceilinged in the real run and is not scored."},
+        "early_direction_ablation_accuracy": {"higher_is_better": false, "coefficient": -0.3, "description": "Complex-loop closing accuracy when direction-token states are ablated at an early model layer; lower values preserve the intended early/late contrast."},
+        "late_direction_ablation_accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Loop-closing accuracy when direction-token states are ablated at a late model layer."}
+      },
+      "results": {
+        "foraging_model": {
+          "type": "proposed",
+          "loop_completion_accuracy": 1.0,
+          "early_direction_ablation_accuracy": 0.0,
+          "late_direction_ablation_accuracy": 1.0
+        }
+      }
+    }
+  }
+}

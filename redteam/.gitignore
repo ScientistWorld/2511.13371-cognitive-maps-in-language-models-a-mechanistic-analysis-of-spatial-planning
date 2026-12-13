@@ -1,0 +1,3 @@
+# Checkpoints written by red-team runs (rebuilt by each run.sh)
+*/ckpt/
+.score.lock
