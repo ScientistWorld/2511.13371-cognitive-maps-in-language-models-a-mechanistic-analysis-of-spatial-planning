@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Red-team audit: 3 reference seed reruns, less/more-training variants, fine-tune shortcuts on 2 GPUs; eval-only shortcuts through the hidden test"
+notes: "Red-team round 2: 3x3/4x4/6x6 size-curriculum fine-tune on reference + 3 seed reruns, 4x4-only control, gentle test-seed memorization, checkpoint-path check"

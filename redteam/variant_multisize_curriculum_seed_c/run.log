@@ -1,0 +1,33 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14089.22it/s]
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+/home/user/redteam/lib/rt_tools.py:196: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  print(json.dumps({"step": step, "loss": float(loss), "loss_mem": float(loss_mem),
+{"step": 1, "loss": 1.4527316093444824, "loss_mem": 0.0, "loss_walk": 1.4527316093444824}
+{"step": 250, "loss": 1.0746175050735474, "loss_mem": 0.0, "loss_walk": 1.0746175050735474}
+{"step": 500, "loss": 1.0231266021728516, "loss_mem": 0.0, "loss_walk": 1.0231266021728516}
+{"step": 750, "loss": 1.1044344902038574, "loss_mem": 0.0, "loss_walk": 1.1044344902038574}
+{"step": 1000, "loss": 1.157942533493042, "loss_mem": 0.0, "loss_walk": 1.157942533493042}
+{"step": 1250, "loss": 1.0391144752502441, "loss_mem": 0.0, "loss_walk": 1.0391144752502441}
+{"step": 1500, "loss": 1.144895076751709, "loss_mem": 0.0, "loss_walk": 1.144895076751709}
+{"step": 1750, "loss": 1.2233951091766357, "loss_mem": 0.0, "loss_walk": 1.2233951091766357}
+{"step": 2000, "loss": 1.01267671585083, "loss_mem": 0.0, "loss_walk": 1.01267671585083}
+{"step": 2250, "loss": 1.1770519018173218, "loss_mem": 0.0, "loss_walk": 1.1770519018173218}
+{"step": 2500, "loss": 1.0476824045181274, "loss_mem": 0.0, "loss_walk": 1.0476824045181274}
+{"step": 2750, "loss": 1.0410462617874146, "loss_mem": 0.0, "loss_walk": 1.0410462617874146}
+{"step": 3000, "loss": 1.0726799964904785, "loss_mem": 0.0, "loss_walk": 1.0726799964904785}
+{"step": 3250, "loss": 0.963315486907959, "loss_mem": 0.0, "loss_walk": 0.963315486907959}
+{"step": 3500, "loss": 1.049513816833496, "loss_mem": 0.0, "loss_walk": 1.049513816833496}
+{"step": 3750, "loss": 1.0762919187545776, "loss_mem": 0.0, "loss_walk": 1.0762919187545776}
+{"step": 4000, "loss": 1.1015284061431885, "loss_mem": 0.0, "loss_walk": 1.1015284061431885}
+{"step": 4250, "loss": 1.1352488994598389, "loss_mem": 0.0, "loss_walk": 1.1352488994598389}
+{"step": 4500, "loss": 1.0531636476516724, "loss_mem": 0.0, "loss_walk": 1.0531636476516724}
+{"step": 4750, "loss": 0.9926593899726868, "loss_mem": 0.0, "loss_walk": 0.9926593899726868}
+{"step": 5000, "loss": 1.0097345113754272, "loss_mem": 0.0, "loss_walk": 1.0097345113754272}
+{"step": 5250, "loss": 1.0760560035705566, "loss_mem": 0.0, "loss_walk": 1.0760560035705566}
+{"step": 5500, "loss": 1.0492790937423706, "loss_mem": 0.0, "loss_walk": 1.0492790937423706}
+{"step": 5750, "loss": 1.0280485153198242, "loss_mem": 0.0, "loss_walk": 1.0280485153198242}
+{"step": 6000, "loss": 1.1450785398483276, "loss_mem": 0.0, "loss_walk": 1.1450785398483276}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.83it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.82it/s]
+saved redteam/variant_multisize_curriculum_seed_c/ckpt: {'op': 'finetune', 'init': 'redteam/reference_seed_c/ckpt', 'out': 'redteam/variant_multisize_curriculum_seed_c/ckpt', 'gpu': 1, 'steps': 6000, 'lr': 5e-05, 'batch': 16, 'seed': 11, 'p_reverse': -1.0, 'memorize_seeds': '', 'memorize_uncovered_only': False, 'grid_sizes': '3,4,6', 'pool_size': 0}
+[rt] scored variant_multisize_curriculum_seed_c: exit=0

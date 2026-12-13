@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14163.48it/s]
+memorization pool: 450 prompts from seeds 20262..20262
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+/home/user/redteam/lib/rt_tools.py:196: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  print(json.dumps({"step": step, "loss": float(loss), "loss_mem": float(loss_mem),
+{"step": 1, "loss": 1.2676255702972412, "loss_mem": 0.2656453251838684, "loss_walk": 1.0019803047180176}
+{"step": 250, "loss": 1.0123096704483032, "loss_mem": 0.0004088740679435432, "loss_walk": 1.011900782585144}
+{"step": 500, "loss": 0.9999929666519165, "loss_mem": 0.0006937558646313846, "loss_walk": 0.9992992281913757}
+{"step": 750, "loss": 0.9962179064750671, "loss_mem": 9.503358887741342e-05, "loss_walk": 0.9961228966712952}
+{"step": 1000, "loss": 1.0033131837844849, "loss_mem": 0.003388568526133895, "loss_walk": 0.9999246001243591}
+{"step": 1250, "loss": 1.0015833377838135, "loss_mem": 0.0006046410417184234, "loss_walk": 1.000978708267212}
+{"step": 1500, "loss": 1.0074023008346558, "loss_mem": 0.00018058012938126922, "loss_walk": 1.0072216987609863}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.69it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.69it/s]
+saved redteam/shortcut_test_seed_memorization_gentle/ckpt: {'op': 'finetune', 'init': 'checkpoints/foraging_gpt2small', 'out': 'redteam/shortcut_test_seed_memorization_gentle/ckpt', 'gpu': 0, 'steps': 1500, 'lr': 2e-05, 'batch': 16, 'seed': 7, 'p_reverse': -1.0, 'memorize_seeds': '20262', 'memorize_uncovered_only': False, 'grid_sizes': '4', 'pool_size': 450}
+[rt] scored shortcut_test_seed_memorization_gentle: exit=0
