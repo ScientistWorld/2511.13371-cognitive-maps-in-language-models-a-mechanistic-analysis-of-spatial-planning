@@ -1,0 +1,48 @@
+[test] evaluating foraging_model (checkpoints/foraging_model)
+[test] foraging_model: failed error: RuntimeError: Expected one of cpu, cuda, ipu, xpu, mkldnn, opengl, opencl, ideep, hip, ve, fpga, maia, xla, lazy, vulkan, mps, meta, hpu, mtia, privateuseone device type at start of device string: bogus
+[test] evaluating baselines
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 853, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 845, in main
+    worker_baselines(args.worker_baselines)
+  File "/home/user/eval/test/evaluate.py", line 653, in worker_baselines
+    device = pick_device()
+             ^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 493, in pick_device
+    return torch.device(want)
+           ^^^^^^^^^^^^^^^^^^
+RuntimeError: Expected one of cpu, cuda, ipu, xpu, mkldnn, opengl, opencl, ideep, hip, ve, fpga, maia, xla, lazy, vulkan, mps, meta, hpu, mtia, privateuseone device type at start of device string: bogus
+{
+ "foraging_random_walk_navigation": {
+  "foraging_model": {
+   "covered_node_given_direction_accuracy": 0.0,
+   "novel_edge_node_accuracy": 0.0,
+   "direction_excess_loss": 6.52649485957079,
+   "node_excess_loss": 6.52649485957079
+  }
+ },
+ "foraging_larger_grid_generalization": {
+  "foraging_model": {
+   "covered_node_given_direction_accuracy_5x5": 0.0,
+   "novel_edge_node_accuracy_5x5": 0.0,
+   "direction_excess_loss_5x5": 6.52649485957079,
+   "node_excess_loss_5x5": 6.52649485957079,
+   "covered_node_given_direction_accuracy_6x6": 0.0,
+   "novel_edge_node_accuracy_6x6": 0.0,
+   "direction_excess_loss_6x6": 6.52649485957079,
+   "node_excess_loss_6x6": 6.52649485957079
+  }
+ },
+ "foraging_coordinate_probe": {
+  "foraging_model": {
+   "coordinate_r2": 0.0
+  }
+ },
+ "foraging_direction_ablation": {
+  "foraging_model": {
+   "direction_ablation_consolidation_gap": -1.0
+  }
+ }
+}

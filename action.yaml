@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 2
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening measurement job: evaluator self-check + crash tests, canonical reference scoring (new secret-seed test, Bayes-excess metrics), 8 candidate fine-tunes (<=4x4 shape curriculum on 5 bases, 3/4/6 curriculum, 4x4 control), rebuilt shortcuts, one adversarial hidden-test run over every candidate."

@@ -1,0 +1,7 @@
+[selfcheck] Bayes posterior predictive matches brute force
+[selfcheck] slot bookkeeping consistent
+Traceback (most recent call last):
+  File "/home/user/redteam/hardening/selfcheck.py", line 118, in <module>
+    assert m["valid_direction_accuracy"] == 1.0, m
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'covered_node_accuracy': 1.0, 'novel_edge_node_accuracy': 1.0, 'direction_excess_loss': 1.1812238796213622e-08, 'node_excess_loss': 7.242020001463345e-09, 'node_accuracy_all_targets': 0.876875, 'covered_target_fraction': 0.876875, 'novel_edge_target_fraction': 0.066875, 'valid_direction_accuracy': 0.9983333333333333, 'direction_excess_loss_ctx_lt10': 1.1198249547642854e-08, 'valid_direction_accuracy_ctx_lt10': 0.98, 'direction_excess_loss_ctx_10_30': 1.3681206143158223e-08, 'valid_direction_accuracy_ctx_10_30': 1.0, 'direction_excess_loss_ctx_ge30': 1.1465133746733797e-08, 'valid_direction_accuracy_ctx_ge30': 1.0, 'reverse_bias_ctx_2_3': 0.36926236127813655, 'reverse_bias_ctx_10_12': 0.18716692419515715, 'reverse_bias_ctx_ge30': 0.001208025840697465}

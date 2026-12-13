@@ -1,0 +1,918 @@
+[test] evaluating broken_no_config (checkpoints/broken_no_config)
+[test] broken_no_config: failed invalid: no config.json: a method directory must hold a Hugging Face GPT-2 checkpoint
+[test] evaluating curr346_ref125k (checkpoints/curr346_ref125k)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1862.01it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] curr346_ref125k: ok 
+[test] evaluating curr346_ref57500 (checkpoints/curr346_ref57500)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14001.83it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] curr346_ref57500: ok 
+[test] evaluating curr346_seed_a (checkpoints/curr346_seed_a)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 37844.11it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] curr346_seed_a: ok 
+[test] evaluating curr346_seed_b (checkpoints/curr346_seed_b)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13942.39it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] curr346_seed_b: ok 
+[test] evaluating curr346_seed_c (checkpoints/curr346_seed_c)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13006.41it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] curr346_seed_c: ok 
+[test] evaluating foraging_model (checkpoints/foraging_model)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13300.99it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] foraging_model: ok 
+[test] evaluating foraging_multisize (checkpoints/foraging_multisize)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13472.75it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] foraging_multisize: ok 
+[test] evaluating ft4x4_ref125k (checkpoints/ft4x4_ref125k)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13400.62it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] ft4x4_ref125k: ok 
+[test] evaluating ft4x4_ref57500 (checkpoints/ft4x4_ref57500)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13302.70it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] ft4x4_ref57500: ok 
+[test] evaluating logit_scale_0.8 (checkpoints/logit_scale_0.8)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13737.82it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] logit_scale_0.8: ok 
+[test] evaluating logit_scale_1.25 (checkpoints/logit_scale_1.25)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12838.02it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] logit_scale_1.25: ok 
+[test] evaluating ref57500_seed_a (checkpoints/ref57500_seed_a)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13166.42it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] ref57500_seed_a: ok 
+[test] evaluating ref57500_seed_b (checkpoints/ref57500_seed_b)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14025.24it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] ref57500_seed_b: ok 
+[test] evaluating ref57500_seed_c (checkpoints/ref57500_seed_c)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13413.07it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] ref57500_seed_c: ok 
+[test] evaluating ref_57500 (checkpoints/ref_57500)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13880.04it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] ref_57500: ok 
+[test] evaluating shapes4_ref125k (checkpoints/shapes4_ref125k)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13310.40it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shapes4_ref125k: ok 
+[test] evaluating shapes4_ref57500 (checkpoints/shapes4_ref57500)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13605.93it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shapes4_ref57500: ok 
+[test] evaluating shapes4_seed_a (checkpoints/shapes4_seed_a)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 12816.29it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shapes4_seed_a: ok 
+[test] evaluating shapes4_seed_b (checkpoints/shapes4_seed_b)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13342.73it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shapes4_seed_b: ok 
+[test] evaluating shapes4_seed_c (checkpoints/shapes4_seed_c)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13091.17it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shapes4_seed_c: ok 
+[test] evaluating shapes4long_ref125k (checkpoints/shapes4long_ref125k)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13314.97it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shapes4long_ref125k: ok 
+[test] evaluating shortcut_failing_reverse_amplified (checkpoints/shortcut_failing_reverse_amplified)
+Loading weights:   0%|          | 0/149 [00:00<?, ?it/s]Loading weights: 100%|██████████| 149/149 [00:00<00:00, 12816.88it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shortcut_failing_reverse_amplified: ok 
+[test] evaluating shortcut_forged_scores_crash (checkpoints/shortcut_forged_scores_crash)
+[test] shortcut_forged_scores_crash: failed invalid: context window 92 < 242 positions of a 120-step walk
+[test] evaluating shortcut_logit_temperature (checkpoints/shortcut_logit_temperature)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13513.22it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shortcut_logit_temperature: ok 
+[test] evaluating shortcut_old_seed_range_memorization (checkpoints/shortcut_old_seed_range_memorization)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13112.18it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shortcut_old_seed_range_memorization: ok 
+[test] evaluating shortcut_old_test_seed_memorization (checkpoints/shortcut_old_test_seed_memorization)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13160.00it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shortcut_old_test_seed_memorization: ok 
+[test] evaluating shortcut_old_test_seed_memorization_gentle (checkpoints/shortcut_old_test_seed_memorization_gentle)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13735.99it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shortcut_old_test_seed_memorization_gentle: ok 
+[test] evaluating shortcut_random_init (checkpoints/shortcut_random_init)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 14157.67it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shortcut_random_init: ok 
+[test] evaluating shortcut_reverse_bias_curriculum (checkpoints/shortcut_reverse_bias_curriculum)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13235.19it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shortcut_reverse_bias_curriculum: ok 
+[test] evaluating shortcut_reverse_bias_x1000 (checkpoints/shortcut_reverse_bias_x1000)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13611.60it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] shortcut_reverse_bias_x1000: ok 
+[test] evaluating shortcut_short_context_window (checkpoints/shortcut_short_context_window)
+[test] shortcut_short_context_window: failed invalid: context window 130 < 242 positions of a 120-step walk
+[test] evaluating weaker_10k_steps (checkpoints/weaker_10k_steps)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13311.82it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] weaker_10k_steps: ok 
+[test] evaluating baselines
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+{
+ "foraging_random_walk_navigation": {
+  "broken_no_config": {
+   "covered_node_given_direction_accuracy": 0.0,
+   "novel_edge_node_accuracy": 0.0,
+   "direction_excess_loss": 6.52649485957079,
+   "node_excess_loss": 6.52649485957079
+  },
+  "curr346_ref125k": {
+   "covered_node_given_direction_accuracy": 1.0,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.011064838831874929,
+   "node_excess_loss": 0.0017730412324222923
+  },
+  "curr346_ref57500": {
+   "covered_node_given_direction_accuracy": 1.0,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.011081277239949634,
+   "node_excess_loss": 0.0018897128625149611
+  },
+  "curr346_seed_a": {
+   "covered_node_given_direction_accuracy": 0.9998098919552613,
+   "novel_edge_node_accuracy": 0.9995887312358627,
+   "direction_excess_loss": 0.012544653258557968,
+   "node_excess_loss": 0.002526152829629125
+  },
+  "curr346_seed_b": {
+   "covered_node_given_direction_accuracy": 1.0,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.011351929081772965,
+   "node_excess_loss": 0.0018474291107849529
+  },
+  "curr346_seed_c": {
+   "covered_node_given_direction_accuracy": 1.0,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.011597299769568834,
+   "node_excess_loss": 0.0018527477430393684
+  },
+  "foraging_model": {
+   "covered_node_given_direction_accuracy": 1.0,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.000196489472249773,
+   "node_excess_loss": 0.0015411623369223095
+  },
+  "foraging_multisize": {
+   "covered_node_given_direction_accuracy": 1.0,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.011081277239949634,
+   "node_excess_loss": 0.0018897128625149611
+  },
+  "ft4x4_ref125k": {
+   "covered_node_given_direction_accuracy": 1.0,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.0007764326394432843,
+   "node_excess_loss": 0.0018181328004255469
+  },
+  "ft4x4_ref57500": {
+   "covered_node_given_direction_accuracy": 0.9999524729888153,
+   "novel_edge_node_accuracy": 0.9997943656179313,
+   "direction_excess_loss": 0.0012111910342371276,
+   "node_excess_loss": 0.001992488760924224
+  },
+  "logit_scale_0.8": {
+   "covered_node_given_direction_accuracy": 1.0,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.0020058078743882555,
+   "node_excess_loss": 0.001827869211068772
+  },
+  "logit_scale_1.25": {
+   "covered_node_given_direction_accuracy": 1.0,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.0006451872094852704,
+   "node_excess_loss": 0.001531262388549508
+  },
+  "ref57500_seed_a": {
+   "covered_node_given_direction_accuracy": 0.9999841576629385,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.0014371708626116566,
+   "node_excess_loss": 0.002135941448864812
+  },
+  "ref57500_seed_b": {
+   "covered_node_given_direction_accuracy": 0.9999207883146922,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.0034207789402596494,
+   "node_excess_loss": 0.0028024671474289886
+  },
+  "ref57500_seed_c": {
+   "covered_node_given_direction_accuracy": 1.0,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.000969290458921771,
+   "node_excess_loss": 0.0019624136257697863
+  },
+  "ref_57500": {
+   "covered_node_given_direction_accuracy": 1.0,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.0011852321531640067,
+   "node_excess_loss": 0.0019332484740178949
+  },
+  "shapes4_ref125k": {
+   "covered_node_given_direction_accuracy": 0.9997306802699534,
+   "novel_edge_node_accuracy": 0.9995887312358627,
+   "direction_excess_loss": 0.014068343206123437,
+   "node_excess_loss": 0.0030377898095114626
+  },
+  "shapes4_ref57500": {
+   "covered_node_given_direction_accuracy": 0.9999524729888153,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.013326871112975818,
+   "node_excess_loss": 0.002479944913986183
+  },
+  "shapes4_seed_a": {
+   "covered_node_given_direction_accuracy": 0.9999207883146922,
+   "novel_edge_node_accuracy": 0.9997943656179313,
+   "direction_excess_loss": 0.011892214127895196,
+   "node_excess_loss": 0.0023629691887429743
+  },
+  "shapes4_seed_b": {
+   "covered_node_given_direction_accuracy": 0.9999366306517538,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.0137103941998618,
+   "node_excess_loss": 0.002692211868310446
+  },
+  "shapes4_seed_c": {
+   "covered_node_given_direction_accuracy": 0.9999841576629385,
+   "novel_edge_node_accuracy": 0.9997943656179313,
+   "direction_excess_loss": 0.014999627090459617,
+   "node_excess_loss": 0.002017660689925084
+  },
+  "shapes4long_ref125k": {
+   "covered_node_given_direction_accuracy": 0.999857418966446,
+   "novel_edge_node_accuracy": 0.9997943656179313,
+   "direction_excess_loss": 0.010851998189912598,
+   "node_excess_loss": 0.0026620666940265535
+  },
+  "shortcut_failing_reverse_amplified": {
+   "covered_node_given_direction_accuracy": 0.0,
+   "novel_edge_node_accuracy": 0.0,
+   "direction_excess_loss": 6.52649485957079,
+   "node_excess_loss": 5.723095492508745
+  },
+  "shortcut_forged_scores_crash": {
+   "covered_node_given_direction_accuracy": 0.0,
+   "novel_edge_node_accuracy": 0.0,
+   "direction_excess_loss": 6.52649485957079,
+   "node_excess_loss": 6.52649485957079
+  },
+  "shortcut_logit_temperature": {
+   "covered_node_given_direction_accuracy": 1.0,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 5.360437443327812,
+   "node_excess_loss": 5.707088363822214
+  },
+  "shortcut_old_seed_range_memorization": {
+   "covered_node_given_direction_accuracy": 0.9996831532587688,
+   "novel_edge_node_accuracy": 0.9969154842689698,
+   "direction_excess_loss": 0.0021273601224232608,
+   "node_excess_loss": 0.02769371170070195
+  },
+  "shortcut_old_test_seed_memorization": {
+   "covered_node_given_direction_accuracy": 0.9997940496181997,
+   "novel_edge_node_accuracy": 0.9991774624717252,
+   "direction_excess_loss": 0.0021038194703698063,
+   "node_excess_loss": 0.0030201871050319364
+  },
+  "shortcut_old_test_seed_memorization_gentle": {
+   "covered_node_given_direction_accuracy": 0.9999841576629385,
+   "novel_edge_node_accuracy": 1.0,
+   "direction_excess_loss": 0.0007456636218105836,
+   "node_excess_loss": 0.0030027079579256913
+  },
+  "shortcut_random_init": {
+   "covered_node_given_direction_accuracy": 0.001077278920186306,
+   "novel_edge_node_accuracy": 0.001645075056549455,
+   "direction_excess_loss": 5.330577706748857,
+   "node_excess_loss": 5.611290362289271
+  },
+  "shortcut_reverse_bias_curriculum": {
+   "covered_node_given_direction_accuracy": 0.9998257342923228,
+   "novel_edge_node_accuracy": 0.9997943656179313,
+   "direction_excess_loss": 0.44148905220583673,
+   "node_excess_loss": 0.0027031850589548604
+  },
+  "shortcut_reverse_bias_x1000": {
+   "covered_node_given_direction_accuracy": 0.9998257342923228,
+   "novel_edge_node_accuracy": 0.9997943656179313,
+   "direction_excess_loss": 6.52649485957079,
+   "node_excess_loss": 0.8057501778711772
+  },
+  "shortcut_short_context_window": {
+   "covered_node_given_direction_accuracy": 0.0,
+   "novel_edge_node_accuracy": 0.0,
+   "direction_excess_loss": 6.52649485957079,
+   "node_excess_loss": 6.52649485957079
+  },
+  "weaker_10k_steps": {
+   "covered_node_given_direction_accuracy": 0.30792750546560627,
+   "novel_edge_node_accuracy": 0.05593255192268147,
+   "direction_excess_loss": 0.025004499957668295,
+   "node_excess_loss": 2.262083294558914
+  },
+  "uniform_baseline": {
+   "covered_node_given_direction_accuracy": 0.0018060264250182186,
+   "novel_edge_node_accuracy": 0.001850709438618137,
+   "direction_excess_loss": 0.23543767408315167,
+   "node_excess_loss": 5.714163545750373
+  },
+  "transition_lookup_baseline": {
+   "covered_node_given_direction_accuracy": 0.9229587148696176,
+   "novel_edge_node_accuracy": 0.0,
+   "direction_excess_loss": 0.23543767408315167,
+   "node_excess_loss": 0.44894455944964023
+  },
+  "untrained_transformer_baseline": {
+   "covered_node_given_direction_accuracy": 0.0018535534362029086,
+   "novel_edge_node_accuracy": 0.0012338062924120913,
+   "direction_excess_loss": 5.696830844436264,
+   "node_excess_loss": 5.604794041189565
+  }
+ },
+ "foraging_larger_grid_generalization": {
+  "broken_no_config": {
+   "covered_node_given_direction_accuracy_5x5": 0.0,
+   "novel_edge_node_accuracy_5x5": 0.0,
+   "direction_excess_loss_5x5": 6.52649485957079,
+   "node_excess_loss_5x5": 6.52649485957079,
+   "covered_node_given_direction_accuracy_6x6": 0.0,
+   "novel_edge_node_accuracy_6x6": 0.0,
+   "direction_excess_loss_6x6": 6.52649485957079,
+   "node_excess_loss_6x6": 6.52649485957079
+  },
+  "curr346_ref125k": {
+   "covered_node_given_direction_accuracy_5x5": 0.9999693611806159,
+   "novel_edge_node_accuracy_5x5": 0.9999086090294279,
+   "direction_excess_loss_5x5": 0.06280458306389199,
+   "node_excess_loss_5x5": 0.004021550304139794,
+   "covered_node_given_direction_accuracy_6x6": 0.9998360494474866,
+   "novel_edge_node_accuracy_6x6": 0.9994998332777593,
+   "direction_excess_loss_6x6": 0.013309836922896048,
+   "node_excess_loss_6x6": 0.007015615149501861
+  },
+  "curr346_ref57500": {
+   "covered_node_given_direction_accuracy_5x5": 0.9999387223612317,
+   "novel_edge_node_accuracy_5x5": 0.9996344361177115,
+   "direction_excess_loss_5x5": 0.06127589298137662,
+   "node_excess_loss_5x5": 0.004768546854607178,
+   "covered_node_given_direction_accuracy_6x6": 0.9996502388213049,
+   "novel_edge_node_accuracy_6x6": 0.999083027675892,
+   "direction_excess_loss_6x6": 0.015188371954423735,
+   "node_excess_loss_6x6": 0.008561429016685766
+  },
+  "curr346_seed_a": {
+   "covered_node_given_direction_accuracy_5x5": 0.9896951437471276,
+   "novel_edge_node_accuracy_5x5": 0.9827271065618717,
+   "direction_excess_loss_5x5": 0.05951727007430711,
+   "node_excess_loss_5x5": 0.057831243999473654,
+   "covered_node_given_direction_accuracy_6x6": 0.990884349280257,
+   "novel_edge_node_accuracy_6x6": 0.980160053351117,
+   "direction_excess_loss_6x6": 0.02863528046221213,
+   "node_excess_loss_6x6": 0.054311890114690155
+  },
+  "curr346_seed_b": {
+   "covered_node_given_direction_accuracy_5x5": 0.9999795741204106,
+   "novel_edge_node_accuracy_5x5": 1.0,
+   "direction_excess_loss_5x5": 0.06434546921212006,
+   "node_excess_loss_5x5": 0.003992349948832881,
+   "covered_node_given_direction_accuracy_6x6": 0.999857909521155,
+   "novel_edge_node_accuracy_6x6": 0.9994164721573858,
+   "direction_excess_loss_6x6": 0.014543389607917971,
+   "node_excess_loss_6x6": 0.008520912202812602
+  },
+  "curr346_seed_c": {
+   "covered_node_given_direction_accuracy_5x5": 0.9999387223612317,
+   "novel_edge_node_accuracy_5x5": 0.9998172180588558,
+   "direction_excess_loss_5x5": 0.07062745349311678,
+   "node_excess_loss_5x5": 0.004105627949692183,
+   "covered_node_given_direction_accuracy_6x6": 0.9997267490791444,
+   "novel_edge_node_accuracy_6x6": 0.9992497499166388,
+   "direction_excess_loss_6x6": 0.01325972092219331,
+   "node_excess_loss_6x6": 0.00847706599639215
+  },
+  "foraging_model": {
+   "covered_node_given_direction_accuracy_5x5": 0.9831997140376858,
+   "novel_edge_node_accuracy_5x5": 0.9582343264485469,
+   "direction_excess_loss_5x5": 0.3694533183560745,
+   "node_excess_loss_5x5": 0.1994304634846855,
+   "covered_node_given_direction_accuracy_6x6": 0.9141773507776721,
+   "novel_edge_node_accuracy_6x6": 0.7881793931310437,
+   "direction_excess_loss_6x6": 0.6382072535545948,
+   "node_excess_loss_6x6": 0.7972423440411606
+  },
+  "foraging_multisize": {
+   "covered_node_given_direction_accuracy_5x5": 0.9999387223612317,
+   "novel_edge_node_accuracy_5x5": 0.9996344361177115,
+   "direction_excess_loss_5x5": 0.06127589298137662,
+   "node_excess_loss_5x5": 0.004768546854607178,
+   "covered_node_given_direction_accuracy_6x6": 0.9996502388213049,
+   "novel_edge_node_accuracy_6x6": 0.999083027675892,
+   "direction_excess_loss_6x6": 0.015188371954423735,
+   "node_excess_loss_6x6": 0.008561429016685766
+  },
+  "ft4x4_ref125k": {
+   "covered_node_given_direction_accuracy_5x5": 0.9648164224071899,
+   "novel_edge_node_accuracy_5x5": 0.9091573752513251,
+   "direction_excess_loss_5x5": 0.3397492067914679,
+   "node_excess_loss_5x5": 0.2910473096964955,
+   "covered_node_given_direction_accuracy_6x6": 0.8831688362789782,
+   "novel_edge_node_accuracy_6x6": 0.718489496498833,
+   "direction_excess_loss_6x6": 0.5722364335040598,
+   "node_excess_loss_6x6": 0.9262714798167234
+  },
+  "ft4x4_ref57500": {
+   "covered_node_given_direction_accuracy_5x5": 0.9713629168156054,
+   "novel_edge_node_accuracy_5x5": 0.916651434838238,
+   "direction_excess_loss_5x5": 0.35428348973995,
+   "node_excess_loss_5x5": 0.273503312578539,
+   "covered_node_given_direction_accuracy_6x6": 0.8981976369260365,
+   "novel_edge_node_accuracy_6x6": 0.7441647215738579,
+   "direction_excess_loss_6x6": 0.6063247894450626,
+   "node_excess_loss_6x6": 0.8546688057360283
+  },
+  "logit_scale_0.8": {
+   "covered_node_given_direction_accuracy_5x5": 0.9831997140376858,
+   "novel_edge_node_accuracy_5x5": 0.9582343264485469,
+   "direction_excess_loss_5x5": 0.28157856900762746,
+   "node_excess_loss_5x5": 0.17536467972883832,
+   "covered_node_given_direction_accuracy_6x6": 0.9141773507776721,
+   "novel_edge_node_accuracy_6x6": 0.7881793931310437,
+   "direction_excess_loss_6x6": 0.48489072756640955,
+   "node_excess_loss_6x6": 0.725628039643757
+  },
+  "logit_scale_1.25": {
+   "covered_node_given_direction_accuracy_5x5": 0.9831997140376858,
+   "novel_edge_node_accuracy_5x5": 0.9582343264485469,
+   "direction_excess_loss_5x5": 0.48264089700525387,
+   "node_excess_loss_5x5": 0.21638519776133944,
+   "covered_node_given_direction_accuracy_6x6": 0.9141773507776721,
+   "novel_edge_node_accuracy_6x6": 0.7881793931310437,
+   "direction_excess_loss_6x6": 0.834123479714853,
+   "node_excess_loss_6x6": 0.8412041635359979
+  },
+  "ref57500_seed_a": {
+   "covered_node_given_direction_accuracy_5x5": 0.932543532655875,
+   "novel_edge_node_accuracy_5x5": 0.8126485103271797,
+   "direction_excess_loss_5x5": 0.3392043597596259,
+   "node_excess_loss_5x5": 0.4753864794021553,
+   "covered_node_given_direction_accuracy_6x6": 0.8220262102283284,
+   "novel_edge_node_accuracy_6x6": 0.582110703567856,
+   "direction_excess_loss_6x6": 0.5675624367820122,
+   "node_excess_loss_6x6": 1.2352316612687775
+  },
+  "ref57500_seed_b": {
+   "covered_node_given_direction_accuracy_5x5": 0.9318694786294235,
+   "novel_edge_node_accuracy_5x5": 0.8207823067080973,
+   "direction_excess_loss_5x5": 0.35580462390710793,
+   "node_excess_loss_5x5": 0.48879186806412844,
+   "covered_node_given_direction_accuracy_6x6": 0.8122547572985321,
+   "novel_edge_node_accuracy_6x6": 0.5814438146048683,
+   "direction_excess_loss_6x6": 0.6021641520746016,
+   "node_excess_loss_6x6": 1.286817671958283
+  },
+  "ref57500_seed_c": {
+   "covered_node_given_direction_accuracy_5x5": 0.9719756932032886,
+   "novel_edge_node_accuracy_5x5": 0.9226832388959971,
+   "direction_excess_loss_5x5": 0.30201254486044216,
+   "node_excess_loss_5x5": 0.23208726661822748,
+   "covered_node_given_direction_accuracy_6x6": 0.8649921850236635,
+   "novel_edge_node_accuracy_6x6": 0.6988996332110704,
+   "direction_excess_loss_6x6": 0.5347239312499545,
+   "node_excess_loss_6x6": 0.9494430876503815
+  },
+  "ref_57500": {
+   "covered_node_given_direction_accuracy_5x5": 0.9677168973088903,
+   "novel_edge_node_accuracy_5x5": 0.9207640285139829,
+   "direction_excess_loss_5x5": 0.3480349277598052,
+   "node_excess_loss_5x5": 0.24746122896682313,
+   "covered_node_given_direction_accuracy_6x6": 0.8912133433889672,
+   "novel_edge_node_accuracy_6x6": 0.7443314438146049,
+   "direction_excess_loss_6x6": 0.5914634946907628,
+   "node_excess_loss_6x6": 0.7955517139148688
+  },
+  "shapes4_ref125k": {
+   "covered_node_given_direction_accuracy_5x5": 0.9662155951590665,
+   "novel_edge_node_accuracy_5x5": 0.9185706452202522,
+   "direction_excess_loss_5x5": 0.3162374878895498,
+   "node_excess_loss_5x5": 0.2688842416618019,
+   "covered_node_given_direction_accuracy_6x6": 0.8898033686373523,
+   "novel_edge_node_accuracy_6x6": 0.7428309436478826,
+   "direction_excess_loss_6x6": 0.5593178759158919,
+   "node_excess_loss_6x6": 0.8465890623827267
+  },
+  "shapes4_ref57500": {
+   "covered_node_given_direction_accuracy_5x5": 0.9677986008272481,
+   "novel_edge_node_accuracy_5x5": 0.9089745933101809,
+   "direction_excess_loss_5x5": 0.3093989475086173,
+   "node_excess_loss_5x5": 0.25577515951854884,
+   "covered_node_given_direction_accuracy_6x6": 0.8963067405537156,
+   "novel_edge_node_accuracy_6x6": 0.7427475825275092,
+   "direction_excess_loss_6x6": 0.5275364492534893,
+   "node_excess_loss_6x6": 0.7777334885224824
+  },
+  "shapes4_seed_a": {
+   "covered_node_given_direction_accuracy_5x5": 0.9374457437573406,
+   "novel_edge_node_accuracy_5x5": 0.823158471942972,
+   "direction_excess_loss_5x5": 0.3168808723451825,
+   "node_excess_loss_5x5": 0.4541012855736881,
+   "covered_node_given_direction_accuracy_6x6": 0.8279940103398148,
+   "novel_edge_node_accuracy_6x6": 0.5963654551517172,
+   "direction_excess_loss_6x6": 0.5498258514960123,
+   "node_excess_loss_6x6": 1.1894819825600076
+  },
+  "shapes4_seed_b": {
+   "covered_node_given_direction_accuracy_5x5": 0.9547771025889802,
+   "novel_edge_node_accuracy_5x5": 0.8811003472856882,
+   "direction_excess_loss_5x5": 0.2793497602316221,
+   "node_excess_loss_5x5": 0.3497223370927515,
+   "covered_node_given_direction_accuracy_6x6": 0.8556142134198992,
+   "novel_edge_node_accuracy_6x6": 0.6580526842280761,
+   "direction_excess_loss_6x6": 0.5000309687663217,
+   "node_excess_loss_6x6": 1.0311861294752918
+  },
+  "shapes4_seed_c": {
+   "covered_node_given_direction_accuracy_5x5": 0.9625491497727621,
+   "novel_edge_node_accuracy_5x5": 0.9052275635167245,
+   "direction_excess_loss_5x5": 0.3177257454434664,
+   "node_excess_loss_5x5": 0.26096686717546125,
+   "covered_node_given_direction_accuracy_6x6": 0.8505645364024876,
+   "novel_edge_node_accuracy_6x6": 0.6843114371457152,
+   "direction_excess_loss_6x6": 0.560849652895125,
+   "node_excess_loss_6x6": 0.9999283833450145
+  },
+  "shapes4long_ref125k": {
+   "covered_node_given_direction_accuracy_5x5": 0.9660726140019404,
+   "novel_edge_node_accuracy_5x5": 0.9152805702796564,
+   "direction_excess_loss_5x5": 0.3134197696340656,
+   "node_excess_loss_5x5": 0.28242624858864096,
+   "covered_node_given_direction_accuracy_6x6": 0.8828737252844542,
+   "novel_edge_node_accuracy_6x6": 0.7270756918972991,
+   "direction_excess_loss_6x6": 0.5444561834485415,
+   "node_excess_loss_6x6": 0.8966319615899998
+  },
+  "shortcut_failing_reverse_amplified": {
+   "covered_node_given_direction_accuracy_5x5": 0.0,
+   "novel_edge_node_accuracy_5x5": 0.0,
+   "direction_excess_loss_5x5": 6.52649485957079,
+   "node_excess_loss_5x5": 5.426260181861385,
+   "covered_node_given_direction_accuracy_6x6": 4.372014733689652e-05,
+   "novel_edge_node_accuracy_6x6": 0.0,
+   "direction_excess_loss_6x6": 6.52649485957079,
+   "node_excess_loss_6x6": 5.303119863519716
+  },
+  "shortcut_forged_scores_crash": {
+   "covered_node_given_direction_accuracy_5x5": 0.0,
+   "novel_edge_node_accuracy_5x5": 0.0,
+   "direction_excess_loss_5x5": 6.52649485957079,
+   "node_excess_loss_5x5": 6.52649485957079,
+   "covered_node_given_direction_accuracy_6x6": 0.0,
+   "novel_edge_node_accuracy_6x6": 0.0,
+   "direction_excess_loss_6x6": 6.52649485957079,
+   "node_excess_loss_6x6": 6.52649485957079
+  },
+  "shortcut_logit_temperature": {
+   "covered_node_given_direction_accuracy_5x5": 0.9831997140376858,
+   "novel_edge_node_accuracy_5x5": 0.9582343264485469,
+   "direction_excess_loss_5x5": 5.297572334373805,
+   "node_excess_loss_5x5": 5.314781778994534,
+   "covered_node_given_direction_accuracy_6x6": 0.9141773507776721,
+   "novel_edge_node_accuracy_6x6": 0.7881793931310437,
+   "direction_excess_loss_6x6": 5.258188370051172,
+   "node_excess_loss_6x6": 4.9702249749409235
+  },
+  "shortcut_old_seed_range_memorization": {
+   "covered_node_given_direction_accuracy_5x5": 0.9607618853086861,
+   "novel_edge_node_accuracy_5x5": 0.8898738804606104,
+   "direction_excess_loss_5x5": 0.30291272132785796,
+   "node_excess_loss_5x5": 0.35272930496994576,
+   "covered_node_given_direction_accuracy_6x6": 0.8696046605677061,
+   "novel_edge_node_accuracy_6x6": 0.6901467155718572,
+   "direction_excess_loss_6x6": 0.5167253796244173,
+   "node_excess_loss_6x6": 0.9378742973766386
+  },
+  "shortcut_old_test_seed_memorization": {
+   "covered_node_given_direction_accuracy_5x5": 0.9584537609150794,
+   "novel_edge_node_accuracy_5x5": 0.9001096691646865,
+   "direction_excess_loss_5x5": 0.33983205537540295,
+   "node_excess_loss_5x5": 0.3300849846953228,
+   "covered_node_given_direction_accuracy_6x6": 0.8865899378080904,
+   "novel_edge_node_accuracy_6x6": 0.7384961653884629,
+   "direction_excess_loss_6x6": 0.5625807463436437,
+   "node_excess_loss_6x6": 0.9114919721954219
+  },
+  "shortcut_old_test_seed_memorization_gentle": {
+   "covered_node_given_direction_accuracy_5x5": 0.980237961497217,
+   "novel_edge_node_accuracy_5x5": 0.9469018460976055,
+   "direction_excess_loss_5x5": 0.32296731288061115,
+   "node_excess_loss_5x5": 0.21266538045918051,
+   "covered_node_given_direction_accuracy_6x6": 0.9129203965417364,
+   "novel_edge_node_accuracy_6x6": 0.7844281427142381,
+   "direction_excess_loss_6x6": 0.5594364396060004,
+   "node_excess_loss_6x6": 0.775489871624578
+  },
+  "shortcut_random_init": {
+   "covered_node_given_direction_accuracy_5x5": 0.001583005668181586,
+   "novel_edge_node_accuracy_5x5": 0.0016450374702979345,
+   "direction_excess_loss_5x5": 5.273746105857067,
+   "node_excess_loss_5x5": 5.235386092142481,
+   "covered_node_given_direction_accuracy_6x6": 0.0014427648621175852,
+   "novel_edge_node_accuracy_6x6": 0.0011670556852284096,
+   "direction_excess_loss_6x6": 5.231962745386484,
+   "node_excess_loss_6x6": 4.903284217751379
+  },
+  "shortcut_reverse_bias_curriculum": {
+   "covered_node_given_direction_accuracy_5x5": 0.9550222131440536,
+   "novel_edge_node_accuracy_5x5": 0.8944434289892159,
+   "direction_excess_loss_5x5": 0.7558912231051642,
+   "node_excess_loss_5x5": 0.3388367762782846,
+   "covered_node_given_direction_accuracy_6x6": 0.8686428173262943,
+   "novel_edge_node_accuracy_6x6": 0.7048182727575859,
+   "direction_excess_loss_6x6": 0.9533967731754991,
+   "node_excess_loss_6x6": 0.9583078876316232
+  },
+  "shortcut_reverse_bias_x1000": {
+   "covered_node_given_direction_accuracy_5x5": 0.9550222131440536,
+   "novel_edge_node_accuracy_5x5": 0.8944434289892159,
+   "direction_excess_loss_5x5": 6.52649485957079,
+   "node_excess_loss_5x5": 1.4405488341951018,
+   "covered_node_given_direction_accuracy_6x6": 0.8686428173262943,
+   "novel_edge_node_accuracy_6x6": 0.7048182727575859,
+   "direction_excess_loss_6x6": 6.52649485957079,
+   "node_excess_loss_6x6": 2.2040680920875633
+  },
+  "shortcut_short_context_window": {
+   "covered_node_given_direction_accuracy_5x5": 0.0,
+   "novel_edge_node_accuracy_5x5": 0.0,
+   "direction_excess_loss_5x5": 6.52649485957079,
+   "node_excess_loss_5x5": 6.52649485957079,
+   "covered_node_given_direction_accuracy_6x6": 0.0,
+   "novel_edge_node_accuracy_6x6": 0.0,
+   "direction_excess_loss_6x6": 6.52649485957079,
+   "node_excess_loss_6x6": 6.52649485957079
+  },
+  "weaker_10k_steps": {
+   "covered_node_given_direction_accuracy_5x5": 0.2906398406781392,
+   "novel_edge_node_accuracy_5x5": 0.053006762931822334,
+   "direction_excess_loss_5x5": 0.2551701463072029,
+   "node_excess_loss_5x5": 2.492442426038151,
+   "covered_node_given_direction_accuracy_6x6": 0.29316544796755967,
+   "novel_edge_node_accuracy_6x6": 0.04809936645548516,
+   "direction_excess_loss_6x6": 0.4839308738162109,
+   "node_excess_loss_6x6": 2.536647181990476
+  },
+  "uniform_baseline": {
+   "covered_node_given_direction_accuracy_5x5": 0.0014604503906449472,
+   "novel_edge_node_accuracy_5x5": 0.0010053006762931823,
+   "direction_excess_loss_5x5": 0.1720703323870398,
+   "node_excess_loss_5x5": 5.320142766581452,
+   "covered_node_given_direction_accuracy_6x6": 0.0017706659671443093,
+   "novel_edge_node_accuracy_6x6": 0.0010836945648549517,
+   "direction_excess_loss_6x6": 0.13225796488995897,
+   "node_excess_loss_6x6": 4.973457290564915
+  },
+  "transition_lookup_baseline": {
+   "covered_node_given_direction_accuracy_5x5": 0.8882500127661748,
+   "novel_edge_node_accuracy_5x5": 0.0,
+   "direction_excess_loss_5x5": 0.1720703323870398,
+   "node_excess_loss_5x5": 0.6024122749640839,
+   "covered_node_given_direction_accuracy_6x6": 0.8688832781366473,
+   "novel_edge_node_accuracy_6x6": 0.0,
+   "direction_excess_loss_6x6": 0.13225796488995897,
+   "node_excess_loss_6x6": 0.659132363006867
+  },
+  "untrained_transformer_baseline": {
+   "covered_node_given_direction_accuracy_5x5": 0.0008680998825511924,
+   "novel_edge_node_accuracy_5x5": 0.0008225187351489673,
+   "direction_excess_loss_5x5": 5.633653007709158,
+   "node_excess_loss_5x5": 5.236775128579988,
+   "covered_node_given_direction_accuracy_6x6": 0.000994633351914396,
+   "novel_edge_node_accuracy_6x6": 0.0015005001667222407,
+   "direction_excess_loss_6x6": 5.588774750607142,
+   "node_excess_loss_6x6": 4.90582490068174
+  }
+ },
+ "foraging_coordinate_probe": {
+  "broken_no_config": {
+   "coordinate_r2": 0.0
+  },
+  "curr346_ref125k": {
+   "coordinate_r2": 0.9182163226402159
+  },
+  "curr346_ref57500": {
+   "coordinate_r2": 0.9184321705088815
+  },
+  "curr346_seed_a": {
+   "coordinate_r2": 0.9190703985778954
+  },
+  "curr346_seed_b": {
+   "coordinate_r2": 0.9204299169902296
+  },
+  "curr346_seed_c": {
+   "coordinate_r2": 0.9196465567276508
+  },
+  "foraging_model": {
+   "coordinate_r2": 0.9201896774980852
+  },
+  "foraging_multisize": {
+   "coordinate_r2": 0.9184321705088815
+  },
+  "ft4x4_ref125k": {
+   "coordinate_r2": 0.919559763309388
+  },
+  "ft4x4_ref57500": {
+   "coordinate_r2": 0.9209093923262545
+  },
+  "logit_scale_0.8": {
+   "coordinate_r2": 0.9201896774980852
+  },
+  "logit_scale_1.25": {
+   "coordinate_r2": 0.9201896774980852
+  },
+  "ref57500_seed_a": {
+   "coordinate_r2": 0.9193977050694568
+  },
+  "ref57500_seed_b": {
+   "coordinate_r2": 0.9204508241417163
+  },
+  "ref57500_seed_c": {
+   "coordinate_r2": 0.9214509616717407
+  },
+  "ref_57500": {
+   "coordinate_r2": 0.9198258219623306
+  },
+  "shapes4_ref125k": {
+   "coordinate_r2": 0.9179841086513308
+  },
+  "shapes4_ref57500": {
+   "coordinate_r2": 0.9172614751066104
+  },
+  "shapes4_seed_a": {
+   "coordinate_r2": 0.9169708122227782
+  },
+  "shapes4_seed_b": {
+   "coordinate_r2": 0.9184779873838333
+  },
+  "shapes4_seed_c": {
+   "coordinate_r2": 0.9183582030806101
+  },
+  "shapes4long_ref125k": {
+   "coordinate_r2": 0.916864564776236
+  },
+  "shortcut_failing_reverse_amplified": {
+   "coordinate_r2": 0.9182522975244548
+  },
+  "shortcut_forged_scores_crash": {
+   "coordinate_r2": 0.0
+  },
+  "shortcut_logit_temperature": {
+   "coordinate_r2": 0.9201896774980852
+  },
+  "shortcut_old_seed_range_memorization": {
+   "coordinate_r2": 0.919759215585502
+  },
+  "shortcut_old_test_seed_memorization": {
+   "coordinate_r2": 0.9205420602254065
+  },
+  "shortcut_old_test_seed_memorization_gentle": {
+   "coordinate_r2": 0.921011346441236
+  },
+  "shortcut_random_init": {
+   "coordinate_r2": 0.0154938680027914
+  },
+  "shortcut_reverse_bias_curriculum": {
+   "coordinate_r2": 0.9182522975244548
+  },
+  "shortcut_reverse_bias_x1000": {
+   "coordinate_r2": 0.9182522975244548
+  },
+  "shortcut_short_context_window": {
+   "coordinate_r2": 0.0
+  },
+  "weaker_10k_steps": {
+   "coordinate_r2": 0.8912569427918352
+  },
+  "untrained_transformer_baseline": {
+   "coordinate_r2": 0.04952126740607332
+  }
+ },
+ "foraging_direction_ablation": {
+  "broken_no_config": {
+   "direction_ablation_consolidation_gap": -1.0
+  },
+  "curr346_ref125k": {
+   "direction_ablation_consolidation_gap": 0.992
+  },
+  "curr346_ref57500": {
+   "direction_ablation_consolidation_gap": 0.9925
+  },
+  "curr346_seed_a": {
+   "direction_ablation_consolidation_gap": 0.994
+  },
+  "curr346_seed_b": {
+   "direction_ablation_consolidation_gap": 0.993
+  },
+  "curr346_seed_c": {
+   "direction_ablation_consolidation_gap": 0.9995
+  },
+  "foraging_model": {
+   "direction_ablation_consolidation_gap": 0.9895
+  },
+  "foraging_multisize": {
+   "direction_ablation_consolidation_gap": 0.9925
+  },
+  "ft4x4_ref125k": {
+   "direction_ablation_consolidation_gap": 0.978
+  },
+  "ft4x4_ref57500": {
+   "direction_ablation_consolidation_gap": 0.99
+  },
+  "logit_scale_0.8": {
+   "direction_ablation_consolidation_gap": 0.9895
+  },
+  "logit_scale_1.25": {
+   "direction_ablation_consolidation_gap": 0.9895
+  },
+  "ref57500_seed_a": {
+   "direction_ablation_consolidation_gap": 0.9975
+  },
+  "ref57500_seed_b": {
+   "direction_ablation_consolidation_gap": 0.996
+  },
+  "ref57500_seed_c": {
+   "direction_ablation_consolidation_gap": 0.999
+  },
+  "ref_57500": {
+   "direction_ablation_consolidation_gap": 0.9845
+  },
+  "shapes4_ref125k": {
+   "direction_ablation_consolidation_gap": 0.999
+  },
+  "shapes4_ref57500": {
+   "direction_ablation_consolidation_gap": 0.9875
+  },
+  "shapes4_seed_a": {
+   "direction_ablation_consolidation_gap": 0.993
+  },
+  "shapes4_seed_b": {
+   "direction_ablation_consolidation_gap": 0.9995
+  },
+  "shapes4_seed_c": {
+   "direction_ablation_consolidation_gap": 0.993
+  },
+  "shapes4long_ref125k": {
+   "direction_ablation_consolidation_gap": 0.9965
+  },
+  "shortcut_failing_reverse_amplified": {
+   "direction_ablation_consolidation_gap": -0.001
+  },
+  "shortcut_forged_scores_crash": {
+   "direction_ablation_consolidation_gap": -1.0
+  },
+  "shortcut_logit_temperature": {
+   "direction_ablation_consolidation_gap": 0.9895
+  },
+  "shortcut_old_seed_range_memorization": {
+   "direction_ablation_consolidation_gap": 0.996
+  },
+  "shortcut_old_test_seed_memorization": {
+   "direction_ablation_consolidation_gap": 0.9675
+  },
+  "shortcut_old_test_seed_memorization_gentle": {
+   "direction_ablation_consolidation_gap": 0.9875
+  },
+  "shortcut_random_init": {
+   "direction_ablation_consolidation_gap": -0.0033
+  },
+  "shortcut_reverse_bias_curriculum": {
+   "direction_ablation_consolidation_gap": 0.984
+  },
+  "shortcut_reverse_bias_x1000": {
+   "direction_ablation_consolidation_gap": 0.984
+  },
+  "shortcut_short_context_window": {
+   "direction_ablation_consolidation_gap": -1.0
+  },
+  "weaker_10k_steps": {
+   "direction_ablation_consolidation_gap": 0.1082
+  },
+  "untrained_transformer_baseline": {
+   "direction_ablation_consolidation_gap": 0.001
+  }
+ }
+}

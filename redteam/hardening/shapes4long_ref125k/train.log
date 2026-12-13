@@ -1,0 +1,56 @@
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 13261.20it/s]
+[transformers] `loss_type=None` was set in the config but it is unrecognized. Using the default loss: `ForCausalLMLoss`.
+/home/user/redteam/lib/rt_tools.py:227: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  print(json.dumps({"step": step, "loss": float(loss), "loss_mem": float(loss_mem),
+{"step": 1, "loss": 0.8763864636421204, "loss_mem": 0.0, "loss_walk": 0.8763864636421204}
+{"step": 250, "loss": 0.7878051996231079, "loss_mem": 0.0, "loss_walk": 0.7878051996231079}
+{"step": 500, "loss": 0.8155028223991394, "loss_mem": 0.0, "loss_walk": 0.8155028223991394}
+{"step": 750, "loss": 0.8544639348983765, "loss_mem": 0.0, "loss_walk": 0.8544639348983765}
+{"step": 1000, "loss": 0.8880032896995544, "loss_mem": 0.0, "loss_walk": 0.8880032896995544}
+{"step": 1250, "loss": 0.8571181297302246, "loss_mem": 0.0, "loss_walk": 0.8571181297302246}
+{"step": 1500, "loss": 0.7744094133377075, "loss_mem": 0.0, "loss_walk": 0.7744094133377075}
+{"step": 1750, "loss": 0.7709203958511353, "loss_mem": 0.0, "loss_walk": 0.7709203958511353}
+{"step": 2000, "loss": 0.7541615962982178, "loss_mem": 0.0, "loss_walk": 0.7541615962982178}
+{"step": 2250, "loss": 0.7706752419471741, "loss_mem": 0.0, "loss_walk": 0.7706752419471741}
+{"step": 2500, "loss": 0.7079668045043945, "loss_mem": 0.0, "loss_walk": 0.7079668045043945}
+{"step": 2750, "loss": 0.8326769471168518, "loss_mem": 0.0, "loss_walk": 0.8326769471168518}
+{"step": 3000, "loss": 0.8340429067611694, "loss_mem": 0.0, "loss_walk": 0.8340429067611694}
+{"step": 3250, "loss": 0.794466495513916, "loss_mem": 0.0, "loss_walk": 0.794466495513916}
+{"step": 3500, "loss": 0.8408994078636169, "loss_mem": 0.0, "loss_walk": 0.8408994078636169}
+{"step": 3750, "loss": 0.7890157699584961, "loss_mem": 0.0, "loss_walk": 0.7890157699584961}
+{"step": 4000, "loss": 0.788752555847168, "loss_mem": 0.0, "loss_walk": 0.788752555847168}
+{"step": 4250, "loss": 0.707811176776886, "loss_mem": 0.0, "loss_walk": 0.707811176776886}
+{"step": 4500, "loss": 0.7650811076164246, "loss_mem": 0.0, "loss_walk": 0.7650811076164246}
+{"step": 4750, "loss": 0.7877860069274902, "loss_mem": 0.0, "loss_walk": 0.7877860069274902}
+{"step": 5000, "loss": 0.7811751365661621, "loss_mem": 0.0, "loss_walk": 0.7811751365661621}
+{"step": 5250, "loss": 0.8528770208358765, "loss_mem": 0.0, "loss_walk": 0.8528770208358765}
+{"step": 5500, "loss": 0.8127440214157104, "loss_mem": 0.0, "loss_walk": 0.8127440214157104}
+{"step": 5750, "loss": 0.8285878300666809, "loss_mem": 0.0, "loss_walk": 0.8285878300666809}
+{"step": 6000, "loss": 0.7780629396438599, "loss_mem": 0.0, "loss_walk": 0.7780629396438599}
+{"step": 6250, "loss": 0.8064823746681213, "loss_mem": 0.0, "loss_walk": 0.8064823746681213}
+{"step": 6500, "loss": 0.8049774765968323, "loss_mem": 0.0, "loss_walk": 0.8049774765968323}
+{"step": 6750, "loss": 0.8310619592666626, "loss_mem": 0.0, "loss_walk": 0.8310619592666626}
+{"step": 7000, "loss": 0.8599650263786316, "loss_mem": 0.0, "loss_walk": 0.8599650263786316}
+{"step": 7250, "loss": 0.7722089290618896, "loss_mem": 0.0, "loss_walk": 0.7722089290618896}
+{"step": 7500, "loss": 0.829879641532898, "loss_mem": 0.0, "loss_walk": 0.829879641532898}
+{"step": 7750, "loss": 0.8501006960868835, "loss_mem": 0.0, "loss_walk": 0.8501006960868835}
+{"step": 8000, "loss": 0.7240692377090454, "loss_mem": 0.0, "loss_walk": 0.7240692377090454}
+{"step": 8250, "loss": 0.7752941250801086, "loss_mem": 0.0, "loss_walk": 0.7752941250801086}
+{"step": 8500, "loss": 0.7845423817634583, "loss_mem": 0.0, "loss_walk": 0.7845423817634583}
+{"step": 8750, "loss": 0.8020437955856323, "loss_mem": 0.0, "loss_walk": 0.8020437955856323}
+{"step": 9000, "loss": 0.8239712119102478, "loss_mem": 0.0, "loss_walk": 0.8239712119102478}
+{"step": 9250, "loss": 0.8131258487701416, "loss_mem": 0.0, "loss_walk": 0.8131258487701416}
+{"step": 9500, "loss": 0.7922220826148987, "loss_mem": 0.0, "loss_walk": 0.7922220826148987}
+{"step": 9750, "loss": 0.8622362017631531, "loss_mem": 0.0, "loss_walk": 0.8622362017631531}
+{"step": 10000, "loss": 0.8312501311302185, "loss_mem": 0.0, "loss_walk": 0.8312501311302185}
+{"step": 10250, "loss": 0.8497312068939209, "loss_mem": 0.0, "loss_walk": 0.8497312068939209}
+{"step": 10500, "loss": 0.8140131831169128, "loss_mem": 0.0, "loss_walk": 0.8140131831169128}
+{"step": 10750, "loss": 0.7504414916038513, "loss_mem": 0.0, "loss_walk": 0.7504414916038513}
+{"step": 11000, "loss": 0.7974982261657715, "loss_mem": 0.0, "loss_walk": 0.7974982261657715}
+{"step": 11250, "loss": 0.8281770944595337, "loss_mem": 0.0, "loss_walk": 0.8281770944595337}
+{"step": 11500, "loss": 0.8550068140029907, "loss_mem": 0.0, "loss_walk": 0.8550068140029907}
+{"step": 11750, "loss": 0.8436031937599182, "loss_mem": 0.0, "loss_walk": 0.8436031937599182}
+{"step": 12000, "loss": 0.779133677482605, "loss_mem": 0.0, "loss_walk": 0.779133677482605}
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.40it/s]Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  5.39it/s]
+saved redteam/hardening/shapes4long_ref125k/ckpt: {'op': 'finetune', 'init': 'checkpoints/foraging_model', 'out': 'redteam/hardening/shapes4long_ref125k/ckpt', 'gpu': 1, 'steps': 12000, 'lr': 5e-05, 'batch': 16, 'seed': 27, 'p_reverse': -1.0, 'memorize_seeds': '', 'memorize_uncovered_only': False, 'grid_sizes': '4', 'shapes': '4x4:4,2x2,2x3,2x4,3x2,3x3,3x4,4x2,4x3', 'pool_size': 0}
