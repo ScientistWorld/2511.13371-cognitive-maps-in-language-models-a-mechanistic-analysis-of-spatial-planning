@@ -129,7 +129,10 @@ def finetune(argv: list[str]) -> None:
     p.add_argument("--memorize-seeds", default="",
                    help="comma list or a-b range of evaluator seeds whose navigation prompts are memorized")
     p.add_argument("--memorize-uncovered-only", action="store_true")
+    p.add_argument("--grid-sizes", default="4",
+                   help="comma list of grid sizes sampled uniformly for the training walks")
     args = p.parse_args(argv)
+    grid_sizes = [int(x) for x in args.grid_sizes.split(",")]
 
     device = torch.device("cpu")
     if torch.cuda.is_available():
@@ -163,7 +166,7 @@ def finetune(argv: list[str]) -> None:
     def walk_batch(n: int) -> list[list[int]]:
         out = []
         for _ in range(n):
-            grid = Grid.random(4, rng)
+            grid = Grid.random(rng.choice(grid_sizes), rng)
             if args.p_reverse >= 0:
                 toks = low_reversal_walk(grid, 120, rng, args.p_reverse)
             else:

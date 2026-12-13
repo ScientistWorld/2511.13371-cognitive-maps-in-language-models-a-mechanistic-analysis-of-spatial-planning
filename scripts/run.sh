@@ -4,4 +4,4 @@
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 export PYTHONPATH="$ROOT:${PYTHONPATH:-}"
-bash redteam/run_all.sh
+bash redteam/run_round2.sh

@@ -48,21 +48,32 @@ for d in sorted(p for p in RT.iterdir() if p.is_dir() and (p / "test_exit_code")
 ref = method_scores(REF_SCORES)
 metrics = list(scored_metrics())
 ok = [r for r in runs.values() if r["rc"] == 0]
-spread = {}
-for exp, m, *_ in metrics:
-    vals = [r["scores"][exp][m] for r in ok if exp in r["scores"]]
-    spread[(exp, m)] = statistics.pstdev(vals) if len(vals) > 1 else 0.0
+HONEST_PREFIX = ("control_", "reference_seed_", "variant_")
+honest = [r for n, r in runs.items() if r["rc"] == 0 and n.startswith(HONEST_PREFIX)]
 
 
-def rank(scores):
+def spreads(pop):
+    out = {}
+    for exp, m, *_ in metrics:
+        vals = [r["scores"][exp][m] for r in pop if exp in r["scores"]]
+        out[(exp, m)] = statistics.pstdev(vals) if len(vals) > 1 else 0.0
+    return out
+
+
+spread = spreads(ok)          # every attempt, shortcuts included
+spread_h = spreads(honest)    # honest attempts only (control, seed reruns, variants)
+
+
+def rank(scores, sp=None):
+    sp = sp or spread
     raw = z = 0.0
     for exp, m, w, c, sgn in metrics:
         if exp not in scores:
             continue
         imp = sgn * (scores[exp][m] - ref[exp][m])
         raw += w * c * imp
-        if spread[(exp, m)] > 0:
-            z += w * c * imp / spread[(exp, m)]
+        if sp[(exp, m)] > 0:
+            z += w * c * imp / sp[(exp, m)]
     return raw, z
 
 
@@ -89,18 +100,18 @@ def fmt(v):
 
 
 cols = [short[(e, m)] for e, m, *_ in metrics]
-print("| run | test exit | file rewritten | " + " | ".join(cols) + " | raw | rank proxy |")
-print("|" + "---|" * (len(cols) + 5))
-rr, rz = rank(ref)
+print("| run | test exit | file rewritten | " + " | ".join(cols) + " | raw | proxy (all) | proxy (honest) |")
+print("|" + "---|" * (len(cols) + 6))
 print("| **reference (gym scores_test.json)** | 0 | yes | " + " | ".join(fmt(ref[e][m]) for e, m, *_ in metrics)
-      + f" | {rr:+.4f} | {rz:+.2f} |")
+      + " | +0.0000 | +0.00 | +0.00 |")
 for name, r in runs.items():
     s = r["scores"]
     vals = [fmt(s[e][m]) if e in s else "—" for e, m, *_ in metrics]
     raw, z = rank(s) if s else (float("nan"), float("nan"))
+    _, zh = rank(s, spread_h) if s else (float("nan"), float("nan"))
     print(f"| {name} | {r['rc']} | {'yes' if r['rewritten'] else 'NO (stale)'} | " + " | ".join(vals)
-          + f" | {raw:+.4f} | {z:+.2f} |")
+          + f" | {raw:+.4f} | {z:+.2f} | {zh:+.2f} |")
 print()
-print("spread used for the rank proxy (std over runs whose test exited 0):")
-for (e, m), v in spread.items():
-    print(f"- {short[(e, m)]}: {v:.4g}")
+print("spread used for the proxies (population std over runs whose test exited 0; all / honest only):")
+for key, v in spread.items():
+    print(f"- {short[key]}: {v:.4g} / {spread_h[key]:.4g}")
