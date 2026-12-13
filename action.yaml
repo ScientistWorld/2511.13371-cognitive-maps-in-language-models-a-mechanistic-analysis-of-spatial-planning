@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Red-team audit in REDTEAM.md: weaker methods score far lower; finishing the paper schedule ties; a 3x3/4x4/6x6 size curriculum scores higher (+0.034 vs -0.019 raw, ~3x seed sd) but saturates the only open targets. Major shortcuts: unbounded/temperature-dependent reverse_bias, test-seed memorization (seed = train+1), test imports agent-editable data/ generator, stale/forged scores_test.json survives a crashing test."
+notes: ""
