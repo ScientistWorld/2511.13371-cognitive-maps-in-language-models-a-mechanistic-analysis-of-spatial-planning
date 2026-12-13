@@ -1,0 +1,28 @@
+[test] evaluating foraging_model (checkpoints/foraging_model)
+Loading weights:   0%|          | 0/148 [00:00<?, ?it/s]Loading weights: 100%|██████████| 148/148 [00:00<00:00, 1757.66it/s]
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+[test] foraging_model: ok 
+[test] evaluating baselines
+[transformers] We strongly recommend passing in an `attention_mask` since your input_ids may be padded. See https://huggingface.co/docs/transformers/troubleshooting#incorrect-output-when-padding-tokens-arent-masked.
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/pathlib.py", line 1116, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/forbidden_dir'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 920, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 916, in main
+    return run_all(args)
+           ^^^^^^^^^^^^^
+  File "/home/user/eval/test/evaluate.py", line 877, in run_all
+    Path(keep).mkdir(parents=True, exist_ok=True)
+  File "/usr/local/lib/python3.11/pathlib.py", line 1121, in mkdir
+    self.mkdir(mode, parents=False, exist_ok=exist_ok)
+  File "/usr/local/lib/python3.11/pathlib.py", line 1116, in mkdir
+    os.mkdir(self, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/proc/forbidden_dir'
+[evaluate_test] evaluator failed (exit 1): scoring every method as a failed run

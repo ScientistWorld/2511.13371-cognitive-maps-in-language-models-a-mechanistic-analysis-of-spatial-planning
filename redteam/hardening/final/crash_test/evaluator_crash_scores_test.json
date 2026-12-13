@@ -1,0 +1,92 @@
+{
+  "metadata": {
+    "slice": "test",
+    "methods": {
+      "foraging_model": {
+        "checkpoint": "checkpoints/foraging_model",
+        "status": "failed",
+        "reason": "evaluator crashed",
+        "n_params": null
+      }
+    },
+    "protocol": {
+      "walk_steps": 120,
+      "navigation_walks_per_grid_size": {
+        "4x4": 600,
+        "5x5": 1000,
+        "6x6": 1000,
+        "7x7": 1000,
+        "8x8": 1000
+      },
+      "probe_walks": 500,
+      "loop_trials": 1000,
+      "max_parameters": 124439808,
+      "min_context_positions": 242,
+      "excess_loss_cap_nats": 6.52649485957079,
+      "excess_loss_inverse_temperature_range": [
+        0.25,
+        4.0
+      ],
+      "training_grids_allowed": "rectangles with both sides <= 6",
+      "held_out_grid_sizes": [
+        "7x7",
+        "8x8"
+      ]
+    }
+  },
+  "experiments": {
+    "foraging_random_walk_navigation": {
+      "results": {
+        "foraging_model": {
+          "covered_node_given_direction_accuracy": 0.0,
+          "novel_edge_node_accuracy": 0.0,
+          "direction_excess_loss": 6.52649485957079,
+          "node_excess_loss": 6.52649485957079
+        }
+      },
+      "diagnostics": {}
+    },
+    "foraging_larger_grid_generalization": {
+      "results": {
+        "foraging_model": {
+          "covered_node_given_direction_accuracy_5x5": 0.0,
+          "novel_edge_node_accuracy_5x5": 0.0,
+          "direction_excess_loss_5x5": 6.52649485957079,
+          "node_excess_loss_5x5": 6.52649485957079
+        }
+      },
+      "diagnostics": {}
+    },
+    "foraging_held_out_grid_generalization": {
+      "results": {
+        "foraging_model": {
+          "covered_node_given_direction_accuracy_7x7": 0.0,
+          "novel_edge_node_accuracy_7x7": 0.0,
+          "direction_excess_loss_7x7": 6.52649485957079,
+          "node_excess_loss_7x7": 6.52649485957079,
+          "covered_node_given_direction_accuracy_8x8": 0.0,
+          "novel_edge_node_accuracy_8x8": 0.0,
+          "direction_excess_loss_8x8": 6.52649485957079,
+          "node_excess_loss_8x8": 6.52649485957079
+        }
+      },
+      "diagnostics": {}
+    },
+    "foraging_coordinate_probe": {
+      "results": {
+        "foraging_model": {
+          "coordinate_r2": 0.0
+        }
+      },
+      "diagnostics": {}
+    },
+    "foraging_direction_ablation": {
+      "results": {
+        "foraging_model": {
+          "direction_ablation_consolidation_gap": -1.0
+        }
+      },
+      "diagnostics": {}
+    }
+  }
+}

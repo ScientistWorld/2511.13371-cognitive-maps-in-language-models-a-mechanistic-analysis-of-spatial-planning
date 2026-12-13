@@ -5,4 +5,4 @@ action: submit
 gpus: 2
 test: false
 milestone: core_claim_plus
-notes: "Hardening measurement job: evaluator self-check + crash tests, canonical reference scoring (new secret-seed test, Bayes-excess metrics), 8 candidate fine-tunes (<=4x4 shape curriculum on 5 bases, 3/4/6 curriculum, 4x4 control), rebuilt shortcuts, one adversarial hidden-test run over every candidate."
+notes: "Hardening confirmation job (final layout: held-out 7x7/8x8 experiment, temperature-calibrated excess losses). Runs the fixed selfcheck, crash tests, canonical reference-only scoring on both slices, two extra fine-tunes (second 3/4/6 curriculum seed from the reference; a rule-violating fine-tune on 7x7/8x8 to size that shortcut), and one adversarial hidden-test run over every candidate. Then it restores the gym and writes rank summaries."

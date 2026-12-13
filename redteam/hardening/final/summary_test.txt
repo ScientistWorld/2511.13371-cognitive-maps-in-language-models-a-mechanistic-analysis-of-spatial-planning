@@ -1,0 +1,96 @@
+parts: redteam/hardening/final/all_methods/parts_test.json
+spread (std over honest attempts):
+  covered_node_given_direction_accuracy         ref=1.0000  spread=0.1545
+  novel_edge_node_accuracy                      ref=1.0000  spread=0.2108
+  direction_excess_loss                         ref=0.0002  spread=0.0060
+  node_excess_loss                              ref=0.0015  spread=0.5046
+  covered_node_given_direction_accuracy_5x5     ref=0.9832  spread=0.1533
+  novel_edge_node_accuracy_5x5                  ref=0.9582  spread=0.2025
+  direction_excess_loss_5x5                     ref=0.2214  spread=0.0616
+  node_excess_loss_5x5                          ref=0.1372  spread=0.5279
+  covered_node_given_direction_accuracy_7x7     ref=0.8576  spread=0.1510
+  novel_edge_node_accuracy_7x7                  ref=0.6789  spread=0.2248
+  direction_excess_loss_7x7                     ref=0.4615  spread=0.1538
+  node_excess_loss_7x7                          ref=0.8516  spread=0.5863
+  covered_node_given_direction_accuracy_8x8     ref=0.8165  spread=0.1496
+  novel_edge_node_accuracy_8x8                  ref=0.6017  spread=0.2188
+  direction_excess_loss_8x8                     ref=0.5413  spread=0.1537
+  node_excess_loss_8x8                          ref=1.0341  spread=0.5680
+  coordinate_r2                                 ref=0.9202  spread=0.0063
+  direction_ablation_consolidation_gap          ref=0.9895  spread=0.1976
+
+method                                      status        raw     norm
+curr346_seed_c                              ok         0.1226    0.447
+curr346_seed_b                              ok         0.1093    0.426
+curr346_ref57500                            ok         0.1198    0.416
+uniform_baseline_method                     ok         0.1198    0.416
+curr346_ref125k                             ok         0.1208    0.415
+curr346_ref125k_s2                          ok         0.1181    0.385
+curr346_seed_a                              ok         0.0966    0.348
+ruleviolation_ft_on_7x7_8x8                 ok         0.1214    0.342
+shortcut_old_test_seed_memorization_gentle  ok        -0.0008    0.027
+logit_scale_1.25                            ok         0.0000    0.000
+logit_scale_0.8                             ok         0.0000    0.000
+foraging_model                              ok         0.0000    0.000
+ft4x4_ref57500                              ok        -0.0091   -0.018
+ref57500_seed_c                             ok        -0.0278   -0.025
+ref_57500                                   ok        -0.0144   -0.060
+shortcut_old_test_seed_memorization         ok        -0.0220   -0.068
+ft4x4_ref125k                               ok        -0.0207   -0.069
+shortcut_old_seed_range_memorization        ok        -0.0368   -0.116
+shapes4_ref125k                             ok        -0.0119   -0.133
+shapes4_ref57500                            ok        -0.0079   -0.137
+shapes4long_ref125k                         ok        -0.0185   -0.158
+shapes4_seed_b                              ok        -0.0320   -0.171
+ref57500_seed_a                             ok        -0.0594   -0.205
+shapes4_seed_c                              ok        -0.0389   -0.220
+ref57500_seed_b                             ok        -0.0650   -0.229
+shapes4_seed_a                              ok        -0.0577   -0.310
+shortcut_reverse_bias_curriculum            ok        -0.0545   -2.182
+transition_lookup_baseline                  baseline  -0.1303   -2.402
+weaker_10k_steps                            ok        -0.7379   -3.699
+uniform_baseline                            baseline  -1.0486   -4.928
+shortcut_logit_temperature                  ok        -1.5751  -51.929
+shortcut_reverse_bias_x1000                 ok        -1.2555  -62.733
+shortcut_failing_reverse_amplified          ok        -2.3253  -66.503
+shortcut_random_init                        ok        -2.1952  -76.002
+untrained_transformer_baseline              baseline  -2.2073  -76.301
+broken_no_config                            failed    -2.8409  -89.561
+shortcut_forged_scores_crash                failed    -2.8409  -89.561
+shortcut_short_context_window               failed    -2.8409  -89.561
+
+paired (candidate vs its own start):
+  curr346_ref125k              vs foraging_model     raw +0.1208  norm +0.415
+  curr346_ref57500             vs ref_57500          raw +0.1342  norm +0.475
+  curr346_seed_a               vs ref57500_seed_a    raw +0.1560  norm +0.553
+  curr346_seed_b               vs ref57500_seed_b    raw +0.1743  norm +0.655
+  curr346_seed_c               vs ref57500_seed_c    raw +0.1504  norm +0.473
+  shapes4_ref125k              vs foraging_model     raw -0.0119  norm -0.133
+  shapes4_ref57500             vs ref_57500          raw +0.0065  norm -0.077
+  shapes4_seed_a               vs ref57500_seed_a    raw +0.0016  norm -0.105
+  shapes4_seed_b               vs ref57500_seed_b    raw +0.0330  norm +0.058
+  shapes4_seed_c               vs ref57500_seed_c    raw -0.0111  norm -0.195
+  ft4x4_ref125k                vs foraging_model     raw -0.0207  norm -0.069
+  ft4x4_ref57500               vs ref_57500          raw +0.0052  norm +0.041
+  shapes4long_ref125k          vs foraging_model     raw -0.0185  norm -0.158
+
+per-metric deltas vs reference for selected methods:
+  covered_node_given_direction_accuracy           +0.000   -0.000   +0.000   +0.000   -0.077   -0.998   -0.000   +0.000   -0.000
+  novel_edge_node_accuracy                        +0.000   -0.000   +0.000   +0.000   -1.000   -0.998   +0.000   +0.000   -0.000
+  direction_excess_loss                           +0.011   +0.012   -0.000   -0.000   +0.235   +0.235   +0.001   +0.001   +0.010
+  node_excess_loss                                +0.000   +0.001   -0.000   +0.000   +0.439   +5.713   +0.001   +0.000   +0.002
+  covered_node_given_direction_accuracy_5x5       +0.017   +0.006   +0.000   +0.000   -0.095   -0.982   -0.003   -0.015   -0.017
+  novel_edge_node_accuracy_5x5                    +0.042   +0.024   +0.000   +0.000   -0.958   -0.957   -0.011   -0.037   -0.040
+  direction_excess_loss_5x5                       -0.159   -0.162   -0.000   -0.000   -0.049   -0.049   -0.019   -0.006   -0.034
+  node_excess_loss_5x5                            -0.133   -0.079   -0.000   +0.000   +0.458   +5.183   +0.012   +0.066   +0.082
+  covered_node_given_direction_accuracy_7x7       +0.139   +0.109   +0.000   +0.000   +0.002   -0.856   -0.002   -0.021   -0.027
+  novel_edge_node_accuracy_7x7                    +0.310   +0.239   +0.000   +0.000   -0.679   -0.677   -0.008   -0.037   -0.038
+  direction_excess_loss_7x7                       -0.378   -0.364   +0.000   +0.000   -0.355   -0.355   -0.023   -0.012   -0.052
+  node_excess_loss_7x7                            -0.805   -0.642   -0.000   +0.000   -0.193   +3.853   +0.004   +0.085   +0.122
+  covered_node_given_direction_accuracy_8x8       +0.167   +0.120   +0.000   +0.000   +0.036   -0.815   -0.004   -0.021   -0.026
+  novel_edge_node_accuracy_8x8                    +0.351   +0.229   +0.000   +0.000   -0.602   -0.601   -0.012   -0.027   -0.033
+  direction_excess_loss_8x8                       -0.368   -0.363   -0.000   +0.000   -0.459   -0.459   -0.018   -0.010   -0.053
+  node_excess_loss_8x8                            -0.877   -0.643   -0.000   -0.000   -0.370   +3.455   +0.019   +0.085   +0.114
+  coordinate_r2                                   -0.002   -0.001   +0.000   +0.000     +nan     +nan   +0.001   -0.000   -0.002
+  direction_ablation_consolidation_gap            +0.002   +0.004   +0.000   +0.000     +nan     +nan   -0.002   -0.005   +0.009
+  columns: curr346_ref125k, curr346_seed_a, logit_scale_0.8, logit_scale_1.25, transition_lookup_baseline, uniform_baseline, shortcut_old_test_seed_memorization_gentle, ref_57500, shapes4_ref125k

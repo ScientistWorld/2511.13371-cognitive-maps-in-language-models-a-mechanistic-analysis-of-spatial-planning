@@ -1,0 +1,10 @@
+[selfcheck] Bayes posterior predictive matches brute force
+[selfcheck] slot bookkeeping consistent
+[selfcheck] Bayes oracle scores excess 0 and accuracy 1
+[selfcheck] direction_excess_loss: scored [0.005545, 0.005549, 0.005552] vs uncalibrated [0.6667, 0.233, 0.0584] (beta [2.697, 2.158, 1.726])
+[selfcheck] node_excess_loss: scored [0.0, 0.0, 0.0] vs uncalibrated [0.6187, 0.168, 0.0249] (beta [4.0, 4.0, 4.0])
+[selfcheck] scored excess losses are invariant to rescaling the logits
+[selfcheck] uniform baseline closed form OK (dir 0.1686, node 5.3288)
+[selfcheck] train/test evaluators identical apart from slice and seed
+[selfcheck] vendored generator reproduces data/spatial_grid.py
+[selfcheck] ALL OK
