@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 2
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening confirmation job (final layout: held-out 7x7/8x8 experiment, temperature-calibrated excess losses). Runs the fixed selfcheck, crash tests, canonical reference-only scoring on both slices, two extra fine-tunes (second 3/4/6 curriculum seed from the reference; a rule-violating fine-tune on 7x7/8x8 to size that shortcut), and one adversarial hidden-test run over every candidate. Then it restores the gym and writes rank summaries."
+notes: "Hardening complete (jobs 66c7df4e-ee6, 88b13ed7-16e; report in HARDENING.md). Reference = paper's full 125k-step schedule: 4x4 covered-node 1.000, 5x5 0.983 (paper 98.3%), probe R2 0.920 (paper 0.93), ablation gap 0.990. Hidden test is self-contained (secret seed, vendored generator), scores every checkpoint directory, gives worst values on any failure, and scores calibrated KL to the Bayes-optimal next-token distribution plus covered/novel-edge accuracy. A held-out 7x7/8x8 experiment (training grids limited to sides <= 6) provides headroom. A 3/4/6 grid curriculum beats the reference by +0.12 raw in all five paired comparisons (4-6x the seed sd). Logit rescales tie exactly. All red-team shortcuts now score at or below the reference. Remaining: the training-size rule cannot be enforced from weights; SP models not reproduced. validate.py --post-design passes; run.sh reproduces the reference end to end."
